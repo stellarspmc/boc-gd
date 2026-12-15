@@ -39,6 +39,7 @@ const S2C: = {
 	"remove_player": "_s2c_remove_player",
 	"sync_existing_players": "_s2c_sync_existing_players",
 	"head_rot_broadcast": "_s2c_head_rot_broadcast",
+	"match_state": "_s2c_match_state"
 }
 
 func _ready():
@@ -74,7 +75,9 @@ func _ready():
 				"yaw": p.net_aim_yaw,
 				"pitch": p.net_aim_pitch,
 			})
-		if existing.size() > 0: notify_to(peer_id, "sync_existing_players", [existing])
+		if existing.size() > 0: 
+			notify_to(peer_id, "sync_existing_players", [existing])
+			notify_to(peer_id, "match_state", [MatchState.to_dict()])
 	)
 
 	multiplayer.peer_disconnected.connect(func(peer_id: int):
@@ -284,6 +287,15 @@ func _s2c_head_rot_broadcast(args: Array):
 	SignalStates.PlayerHeadRot.emit(args[1], args[2])
 	# TODO: route to specific player model with args[0] (peer_id)
 
+func _s2c_match_state(args: Array) -> void:
+	if args.size() < 1 or not (args[0] is Dictionary): return
+	var d: Dictionary = args[0]
+	MatchState.current_mode = str(d.get("mode", MatchState.current_mode))
+	MatchState.current_map = str(d.get("map", MatchState.current_map))
+	MatchState.server_name = str(d.get("server_name", MatchState.server_name))
+	MatchState.max_players = int(d.get("max_players", MatchState.max_players))
+	MatchState.match_time_left = float(d.get("match_time_left", MatchState.match_time_left))
+
 # helper argument functions
 func _arg_bool(args: Array, idx: int) -> bool:
 	return bool(args[idx]) if args.size() > idx else false
@@ -309,6 +321,7 @@ func _get_active_weapon(sender: int) -> Weapon:
 
 # helper spawn functions
 func ensure_local_player():
+	if MatchState.is_dedicated_server: return
 	if _spawner == null: find_spawner()
 	if _spawner == null:
 		push_error("mp_net: no spawner")

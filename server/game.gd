@@ -15,9 +15,10 @@ func _ready():
 	await get_tree().process_frame
 	NetworkManager.find_spawner()
 
-	match dev_net_mode:
-		"host": NetworkManager.host(dev_port)
-		"join": NetworkManager.join(dev_join_address, dev_port)
-
+	if not NetworkManager.has_online_peer():
+		match dev_net_mode:
+			"host": NetworkManager.host(dev_port)
+			"join": NetworkManager.join(dev_join_address, dev_port)
+	
 	await get_tree().process_frame
 	NetworkManager.ensure_local_player()

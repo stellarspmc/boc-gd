@@ -17,7 +17,7 @@ It is still working in progress so stay tuned for the game!
 # DICE don't copyright us please........
 * Columbus is the capital of Ohio so you should understand now."
 config/version="0.1a"
-run/main_scene="uid://bc45ggccm0qev"
+run/main_scene="uid://c1oliccc4fa3a"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/image="uid://b508vdeo43ide"
 config/icon="uid://1i0wvjaklf7g"
@@ -25,8 +25,8 @@ config/icon="uid://1i0wvjaklf7g"
 [autoload]
 
 WeaponDB="*uid://b6m1h8kxfj3fu"
-SteamManager="*uid://cgena8srtt1hq"
 PlayFabManager="*res://addons/godot-playfab/PlayFabManager.gd"
+SteamManager="*uid://cgena8srtt1hq"
 PlayerSettings="*uid://urijf473crt8"
 AppInfo="*uid://dt2d3cvucd2m4"
 ClientState="*uid://c37w6motmv5ww"
