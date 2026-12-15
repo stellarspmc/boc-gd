@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bc45ggccm0qev"]
+
+[ext_resource type="Script" uid="uid://c3eqnpblgef7w" path="res://client/ui/menu.gd" id="1_2injt"]
+[ext_resource type="Texture2D" uid="uid://cqdm10u6f8ihs" path="res://resources/ui/background.png" id="2_idv4b"]
+[ext_resource type="FontFile" uid="uid://dhqxynifnb3fi" path="res://resources/fonts/Karla-ExtraBold.ttf" id="3_nec42"]
+[ext_resource type="FontFile" uid="uid://cb8jqmmhyeo6k" path="res://resources/fonts/Karla-Medium.ttf" id="4_dh6w5"]
+[ext_resource type="PackedScene" uid="uid://brw1iud1k0p5d" path="res://client/ui/starting_page.tscn" id="5_mwtie"]
+
+[node name="MainUI" type="Control" unique_id=1071088922]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2injt")
+
+[node name="Background" type="TextureRect" parent="." unique_id=925200518]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_idv4b")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="XPIndicator" type="ColorRect" parent="." unique_id=1138992046]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.75
+anchor_right = 1.0
+anchor_bottom = 0.065
+color = Color(0.7490196, 0.7490196, 0.7490196, 0.8509804)
+
+[node name="LevelContainer" type="AspectRatioContainer" parent="XPIndicator" unique_id=2093176866]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+alignment_horizontal = 0
+
+[node name="LevelBox" type="ColorRect" parent="XPIndicator/LevelContainer" unique_id=1283084863]
+layout_mode = 2
+color = Color(0.20392157, 0.39215687, 0.92156863, 0.8)
+
+[node name="CenterContainer" type="CenterContainer" parent="XPIndicator/LevelContainer/LevelBox" unique_id=1149310342]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelLabel" type="Label" parent="XPIndicator/LevelContainer/LevelBox/CenterContainer" unique_id=1391971839]
+layout_mode = 2
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_nec42")
+theme_override_font_sizes/font_size = 34
+text = "917"
+
+[node name="XPBar" type="ColorRect" parent="XPIndicator" unique_id=450666668]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18
+anchor_top = 0.65
+anchor_right = 0.97
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7490196, 0.7490196, 0.7490196, 1)
+
+[node name="Frame" type="ColorRect" parent="XPIndicator/XPBar" unique_id=752070748]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.6
+anchor_bottom = 1.0
+color = Color(0.20392157, 0.39215687, 0.92156863, 1)
+
+[node name="XPText" type="Label" parent="XPIndicator" unique_id=563198094]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18
+anchor_top = 0.6
+anchor_right = 0.18
+anchor_bottom = 0.6
+grow_vertical = 0
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_dh6w5")
+theme_override_font_sizes/font_size = 18
+text = "3,333,333/3,666,666 XP"
+
+[node name="StartingFrame" parent="." unique_id=1280266820 instance=ExtResource("5_mwtie")]
+layout_mode = 1

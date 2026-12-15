@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dtkna74y7fni"]
+
+[ext_resource type="Script" uid="uid://bwbqeemdxb1yw" path="res://server/weapon/weapon.gd" id="1_56b04"]
+[ext_resource type="AudioStream" uid="uid://bit5bykf58l8p" path="res://resources/sfx/weapons/pistol.wav" id="2_3eb00"]
+[ext_resource type="PackedScene" uid="uid://4ps1gadiwdtg" path="res://resources/vfx/muzzle_flash/vfx_muzzle_1.tscn" id="2_anvg0"]
+[ext_resource type="PackedScene" uid="uid://oyk8o6a5s3rp" path="res://resources/vfx/bullet_decal.tscn" id="3_tf77g"]
+[ext_resource type="AudioStream" uid="uid://b45wfx1i0i7lv" path="res://resources/sfx/weapons/reload.wav" id="3_veb2i"]
+[ext_resource type="Script" uid="uid://clridkhydj0kw" path="res://client/sfx/wep_sfx.gd" id="4_6hcwk"]
+[ext_resource type="AudioStream" uid="uid://dufj8pnelaehr" path="res://resources/sfx/weapons/no_bullets.wav" id="4_tf77g"]
+[ext_resource type="Script" uid="uid://b0lepk8wn5ycd" path="res://server/weapon/wep_fire.gd" id="7_tf77g"]
+[ext_resource type="Script" uid="uid://cspe3814nhcxr" path="res://server/weapon/wep_reload.gd" id="9_xk0wm"]
+[ext_resource type="Script" uid="uid://0fuxc4avh6ow" path="res://server/weapon/wep_aim.gd" id="10_hq4ok"]
+
+[node name="Weapon" type="Node3D" unique_id=1058031305]
+script = ExtResource("1_56b04")
+weapon_id = "aek"
+
+[node name="SFXModule" type="Node3D" parent="." unique_id=881117929 node_paths=PackedStringArray("firing_sfx", "reload_sfx", "empty_mag_sfx")]
+script = ExtResource("4_6hcwk")
+firing_sfx = NodePath("FiringSFX")
+reload_sfx = NodePath("ReloadSFX")
+empty_mag_sfx = NodePath("EmptyMagSFX")
+
+[node name="FiringSFX" type="AudioStreamPlayer3D" parent="SFXModule" unique_id=1361007207]
+stream = ExtResource("2_3eb00")
+
+[node name="ReloadSFX" type="AudioStreamPlayer3D" parent="SFXModule" unique_id=709235378]
+stream = ExtResource("3_veb2i")
+volume_db = -10.0
+
+[node name="EmptyMagSFX" type="AudioStreamPlayer3D" parent="SFXModule" unique_id=1835014464]
+stream = ExtResource("4_tf77g")
+
+[node name="FireModule" type="Node" parent="." unique_id=228698564 node_paths=PackedStringArray("muzzle_flash_position")]
+script = ExtResource("7_tf77g")
+firing_vfx = ExtResource("2_anvg0")
+muzzle_flash_position = NodePath("MuzzlePosition")
+bullet_decal = ExtResource("3_tf77g")
+
+[node name="MuzzlePosition" type="Marker3D" parent="FireModule" unique_id=1569102561]
+
+[node name="CooldownTimer" type="Timer" parent="FireModule" unique_id=373701918]
+one_shot = true
+
+[node name="ReloadModule" type="Node" parent="." unique_id=300892945]
+script = ExtResource("9_xk0wm")
+
+[node name="JamTimer" type="Timer" parent="ReloadModule" unique_id=1435106699]
+one_shot = true
+
+[node name="ReloadTimer" type="Timer" parent="ReloadModule" unique_id=451020958]
+one_shot = true
+
+[node name="AimModule" type="Node" parent="." unique_id=742280956]
+script = ExtResource("10_hq4ok")
+
+[node name="StandardAimPosition" type="Marker3D" parent="AimModule" unique_id=643753700]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="FocusedAimPosition" type="Marker3D" parent="AimModule" unique_id=1608304768]
+
+[connection signal="timeout" from="FireModule/CooldownTimer" to="." method="_on_cooldown_timer_timeout"]
+[connection signal="timeout" from="ReloadModule/JamTimer" to="." method="_on_cooldown_timer_timeout"]
+[connection signal="timeout" from="ReloadModule/ReloadTimer" to="." method="_on_reload_timer_timeout"]

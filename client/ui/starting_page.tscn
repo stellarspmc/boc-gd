@@ -1,0 +1,582 @@
+[gd_scene format=3 uid="uid://brw1iud1k0p5d"]
+
+[ext_resource type="FontFile" uid="uid://b8ee310rh3s27" path="res://resources/fonts/Karla-Regular.ttf" id="1_apxc8"]
+[ext_resource type="Script" uid="uid://3u7x7ao0jh5n" path="res://client/ui/starting_page.gd" id="1_f10ce"]
+[ext_resource type="Texture2D" uid="uid://cqdm10u6f8ihs" path="res://resources/ui/background.png" id="1_niwhi"]
+[ext_resource type="FontFile" uid="uid://dsvg76uy8st4u" path="res://resources/fonts/Karla-ExtraLight.ttf" id="3_q5ypb"]
+[ext_resource type="Texture2D" uid="uid://n57yisg7t6mu" path="res://resources/maps/bocmap_shipment.png" id="5_qna1l"]
+[ext_resource type="Texture2D" uid="uid://d56upcclsgp6" path="res://resources/ui/cash.jpg" id="6_d1iqq"]
+[ext_resource type="FontFile" uid="uid://c7efnw0l5c7iw" path="res://resources/fonts/Karla-Bold.ttf" id="7_iyylp"]
+[ext_resource type="Texture2D" uid="uid://brehf0wa2tdc2" path="res://resources/maps/bocmap_garden.png" id="8_wfai6"]
+[ext_resource type="Texture2D" uid="uid://bcvsp0jjyhimn" path="res://resources/ui/armory.jpg" id="8_wijyx"]
+[ext_resource type="Texture2D" uid="uid://8w05h5m7j3xw" path="res://resources/ui/pfplayer.png" id="9_6h4i7"]
+[ext_resource type="Texture2D" uid="uid://bd10x8yqiaepu" path="res://resources/ui/inventory.jpg" id="10_vakqw"]
+[ext_resource type="Texture2D" uid="uid://ka6tek7okbr6" path="res://resources/ui/settings.png" id="11_l16yj"]
+[ext_resource type="Texture2D" uid="uid://bi8uqgim5vqbr" path="res://resources/ui/invite.png" id="12_ljfu6"]
+[ext_resource type="FontFile" uid="uid://dhqxynifnb3fi" path="res://resources/fonts/Karla-ExtraBold.ttf" id="13_6h4i7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stvs2"]
+bg_color = Color(0.20392157, 0.39215687, 0.92156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tw5aa"]
+bg_color = Color(0.7490196, 0.7490196, 0.7490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uslh8"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[node name="StartingFrame" type="Control" unique_id=1280266820]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f10ce")
+
+[node name="ChangeMode" type="HBoxContainer" parent="." unique_id=1080402730]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.042
+anchor_top = 0.14
+anchor_right = 0.282
+anchor_bottom = 0.19
+theme_override_constants/separation = 0
+
+[node name="Battle" type="Button" parent="ChangeMode" unique_id=300152660]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7490196, 0.7490196, 0.7490196, 1)
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_stvs2")
+text = "Battle"
+
+[node name="Retrieve" type="Button" parent="ChangeMode" unique_id=1684377460]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20392157, 0.39215687, 0.92156863, 1)
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_tw5aa")
+text = "Retrieve"
+
+[node name="Battle" type="HBoxContainer" parent="." unique_id=848975305]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.042
+anchor_top = 0.21
+anchor_right = 0.4
+anchor_bottom = 0.43
+theme_override_constants/separation = 20
+
+[node name="Deploy" type="TextureButton" parent="Battle" unique_id=1695742672]
+custom_minimum_size = Vector2(360, 240)
+layout_mode = 2
+texture_normal = ExtResource("1_niwhi")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Title" type="Label" parent="Battle/Deploy" unique_id=1015488990]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.1
+anchor_right = 0.904
+anchor_bottom = 0.275
+theme_override_fonts/font = ExtResource("7_iyylp")
+theme_override_font_sizes/font_size = 30
+text = "Deploy"
+
+[node name="TipLabel" type="Label" parent="Battle/Deploy" unique_id=1253263739]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.7
+anchor_right = 0.475
+anchor_bottom = 0.85
+theme_override_fonts/font = ExtResource("3_q5ypb")
+theme_override_font_sizes/font_size = 12
+text = "Deploy Ingame"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Battle/Deploy" unique_id=1288477429]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.3
+anchor_right = 0.904
+anchor_bottom = 0.4
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 14
+text = "We want you to fight for chaos."
+
+[node name="BorderPanel" type="Panel" parent="Battle/Deploy" unique_id=1499799998]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="ServerList" type="TextureButton" parent="Battle" unique_id=162943333]
+custom_minimum_size = Vector2(360, 240)
+layout_mode = 2
+texture_normal = ExtResource("5_qna1l")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Description" type="Label" parent="Battle/ServerList" unique_id=513825746]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.3
+anchor_right = 0.904
+anchor_bottom = 0.4
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 14
+text = "Find the map you like!"
+
+[node name="TipLabel" type="Label" parent="Battle/ServerList" unique_id=43914805]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.7
+anchor_right = 0.475
+anchor_bottom = 0.85
+theme_override_fonts/font = ExtResource("3_q5ypb")
+theme_override_font_sizes/font_size = 12
+text = "Browse Servers"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Battle/ServerList" unique_id=1582279570]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.1
+anchor_right = 0.904
+anchor_bottom = 0.275
+offset_bottom = 1.5983963
+theme_override_fonts/font = ExtResource("7_iyylp")
+theme_override_font_sizes/font_size = 30
+text = "Server List"
+
+[node name="BorderPanel" type="Panel" parent="Battle/ServerList" unique_id=969063849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="Information" type="HBoxContainer" parent="." unique_id=2025026424]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.042
+anchor_top = 0.63
+anchor_right = 0.3
+anchor_bottom = 0.76
+theme_override_constants/separation = 20
+
+[node name="Money" type="TextureButton" parent="Information" unique_id=299105832]
+custom_minimum_size = Vector2(240, 120)
+layout_mode = 2
+texture_normal = ExtResource("6_d1iqq")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="Information/Money" unique_id=1119562489]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Information/Money/CenterContainer" unique_id=896798968]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_iyylp")
+theme_override_font_sizes/font_size = 34
+text = "$923,543,123"
+
+[node name="BorderPanel" type="Panel" parent="Information/Money" unique_id=1350024592]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="Stage" type="TextureButton" parent="Information" unique_id=80729311]
+custom_minimum_size = Vector2(240, 120)
+layout_mode = 2
+texture_normal = ExtResource("8_wfai6")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="Information/Stage" unique_id=52683507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="Information/Stage/CenterContainer" unique_id=249057478]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Information/Stage/CenterContainer/Control" unique_id=322035615]
+layout_mode = 1
+anchors_preset = -1
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_iyylp")
+theme_override_font_sizes/font_size = 32
+text = "Crane"
+
+[node name="Label2" type="Label" parent="Information/Stage/CenterContainer/Control" unique_id=1015909702]
+layout_mode = 1
+anchors_preset = -1
+grow_horizontal = 2
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 18
+text = "Team Deathmatch"
+
+[node name="BorderPanel" type="Panel" parent="Information/Stage" unique_id=1335307618]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="BottomMenu" type="HBoxContainer" parent="." unique_id=621347247]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.042
+anchor_top = 0.78
+anchor_right = 0.958
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Loadouts" type="TextureButton" parent="BottomMenu" unique_id=1297024292]
+custom_minimum_size = Vector2(180, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("8_wijyx")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="BottomMenu/Loadouts" unique_id=1562785344]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.05
+anchor_bottom = 0.05
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 35
+text = "Loadouts"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BorderPanel" type="Panel" parent="BottomMenu/Loadouts" unique_id=14354394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="PlayerCard" type="TextureButton" parent="BottomMenu" unique_id=565112417]
+custom_minimum_size = Vector2(180, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("9_6h4i7")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="BottomMenu/PlayerCard" unique_id=2097165121]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.05
+anchor_bottom = 0.05
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 35
+text = "Player Card"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BorderPanel" type="Panel" parent="BottomMenu/PlayerCard" unique_id=1209304670]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="Inventory" type="TextureButton" parent="BottomMenu" unique_id=2069774970]
+custom_minimum_size = Vector2(180, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("10_vakqw")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="BottomMenu/Inventory" unique_id=2061547536]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.05
+anchor_bottom = 0.05
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 35
+text = "Inventory"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BorderPanel" type="Panel" parent="BottomMenu/Inventory" unique_id=105834379]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="Shop" type="TextureButton" parent="BottomMenu" unique_id=451393024]
+custom_minimum_size = Vector2(180, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("5_qna1l")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="BottomMenu/Shop" unique_id=2078495469]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.05
+anchor_bottom = 0.05
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 35
+text = "Shop"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BorderPanel" type="Panel" parent="BottomMenu/Shop" unique_id=1321063602]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="Settings" type="TextureButton" parent="BottomMenu" unique_id=1603625787]
+custom_minimum_size = Vector2(180, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("11_l16yj")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="BottomMenu/Settings" unique_id=751775088]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.05
+anchor_bottom = 0.05
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 35
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BorderPanel" type="Panel" parent="BottomMenu/Settings" unique_id=1248608378]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="Invite" type="TextureButton" parent="BottomMenu" unique_id=1565526387]
+custom_minimum_size = Vector2(80, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("12_ljfu6")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="BottomMenu/Invite" unique_id=1519871420]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.05
+anchor_bottom = 0.05
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 35
+text = "Invite"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BorderPanel" type="Panel" parent="BottomMenu/Invite" unique_id=1013881972]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="Squad" type="VBoxContainer" parent="." unique_id=1444637646]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.76
+anchor_top = 0.14
+anchor_right = 0.958
+anchor_bottom = 0.14
+theme_override_constants/separation = 6
+
+[node name="Title" type="ColorRect" parent="Squad" unique_id=315136420]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+color = Color(0.20392157, 0.39215687, 0.92156863, 1)
+
+[node name="Text" type="Label" parent="Squad/Title" unique_id=94522846]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03
+anchor_top = 0.17
+anchor_right = 0.47
+anchor_bottom = 0.83
+grow_vertical = 2
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_iyylp")
+theme_override_font_sizes/font_size = 32
+text = "Your Squad"
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Squad/Title" unique_id=1867921532]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.51
+anchor_top = 0.6
+anchor_right = 0.51
+anchor_bottom = 0.62
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 12
+text = "[1/4]"
+
+[node name="Mate1" type="ColorRect" parent="Squad" unique_id=268717076]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+color = Color(0.5583668, 0.6067709, 0.5468091, 1)
+
+[node name="Text" type="Label" parent="Squad/Mate1" unique_id=225154886]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.17
+anchor_right = 0.96
+anchor_bottom = 0.83
+offset_left = -3.0517578e-05
+grow_vertical = 2
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_iyylp")
+theme_override_font_sizes/font_size = 32
+text = "tcfplayz"
+vertical_alignment = 1
+
+[node name="LevelContainer" type="AspectRatioContainer" parent="Squad/Mate1" unique_id=1301435020]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+alignment_horizontal = 0
+
+[node name="LevelBox" type="ColorRect" parent="Squad/Mate1/LevelContainer" unique_id=516762129]
+layout_mode = 2
+color = Color(0.20392157, 0.39215687, 0.92156863, 0.8)
+
+[node name="CenterContainer" type="CenterContainer" parent="Squad/Mate1/LevelContainer/LevelBox" unique_id=1437726161]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelLabel" type="Label" parent="Squad/Mate1/LevelContainer/LevelBox/CenterContainer" unique_id=1389232487]
+layout_mode = 2
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("13_6h4i7")
+theme_override_font_sizes/font_size = 34
+text = "917"
+
+[connection signal="pressed" from="ChangeMode/Battle" to="." method="_on_battle_pressed"]
+[connection signal="pressed" from="ChangeMode/Retrieve" to="." method="_on_retrieve_pressed"]
+[connection signal="pressed" from="Battle/Deploy" to="." method="_on_deploy_pressed"]
+[connection signal="pressed" from="Battle/ServerList" to="." method="_on_server_list_pressed"]
+[connection signal="pressed" from="Information/Money" to="." method="_on_money_pressed"]
+[connection signal="pressed" from="Information/Stage" to="." method="_on_stage_pressed"]
+[connection signal="pressed" from="BottomMenu/Loadouts" to="." method="_on_loadouts_pressed"]
+[connection signal="pressed" from="BottomMenu/PlayerCard" to="." method="_on_player_card_pressed"]
+[connection signal="pressed" from="BottomMenu/Inventory" to="." method="_on_inventory_pressed"]
+[connection signal="pressed" from="BottomMenu/Shop" to="." method="_on_shop_pressed"]
+[connection signal="pressed" from="BottomMenu/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="BottomMenu/Invite" to="." method="_on_invite_pressed"]
