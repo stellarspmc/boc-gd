@@ -117,21 +117,36 @@ def parse_int(val):
     return int(round(f)) if f is not None else None
 
 
-def parse_rpm(val):
-    """Parses 'A 700', 'ABS 700', or 'AS 700 / B 1000' into a mode->rpm dict."""
+def parse_rpm_and_action(val):
+    """
+    Parses '$C' into (rpm_dict, is_bolted, is_pumped).
+    PUMP <rpm> / BOLT <rpm> sets semi-auto ("S") RPM and toggles the action flag.
+    """
     s = clean_str(val)
-    if not s: return None
-    result = {}
+    if not s: return None, False, False
+
+    rpm_dict = {}
+    is_bolted = False
+    is_pumped = False
+
     for part in s.split("/"):
         part = part.strip()
         m = re.match(r"^([A-Za-z]+)\s*(\d+)?$", part)
-        if m:
-            modes = m.group(1).upper()
-            rpm = int(m.group(2)) if m.group(2) else 700
-            for ch in modes:
-                if ch in ("A", "S", "B", "C"):
-                    result[ch] = rpm
-    return result or None
+        if not m: continue
+        token = m.group(1).upper()
+        rpm = int(m.group(2)) if m.group(2) else 700
+
+        if token == "BOLT":
+            is_bolted = True
+            rpm_dict["S"] = rpm
+        elif token == "PUMP":
+            is_pumped = True
+            rpm_dict["S"] = rpm
+        else:
+            for ch in token:
+                if ch in ("A", "S", "B", "C"): rpm_dict[ch] = rpm
+
+    return (rpm_dict or None), is_bolted, is_pumped
 
 
 def parse_mag(val):
@@ -225,8 +240,8 @@ def main():
 
     with open(CSV_PATH, newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
-        _header = next(reader, None) # Row 0: column titles
-        _sub = next(reader, None) # Row 1: skip
+        _header = next(reader, None) # column titles
+        _sub = next(reader, None) # skip
 
         current_slot = "prim"
         current_subcat = ""
@@ -273,7 +288,7 @@ def main():
             out_path = os.path.join(out_dir, f"{weapon_id}.tres")
 
             rank = parse_int(row[1]) if len(row) > 1 else None
-            rpm_dict = parse_rpm(row[2]) if len(row) > 2 else None # BOLT & PUMP is within this too
+            rpm_dict, is_bolted, is_pumped = (parse_rpm_and_action(row[2]) if len(row) > 2 else (None, False, False))
             mag_size, chamber, reserve_ammo = parse_mag(row[3]) if len(row) > 3 else (None, None, None)
             dmg_pair = parse_pair(row[4]) if len(row) > 4 else None
             head_mul = parse_float(row[5]) if len(row) > 5 else None
@@ -316,14 +331,15 @@ def main():
             if rpm_dict:
                 rpm_str = ", ".join(f'"{k}": {v}' for k, v in rpm_dict.items())
                 lines.append(f"rpm_fm = {{{rpm_str}}}")
-            # burst should be 3
-            # pellet count default should be 8?
+            if is_bolted: lines.append("is_bolted = true")
+            if is_pumped: lines.append("is_pumped = true")
 
             if dmg_pair: lines.append(f"base_damage = Vector2({fmt_num(dmg_pair[0])}, {fmt_num(dmg_pair[1])})")
             if range_pair: lines.append(f"damage_falloff = Vector2({fmt_num(range_pair[0])}, {fmt_num(range_pair[1])})")
             if head_mul is not None: lines.append(f"head_multiplier = {fmt_num(head_mul)}")
 
-            if spread_pair: lines.append(f"spread = Vector2({fmt_num(spread_pair[0])}, {fmt_num(spread_pair[1])})")
+            if spread_pair:
+                lines.append(f"spread = Vector2({fmt_num(spread_pair[0])}, {fmt_num(spread_pair[1])})")
             if yaw_vec or tilt_vec:
                 y = yaw_vec if yaw_vec else (-2.2, 3.2)
                 t = tilt_vec if tilt_vec else (-1.8, 2.2)
@@ -331,6 +347,8 @@ def main():
                     f'recoil = {{"Tilt": Vector2({fmt_num(t[0])}, {fmt_num(t[1])}), '
                     f'"Yaw": Vector2({fmt_num(y[0])}, {fmt_num(y[1])})}}'
                 )
+
+            lines.append(f"model = preload(res://resources/weapons/{weapon_id}.glb)")
 
             with open(out_path, "w", encoding="utf-8") as out_f:
                 out_f.write("\n".join(lines) + "\n")
