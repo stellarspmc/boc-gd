@@ -18,7 +18,7 @@ class_name WeaponData extends Resource
 
 @export var rpm_fm: = { A = 900, S = 900 } # no need to define as float, done in code
 @export var burst_rounds: = 3 # for burst, won't affect A/S
-@export var pellet_count: = 8 # for shotguns
+@export var pellet_count: = 1 # > 1 for shotguns
 @export var is_bolted: = false
 @export var is_pumped: = false
 

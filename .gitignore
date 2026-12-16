@@ -7,3 +7,6 @@
 /builds/
 *.import
 *.uid
+/resources/weapons/
+/resources/wep_data/
+!/resources/wep_data/convert.py
