@@ -3,10 +3,10 @@ class_name PlayerData extends Resource
 enum SkinRarity { COMMON, UNCOMMON, RARE }
 
 class WeaponSkin extends Resource:
-	@export var skin_id: String = ""
-	@export var rarity: int = 0 # SkinRarity
-	@export var offset: Vector2 = Vector2.ZERO
-	@export var scale: Vector2 = Vector2.ONE
+	@export var skin_id: = ""
+	@export var rarity: = 0 # SkinRarity
+	@export var offset: = Vector2.ZERO
+	@export var scale: = Vector2.ONE
 
 	func to_dict() -> Dictionary:
 		return {
@@ -34,11 +34,11 @@ class PlayerWeapon extends Resource:
 	@export var ammoty: Array[String] = []
 	@export var others: Array[String] = []
 	@export var varint: Array[String] = []
-	@export var stats: Dictionary = {}
+	@export var stats: = {}
 	@export var skins: Array[WeaponSkin] = []
 
 	func to_dict() -> Dictionary:
-		var skin_arr: Array = []
+		var skin_arr: = []
 		for s in skins:
 			skin_arr.append(s.to_dict() if s is WeaponSkin else {})
 		return {
@@ -68,7 +68,7 @@ class PlayerWeapon extends Resource:
 		if raw_skins is Array:
 			for item in raw_skins:
 				if item is Dictionary:
-					var sk := WeaponSkin.new()
+					var sk: = WeaponSkin.new()
 					sk.from_dict(item)
 					new_skins.append(sk)
 				elif item is WeaponSkin:
@@ -83,10 +83,10 @@ class PlayerWeapon extends Resource:
 		return arr
 
 class PlayerLoadout extends Resource:
-	@export var primary: Dictionary = {}
-	@export var secondary: Dictionary = {}
-	@export var melee: Dictionary = {}
-	@export var grenade: Dictionary = {}
+	@export var primary: = {}
+	@export var secondary: = {}
+	@export var melee: = {}
+	@export var grenade: = {}
 
 	func to_dict() -> Dictionary:
 		return {
@@ -107,25 +107,25 @@ class PlayerLoadout extends Resource:
 
 # ---- PlayerData fields ----
 
-@export var steam_id: String = ""
-@export var player_name: String = "Player"
-@export var level: int = 1
-@export var xp: int = 0
-@export var money: int = 0
+@export var steam_id: = ""
+@export var player_name: = "Player"
+@export var level: = 1
+@export var xp: = 0
+@export var money: = 0
 @export var loadouts: Array[PlayerLoadout] = []
-@export var weapon_list: Dictionary = {}
-@export var player_card: String = ""
-@export var player_banner: String = ""
-@export var is_admin: bool = false
-@export var kills: int = 0
-@export var deaths: int = 0
-@export var assists: int = 0
-@export var revives: int = 0
+@export var weapon_list: = {}
+@export var player_card: = ""
+@export var player_banner: = ""
+@export var is_admin: = false
+@export var kills: = 0
+@export var deaths: = 0
+@export var assists: = 0
+@export var revives: = 0
 
-const CACHE_PATH := "user://profile_cache.json"
+const CACHE_PATH: = "user://profile_cache.json"
 
 func to_dict() -> Dictionary:
-	var lo_arr: Array = []
+	var lo_arr: = []
 	for lo in loadouts:
 		lo_arr.append(lo.to_dict() if lo is PlayerLoadout else {})
 	return {
@@ -167,7 +167,7 @@ func from_dict(data: Dictionary) -> void:
 	if raw_lo is Array:
 		for item in raw_lo:
 			if item is Dictionary:
-				var lo := PlayerLoadout.new()
+				var lo: = PlayerLoadout.new()
 				lo.from_dict(item)
 				new_loadouts.append(lo)
 			elif item is PlayerLoadout:
@@ -175,7 +175,7 @@ func from_dict(data: Dictionary) -> void:
 	loadouts = new_loadouts
 
 func save_cache() -> void:
-	var f := FileAccess.open(CACHE_PATH, FileAccess.WRITE)
+	var f: = FileAccess.open(CACHE_PATH, FileAccess.WRITE)
 	if f == null:
 		return
 	f.store_string(JSON.stringify(to_dict()))
@@ -184,13 +184,13 @@ func save_cache() -> void:
 static func load_cache() -> PlayerData:
 	if not FileAccess.file_exists(CACHE_PATH):
 		return null
-	var f := FileAccess.open(CACHE_PATH, FileAccess.READ)
+	var f: = FileAccess.open(CACHE_PATH, FileAccess.READ)
 	if f == null:
 		return null
 	var parsed = JSON.parse_string(f.get_as_text())
 	f.close()
 	if parsed is Dictionary:
-		var p := PlayerData.new()
+		var p: = PlayerData.new()
 		p.from_dict(parsed)
 		return p
 	return null

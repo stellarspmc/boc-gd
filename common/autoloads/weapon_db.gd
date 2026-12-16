@@ -24,7 +24,7 @@ const SUBCAT_FOLDER_MAP: = {
 	"developer": "Developer",
 }
 
-var weapon_db: Dictionary = {
+var weapon_db: = {
 	"Primary": {
 		"AR": [],
 		"Carbine": [],
@@ -45,25 +45,25 @@ var weapon_db: Dictionary = {
 }
 
 # type: { "data": WeaponData, "category": String, "sub_category": String }
-var weapon_lookup: Dictionary = {} # used for o(1) search 
+var weapon_lookup: = {} # used for o(1) search 
 
 func _ready(): _scan_weapon_dir("res://resources/wep_data", "", "")
 #_register("Primary", "AR", preload("res://common/data/weapons/primary/ar/aek.gd").new())
 
 func _scan_weapon_dir(dir_path: String, current_cat: String, current_subcat: String) -> void:
-	var dir := DirAccess.open(dir_path)
+	var dir: = DirAccess.open(dir_path)
 	if dir == null: push_warning("Weapon folder not found: %s" % dir_path); return
 
 	dir.list_dir_begin()
-	var entry := dir.get_next()
+	var entry: = dir.get_next()
 	while entry != "":
 		if entry.begins_with("."): entry = dir.get_next(); continue
 
-		var full_path := dir_path.path_join(entry)
+		var full_path: = dir_path.path_join(entry)
 		if dir.current_is_dir():
-			var lower := entry.to_lower()
-			var next_cat := current_cat
-			var next_subcat := current_subcat
+			var lower: = entry.to_lower()
+			var next_cat: = current_cat
+			var next_subcat: = current_subcat
 
 			if SLOT_FOLDER_MAP.has(lower):
 				next_cat = SLOT_FOLDER_MAP[lower]
@@ -72,9 +72,9 @@ func _scan_weapon_dir(dir_path: String, current_cat: String, current_subcat: Str
 
 			_scan_weapon_dir(full_path, next_cat, next_subcat)
 		elif entry.ends_with(".tres"):
-			var loaded := ResourceLoader.load(full_path)
+			var loaded: = ResourceLoader.load(full_path)
 			if loaded is WeaponData and not current_cat.is_empty():
-				var sub := current_subcat if not current_subcat.is_empty() else "General"
+				var sub: = current_subcat if not current_subcat.is_empty() else "General"
 				_register(current_cat, sub, loaded)
 
 		entry = dir.get_next()

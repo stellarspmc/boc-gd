@@ -1,15 +1,15 @@
 extends Node
 
-var current_mode: String = "TDM"
-var current_map: String = "Crane"
-var server_name: String = "Official Server #1"
-var match_time_left: float = 600.0
+var current_mode: = "TDM"
+var current_map: = "Crane"
+var server_name: = "Official Server #1"
+var match_time_left: = 600.
 
 # peer_id -> Player node (CharacterBody3D)
-var players: Dictionary = {}
+var players: = {}
 
 # peer_id -> match stats
-var session_stats: Dictionary = {}
+var session_stats: = {}
 
 func register_player(peer_id: int, node: Node):
 	players[peer_id] = node
@@ -36,9 +36,9 @@ func get_player_spawn(peer_id: int) -> Vector3:
 	var index: = peer_id % 8
 	return Vector3((index - 3.5) * 2, 0, 0)
 
-var is_dedicated_server := false
-var port: int = 47283
-var max_players: int = 16
+var is_dedicated_server: = false
+var port: = 47283
+var max_players: = 16
 
 func apply_cmdline(args: PackedStringArray) -> void:
 	for a in args:

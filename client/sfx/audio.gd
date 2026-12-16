@@ -6,7 +6,7 @@ extends Node3D
 @onready var footstep_jump: AudioStreamPlayer3D = $FootstepJump
 @onready var footstep_metal: AudioStreamPlayer3D = $FootstepMetal
 
-var is_on_metal: bool = false
+var is_on_metal: = false
 
 func _ready():
 	if ground_detect_ray_cast:
@@ -20,7 +20,7 @@ func _physics_process(_delta: float): _check_surface_type()
 func _check_surface_type():
 	# Check what surface the player is standing on
 	if ground_detect_ray_cast and ground_detect_ray_cast.is_colliding():
-		var collider = ground_detect_ray_cast.get_collider()
+		var collider: = ground_detect_ray_cast.get_collider()
 		if collider and collider.is_in_group("metal"): is_on_metal = true
 		else: is_on_metal = false
 	else: is_on_metal = false

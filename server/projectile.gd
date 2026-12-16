@@ -35,8 +35,8 @@ func bullet_impact():
 	# todo: any wallbang / ricochet
 
 	bullet_hit = true
-	var distance: float = global_position.distance_to(ray_cast.get_collision_point())
-	var damage: float = weapon.base_damage.x
+	var distance: = global_position.distance_to(ray_cast.get_collision_point())
+	var damage: = weapon.base_damage.x
 
 	if distance > weapon.damage_falloff.x:
 		var falloff_ratio = clamp((distance - weapon.damage_falloff.x) / (weapon.damage_falloff.y - weapon.damage_falloff.x), 0, 1)

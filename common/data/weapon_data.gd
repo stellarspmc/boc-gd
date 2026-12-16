@@ -24,8 +24,8 @@ class_name WeaponData extends Resource
 
 @export var base_damage: Vector2
 @export var damage_falloff: Vector2
-@export var head_multiplier: float = 1.1
-@export var limb_multiplier: float = 0.95
+@export var head_multiplier: = 1.1
+@export var limb_multiplier: = .95
 
 @export var spread: = Vector2(45, 165)
 @export var recoil: = {

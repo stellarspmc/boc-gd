@@ -4,13 +4,13 @@ class_name Weapon extends Node3D
 @export var weapon_id: String
 var weapon_data: WeaponData
 
-var aim: bool = false
-var jammed: bool = false
-var is_reloading: bool = false
-var current_mag: int = 0
-var reserve: int = 0
-var played_empty_sound_this_press: bool = false
-var can_fire: bool = true
+var aim: = false
+var jammed: = false
+var is_reloading: = false
+var current_mag: = 0
+var reserve: = 0
+var played_empty_sound_this_press: = false
+var can_fire: = true
 
 var current_fm: WeaponData.FireMode
 var owner_player: Node = null

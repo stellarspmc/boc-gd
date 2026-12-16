@@ -58,8 +58,8 @@ func _on_jam(jammed: bool):
 	if jammed: mag_label.add_theme_color_override("font_color", Color.RED)
 	else: mag_label.add_theme_color_override("font_color", Color.WHITE)
 
-var overlay: bool = false
-var overlay_timer: float = 0
+var overlay: = false
+var overlay_timer: = .0
 func _process(delta: float):
 	if overlay:
 		overlay_timer += delta

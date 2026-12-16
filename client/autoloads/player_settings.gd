@@ -1,5 +1,5 @@
 extends Node
 
-var FOV: float = 105 
-var DPI: int = 1200
-var CM_360: float = 5.7
+var FOV: = 105.
+var DPI: = 1200
+var CM_360: = 5.7

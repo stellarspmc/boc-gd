@@ -1,9 +1,9 @@
 extends Node3D
 # this is the main scene, for networking / other purposes
 
-@export var dev_net_mode: String = "host"   # "none" | "host" | "join"
-@export var dev_join_address: String = "127.0.0.1"
-@export var dev_port: int = NetworkManager.DEFAULT_PORT
+@export var dev_net_mode: = "host"   # "none" | "host" | "join"
+@export var dev_join_address: = "127.0.0.1"
+@export var dev_port: = NetworkManager.DEFAULT_PORT
 
 func _ready():
 	# Command-line override:  godot --path . -- --mode=join

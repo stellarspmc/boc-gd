@@ -2,16 +2,16 @@ extends Node3D
 @onready var spawn_point: Marker3D = $SpawnPoint
 @onready var spawn_timer: Timer = $SpawnTimer
 
-@export var item:PackedScene
-@export var wait_time: float = 2.0
-@export var spawn_time: float = 5.0
-@export var time_increment: float = 0.1
-@export var max_spawn_time: float = 10.0
-@export var min_spawn_time: float = 10.0
-@export var max_items: int = 1
-@export var spawn_range: float = 2.0
+@export var item: PackedScene
+@export var wait_time: = 2.
+@export var spawn_time: = 5.
+@export var time_increment: = .1
+@export var max_spawn_time: = 10.
+@export var min_spawn_time: = 10.
+@export var max_items: = 1
+@export var spawn_range: = 2.
 
-var current_item_count: int = 0
+var current_item_count: = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -47,5 +47,4 @@ func _on_spawn_timer_timeout():
 	instance.set_deferred("global_position", spawn_position)
 
 
-func _on_item_removed():
-	current_item_count -= 1
+func _on_item_removed(): current_item_count -= 1

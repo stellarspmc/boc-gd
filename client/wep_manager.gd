@@ -16,12 +16,13 @@ var is_aiming: = false
 
 var bob_time: = .0
 var current_sway: = Vector3.ZERO
+var _arm_base_pos: = Vector3.ZERO
 
 @export var weapon_logic_scene: PackedScene = preload("res://common/weapon/weapon_base.tscn")
 
 func _ready(): 
 	equip_weapon_by_index(0)
-	var p := get_parent()
+	var p: = get_parent()
 	if p and p.has_method("_is_local_player") and p._is_local_player(): SignalStates.AimInput.connect(func(aim: bool): is_aiming = aim)
 
 func equip_weapon_by_index(index: int):
@@ -75,21 +76,18 @@ func _process(delta: float):
 	var target_pos: = current_weapon.weapon_data.aim_position if is_aiming else Vector3(0, -.215, 0)
 	var target_rot: = current_weapon.weapon_data.aim_rotation if is_aiming else Vector3.ZERO
 
-	arm_instance.position = arm_instance.position.lerp(target_pos, 12 * delta)
+	_arm_base_pos = _arm_base_pos.lerp(target_pos, 12.0 * delta)
 	arm_instance.rotation_degrees = arm_instance.rotation_degrees.lerp(target_rot, 12 * delta)
 
 	var player: = ClientState.local_player
 	var speed: = player.net_velocity.length() as float if player else .0
 
-	if speed > .1 and player and player.net_on_floor:
-		bob_time += delta * speed * .5
-		arm_instance.position += Vector3(sin(bob_time) * .002, cos(bob_time * 2) * .002, 0)
-	else:
-		bob_time += delta
-		arm_instance.position.y += sin(bob_time) * .002
+	var bob_requirement: bool = (speed > .1 and player.net_on_floor)
+	bob_time += delta * (speed * .5 if bob_requirement else 1.)
 
-	(weapon_root.get_node("Weapon/FireModule/MuzzlePosition") as Marker3D).position = global_position
-	(weapon_root.get_node("Weapon/FireModule/MuzzlePosition") as Marker3D).rotation = global_rotation
+	arm_instance.position = _arm_base_pos + (Vector3(sin(bob_time) * .002, cos(bob_time * 2) * .002, 0) if bob_requirement else Vector3(0, sin(bob_time) * .002, 0))
+	#(weapon_root.get_node("Weapon/FireModule/MuzzlePosition") as Marker3D).position = global_position
+	#(weapon_root.get_node("Weapon/FireModule/MuzzlePosition") as Marker3D).rotation = global_rotation
 
 # Helper functions to get weapon state
 func get_current_mag() -> int: return current_weapon.get_mag() if current_weapon else 0

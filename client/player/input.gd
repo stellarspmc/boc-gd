@@ -1,6 +1,6 @@
 extends Node
 
-var mouse_mode_captured: bool = true
+var mouse_mode_captured: = true
 
 func _ready(): Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 func _input(event: InputEvent): # todo add toggle aim?

@@ -5,11 +5,11 @@ signal connected_to_server
 signal connection_failed
 signal server_disconnected
 
-const DEFAULT_PORT: int = 47283 # random number (40000-49151)
+const DEFAULT_PORT: = 47283 # random number (40000-49151)
 const PLAYER_SCENE: PackedScene = preload("res://common/player/player.tscn")
 
 var _spawner: MultiplayerSpawner = null
-var is_server: bool = false
+var is_server: = false
 
 # c2s table: client requests -> handler receives (sender: int, args: Array)
 const C2S: = {
@@ -206,11 +206,11 @@ func _c2s_reload(sender: int, _args: Array):
 	if w: w.reload_module._on_reload()
 
 func _c2s_aim(sender: int, args: Array):
-	var p = MatchState.get_player(sender)
+	var p: = MatchState.get_player(sender)
 	if p == null: return
 	var aim: bool = _arg_bool(args, 0)
 	p.is_aiming = aim
-	var w = _get_active_weapon(sender)
+	var w: = _get_active_weapon(sender)
 	if w: w.aim_module._on_aim(aim)
 
 func _c2s_fire_mode(sender: int, args: Array):
@@ -225,7 +225,7 @@ func _c2s_head_rot(sender: int, args: Array):
 func _c2s_player_input(sender: int, args: Array):
 	if args.size() < 5: return
 	#if not multiplayer.is_server(): return
-	var p = MatchState.get_player(sender)
+	var p: = MatchState.get_player(sender)
 	if p == null: return
 
 	var dir = args[0]

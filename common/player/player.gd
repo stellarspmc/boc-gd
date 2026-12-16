@@ -211,15 +211,15 @@ func _physics_process(delta: float):
 #	net_position = global_position
 
 func _handle_footsteps(delta: float):
-	if is_on_floor() and velocity.length() > 0.1:
+	if is_on_floor() and velocity.length() > .1:
 		footstep_timer -= delta
 		
-		if footstep_timer <= 0.0:
+		if footstep_timer <= .0:
 			var interval = FOOTSTEP_INTERVAL_SPRINT if Input.is_action_pressed("sprint") else FOOTSTEP_INTERVAL_WALK
 			footstep_timer = interval
 			
 			if audio_manager: audio_manager.play_footstep(false)
-	else: footstep_timer = 0.0
+	else: footstep_timer = .0
 
 func handle_walk():
 	speed = walk_speed

@@ -1,6 +1,6 @@
 class_name GamemodeData extends Resource
 
-var gm_data: Dictionary = {
+var gm_data: = {
     TDM = {
 		ID = "tdm",
 		Name = "Team Deathmatch",

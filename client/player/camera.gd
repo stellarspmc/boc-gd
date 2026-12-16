@@ -1,17 +1,17 @@
 extends Node3D
 
-var target_fov: float = PlayerSettings.FOV
-var is_sprinting: bool = false
-var is_aiming: bool = false
+var target_fov: = PlayerSettings.FOV
+var is_sprinting: = false
+var is_aiming: = false
 
 @onready var camera_holder: Node3D = $CameraHolder
 @onready var main_camera: Camera3D = %MainCamera
 @onready var recoil_node: Node3D = $CameraHolder/RecoilNode
 
-var recoil_target: Vector2 = Vector2.ZERO
-var recoil_current: Vector2 = Vector2.ZERO
-@export var recoil_recovery_speed: float = 15
-@export var recoil_snap_speed: float = 20
+var recoil_target: = Vector2.ZERO
+var recoil_current: = Vector2.ZERO
+@export var recoil_recovery_speed: = 15.
+@export var recoil_snap_speed: = 20.
 
 func _ready():
 	var p: = get_parent()

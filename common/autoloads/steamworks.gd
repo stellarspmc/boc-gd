@@ -8,7 +8,7 @@ const PROFILE_KEY: = "profile"
 
 var local_profile: PlayerData
 var is_logged_in: = false
-var _steam_auth_ticket: Dictionary = {}
+var _steam_auth_ticket: = {}
 var _steam_ok: = false
 var _is_server: = false
 
@@ -24,7 +24,7 @@ func _ready() -> void:
 	_is_server = DisplayServer.get_name() == "headless" or "--server" in OS.get_cmdline_user_args()
 	if _is_server: return
 
-	var steam_response: Dictionary = Steam.steamInitEx()
+	var steam_response: = Steam.steamInitEx()
 	_steam_ok = int(steam_response.get("status", 1)) <= Steam.STEAM_API_INIT_RESULT_OK
 	if not _steam_ok: login_failed.emit("Steam init failed: %s" % steam_response)
 
