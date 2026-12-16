@@ -4,7 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://cqdm10u6f8ihs" path="res://resources/ui/background.png" id="2_idv4b"]
 [ext_resource type="FontFile" uid="uid://dhqxynifnb3fi" path="res://resources/fonts/Karla-ExtraBold.ttf" id="3_nec42"]
 [ext_resource type="FontFile" uid="uid://cb8jqmmhyeo6k" path="res://resources/fonts/Karla-Medium.ttf" id="4_dh6w5"]
+[ext_resource type="FontFile" uid="uid://b8ee310rh3s27" path="res://resources/fonts/Karla-Regular.ttf" id="5_dh6w5"]
 [ext_resource type="PackedScene" uid="uid://brw1iud1k0p5d" path="res://client/ui/starting_page.tscn" id="5_mwtie"]
+[ext_resource type="PackedScene" uid="uid://bn1eyedmo8qis" path="res://client/ui/server_browser.tscn" id="6_nec42"]
+[ext_resource type="PackedScene" uid="uid://dtv12p5exbgyv" path="res://client/ui/loadouts.tscn" id="7_dh6w5"]
 
 [node name="MainUI" type="Control" unique_id=1071088922]
 layout_mode = 3
@@ -92,5 +95,45 @@ theme_override_fonts/font = ExtResource("4_dh6w5")
 theme_override_font_sizes/font_size = 18
 text = "3,333,333/3,666,666 XP"
 
+[node name="MatchIndicator" type="ColorRect" parent="." unique_id=2095187672]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 0.065
+color = Color(0.20392157, 0.39215687, 0.92156863, 0.8509804)
+
+[node name="CoolTexture" type="TextureRect" parent="MatchIndicator" unique_id=388794082]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.35
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MatchTime" type="RichTextLabel" parent="MatchIndicator" unique_id=1596490357]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_fonts/normal_font = ExtResource("5_dh6w5")
+theme_override_font_sizes/normal_font_size = 46
+bbcode_enabled = true
+text = "Finding Match: 00:14 (01:17)"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="StartingFrame" parent="." unique_id=1280266820 instance=ExtResource("5_mwtie")]
+layout_mode = 1
+
+[node name="ServerBrowser" parent="." unique_id=1608289105 instance=ExtResource("6_nec42")]
+visible = false
+layout_mode = 1
+
+[node name="Loadouts" parent="." unique_id=1547506639 instance=ExtResource("7_dh6w5")]
+visible = false
 layout_mode = 1

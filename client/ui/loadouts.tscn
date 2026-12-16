@@ -13,7 +13,7 @@ bg_color = Color(0.92156863, 0.14242235, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nobcx"]
 bg_color = Color(0.32941177, 0.654902, 1, 0.3019608)
 
-[node name="StartingFrame" type="Control" unique_id=1280266820]
+[node name="Loadouts" type="Control" unique_id=1280266820]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +31,9 @@ anchor_right = 1.0
 anchor_bottom = 0.95
 
 [node name="Viewport" type="SubViewport" parent="WeaponViewportContainer" unique_id=470128249]
+handle_input_locally = false
 size = Vector2i(1440, 864)
+render_target_update_mode = 4
 
 [node name="WeaponCategory" type="VBoxContainer" parent="." unique_id=584019124]
 layout_mode = 1

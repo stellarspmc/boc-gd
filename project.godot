@@ -21,7 +21,7 @@ It is still working in progress so stay tuned for the game!
 
 # DICE don't copyright us please........
 * Columbus is the capital of Ohio so you should understand now."
-config/version="0.1a"
+config/version="0.2b"
 run/main_scene="uid://c1oliccc4fa3a"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/image="uid://b508vdeo43ide"

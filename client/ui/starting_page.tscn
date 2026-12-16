@@ -3,10 +3,10 @@
 [ext_resource type="FontFile" uid="uid://b8ee310rh3s27" path="res://resources/fonts/Karla-Regular.ttf" id="1_apxc8"]
 [ext_resource type="Script" uid="uid://3u7x7ao0jh5n" path="res://client/ui/starting_page.gd" id="1_f10ce"]
 [ext_resource type="Texture2D" uid="uid://cqdm10u6f8ihs" path="res://resources/ui/background.png" id="1_niwhi"]
-[ext_resource type="FontFile" uid="uid://dsvg76uy8st4u" path="res://resources/fonts/Karla-ExtraLight.ttf" id="3_q5ypb"]
 [ext_resource type="Texture2D" uid="uid://n57yisg7t6mu" path="res://resources/maps/bocmap_shipment.png" id="5_qna1l"]
 [ext_resource type="Texture2D" uid="uid://d56upcclsgp6" path="res://resources/ui/cash.jpg" id="6_d1iqq"]
 [ext_resource type="FontFile" uid="uid://c7efnw0l5c7iw" path="res://resources/fonts/Karla-Bold.ttf" id="7_iyylp"]
+[ext_resource type="Texture2D" uid="uid://d2ml665yrrfpt" path="res://resources/achievements/pl.png" id="7_ogii3"]
 [ext_resource type="Texture2D" uid="uid://brehf0wa2tdc2" path="res://resources/maps/bocmap_garden.png" id="8_wfai6"]
 [ext_resource type="Texture2D" uid="uid://bcvsp0jjyhimn" path="res://resources/ui/armory.jpg" id="8_wijyx"]
 [ext_resource type="Texture2D" uid="uid://8w05h5m7j3xw" path="res://resources/ui/pfplayer.png" id="9_6h4i7"]
@@ -89,7 +89,7 @@ anchor_right = 0.904
 anchor_bottom = 0.275
 theme_override_fonts/font = ExtResource("7_iyylp")
 theme_override_font_sizes/font_size = 30
-text = "Deploy"
+text = "Quick Match"
 
 [node name="TipLabel" type="Label" parent="Battle/Deploy" unique_id=1253263739]
 layout_mode = 1
@@ -98,10 +98,9 @@ anchor_left = 0.075
 anchor_top = 0.7
 anchor_right = 0.475
 anchor_bottom = 0.85
-theme_override_fonts/font = ExtResource("3_q5ypb")
+theme_override_fonts/font = ExtResource("1_apxc8")
 theme_override_font_sizes/font_size = 12
-text = "Deploy Ingame"
-horizontal_alignment = 1
+text = "    Find A Match"
 vertical_alignment = 1
 
 [node name="Description" type="Label" parent="Battle/Deploy" unique_id=1288477429]
@@ -113,7 +112,7 @@ anchor_right = 0.904
 anchor_bottom = 0.4
 theme_override_fonts/font = ExtResource("1_apxc8")
 theme_override_font_sizes/font_size = 14
-text = "We want you to fight for chaos."
+text = "  We want you to fight for chaos."
 
 [node name="BorderPanel" type="Panel" parent="Battle/Deploy" unique_id=1499799998]
 layout_mode = 1
@@ -141,7 +140,7 @@ anchor_right = 0.904
 anchor_bottom = 0.4
 theme_override_fonts/font = ExtResource("1_apxc8")
 theme_override_font_sizes/font_size = 14
-text = "Find the map you like!"
+text = "  Find the weirdest match of all time here!"
 
 [node name="TipLabel" type="Label" parent="Battle/ServerList" unique_id=43914805]
 layout_mode = 1
@@ -150,10 +149,9 @@ anchor_left = 0.075
 anchor_top = 0.7
 anchor_right = 0.475
 anchor_bottom = 0.85
-theme_override_fonts/font = ExtResource("3_q5ypb")
+theme_override_fonts/font = ExtResource("1_apxc8")
 theme_override_font_sizes/font_size = 12
-text = "Browse Servers"
-horizontal_alignment = 1
+text = "    Browse Servers"
 vertical_alignment = 1
 
 [node name="Title" type="Label" parent="Battle/ServerList" unique_id=1582279570]
@@ -166,9 +164,61 @@ anchor_bottom = 0.275
 offset_bottom = 1.5983963
 theme_override_fonts/font = ExtResource("7_iyylp")
 theme_override_font_sizes/font_size = 30
-text = "Server List"
+text = "Server Browser"
 
 [node name="BorderPanel" type="Panel" parent="Battle/ServerList" unique_id=969063849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+
+[node name="HostMatch" type="TextureButton" parent="Battle" unique_id=302144330]
+custom_minimum_size = Vector2(360, 240)
+layout_mode = 2
+texture_normal = ExtResource("7_ogii3")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Description" type="Label" parent="Battle/HostMatch" unique_id=1200494153]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.3
+anchor_right = 0.904
+anchor_bottom = 0.4
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 14
+text = "  Go crazy in your match!"
+
+[node name="TipLabel" type="Label" parent="Battle/HostMatch" unique_id=318692916]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.7
+anchor_right = 0.475
+anchor_bottom = 0.85
+theme_override_fonts/font = ExtResource("1_apxc8")
+theme_override_font_sizes/font_size = 12
+text = "    Host Game"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Battle/HostMatch" unique_id=1533278051]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.1
+anchor_right = 0.904
+anchor_bottom = 0.275
+offset_bottom = 1.5983963
+theme_override_fonts/font = ExtResource("7_iyylp")
+theme_override_font_sizes/font_size = 30
+text = "Host Your Battle"
+
+[node name="BorderPanel" type="Panel" parent="Battle/HostMatch" unique_id=354624155]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -572,6 +622,7 @@ text = "917"
 [connection signal="pressed" from="ChangeMode/Retrieve" to="." method="_on_retrieve_pressed"]
 [connection signal="pressed" from="Battle/Deploy" to="." method="_on_deploy_pressed"]
 [connection signal="pressed" from="Battle/ServerList" to="." method="_on_server_list_pressed"]
+[connection signal="pressed" from="Battle/HostMatch" to="." method="_on_host_match_pressed"]
 [connection signal="pressed" from="Information/Money" to="." method="_on_money_pressed"]
 [connection signal="pressed" from="Information/Stage" to="." method="_on_stage_pressed"]
 [connection signal="pressed" from="BottomMenu/Loadouts" to="." method="_on_loadouts_pressed"]

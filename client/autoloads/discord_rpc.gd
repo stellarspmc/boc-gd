@@ -2,20 +2,22 @@ extends Node
 
 @onready var presence: = DiscordRichPresence.new()
 
+@onready var _timestamp: = int(Time.get_unix_time_from_system())
+@onready var _details: String = "Version %s" % ProjectSettings.get_setting("application/config/version")
+var _state: String = "In The Menus"
+var _large_image: String = ""
+var _small_image: String = ""
+
 func _ready():
 	presence.app_id = "942368160047300618"
 	add_child(presence)
+	_update()
 
-	presence.set_activity({
-		#"details": "lol hi",
-		"state": "In The Menus",
-		"timestamps": {"start": int(Time.get_unix_time_from_system())},
-		"assets": {"large_image": "boc"},
-	})
-
-func set_rpc(details: String, state: String, small_image: String, large_image: = "boc"):
-	presence.set_activity({
-		"details": details,
-		"state": state,
-		"assets": {"large_image": large_image, "small_image": small_image}
-	})
+func set_details(details: String): _details = details; _update()
+func set_state(state: String): _state = state; _update()
+func set_large(img: String): _large_image = img; _update()
+func set_small(img: String): _small_image = img; _update()
+func _update(): 
+	var activity: = {"details": _details, "state": _state, "timestamps": {"start": _timestamp}, "assets": {"large_image": _large_image, "small_image": _small_image}}
+	if OS.is_debug_build(): print(activity)
+	presence.set_activity(activity)
