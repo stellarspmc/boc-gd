@@ -8,25 +8,25 @@ extends Control
 @onready var crosshair_center: ColorRect = $CrosshairCenter
 
 # Crosshair settings
-const LINE_WIDTH: float = 3
-const LINE_LENGTH: float = 10
-const CENTER_DOT_SIZE: float = 2
+const LINE_WIDTH: = 3.
+const LINE_LENGTH: = 10.
+const CENTER_DOT_SIZE: = 2.
 
 # spread settings
-@export var spread_smoothing: float = 10 # visual catch-up speed
-@export var fire_spread_step: float = 5.5 # added per shot (px)
-@export var fire_recovery_per_sec: float = 14 # decay when not firing (px/sec)
-@export var movement_influence: float = .35 # walking/sprint base fraction of max-min
-@export var sprint_extra_influence: float = .25 # extra when near sprint speed
-@export var air_influence: float = .5 # extra when airborne
+@export var spread_smoothing: = 10. # visual catch-up speed
+@export var fire_spread_step: = 5.5 # added per shot (px)
+@export var fire_recovery_per_sec: = 14. # decay when not firing (px/sec)
+@export var movement_influence: = .35 # walking/sprint base fraction of max-min
+@export var sprint_extra_influence: = .25 # extra when near sprint speed
+@export var air_influence: = .5 # extra when airborne
 
-var MIN_SPREAD: float = 20
-var MAX_SPREAD: float = 45
+var MIN_SPREAD: = 20.
+var MAX_SPREAD: = 45.
 
-var current_spread: float = MIN_SPREAD
-var fire_spread: float = 0
-var target_spread: float = MIN_SPREAD
-var is_aiming: bool = false
+var current_spread: = MIN_SPREAD
+var fire_spread: = .0
+var target_spread: = MIN_SPREAD
+var is_aiming: = false
 
 var weapons_manager: WeaponManager = null
 
@@ -54,7 +54,7 @@ func _process(delta: float):
 	_update_target_spread(delta)
 
 	# frame-rate independent
-	var t: float = 1 - exp(-spread_smoothing * delta)
+	var t: = 1 - exp(-spread_smoothing * delta)
 	current_spread = lerp(current_spread, target_spread, t)
 
 	_update_crosshair_positions()
@@ -67,8 +67,8 @@ func _update_target_spread(delta: float):
 	var movement_factor: float = 0
 	if ClientState.local_player and not is_aiming:
 		var player = ClientState.local_player
-		var vel: Vector3 = player.velocity
-		var horiz: float = Vector2(vel.x, vel.z).length()
+		var vel: Vector3 = player.net_velocity
+		var horiz: = Vector2(vel.x, vel.z).length()
 		var sprint_speed: float = player.sprint_speed if player.get("sprint_speed") else 12
 		var ratio: float = clamp(horiz / sprint_speed, 0, 1)
 
@@ -81,11 +81,11 @@ func _update_target_spread(delta: float):
 	# combine and clamp
 	target_spread = clamp(movement_spread + fire_spread, MIN_SPREAD, MAX_SPREAD)
 
-func _on_fire(_vec: Vector2):
+func _on_fire(_vec:):
 	if is_aiming: return
 	fire_spread = min(fire_spread + fire_spread_step, MAX_SPREAD - MIN_SPREAD)
 
-func _on_aim(aim: bool):
+func _on_aim(aim:):
 	is_aiming = aim
 	crosshair_top.visible = not aim
 	crosshair_bottom.visible = not aim
@@ -94,20 +94,20 @@ func _on_aim(aim: bool):
 	crosshair_center.visible = not aim
 
 func _update_crosshair_positions():
-	var center_x = size.x / 2.0
-	var center_y = size.y / 2.0
+	var center_x: = size.x / 2
+	var center_y: = size.y / 2
 	
-	crosshair_top.position = Vector2(center_x - LINE_WIDTH / 2.0, center_y - current_spread - LINE_LENGTH)
+	crosshair_top.position = Vector2(center_x - LINE_WIDTH / 2, center_y - current_spread - LINE_LENGTH)
 	crosshair_top.size = Vector2(LINE_WIDTH, LINE_LENGTH)
 	
-	crosshair_bottom.position = Vector2(center_x - LINE_WIDTH / 2.0, center_y + current_spread)
+	crosshair_bottom.position = Vector2(center_x - LINE_WIDTH / 2, center_y + current_spread)
 	crosshair_bottom.size = Vector2(LINE_WIDTH, LINE_LENGTH)
 	
-	crosshair_left.position = Vector2(center_x - current_spread - LINE_LENGTH, center_y - LINE_WIDTH / 2.0)
+	crosshair_left.position = Vector2(center_x - current_spread - LINE_LENGTH, center_y - LINE_WIDTH / 2)
 	crosshair_left.size = Vector2(LINE_LENGTH, LINE_WIDTH)
 	
-	crosshair_right.position = Vector2(center_x + current_spread, center_y - LINE_WIDTH / 2.0)
+	crosshair_right.position = Vector2(center_x + current_spread, center_y - LINE_WIDTH / 2)
 	crosshair_right.size = Vector2(LINE_LENGTH, LINE_WIDTH)
 	
-	crosshair_center.position = Vector2(center_x - CENTER_DOT_SIZE / 2.0, center_y - CENTER_DOT_SIZE / 2.0)
+	crosshair_center.position = Vector2(center_x - CENTER_DOT_SIZE / 2, center_y - CENTER_DOT_SIZE / 2)
 	crosshair_center.size = Vector2(CENTER_DOT_SIZE, CENTER_DOT_SIZE)

@@ -11,7 +11,8 @@ func setup(w: Weapon):
 	
 	ReloadTimer.timeout.connect(_on_timeout)
 	JamTimer.timeout.connect(_on_jam)
-	if weapon.owner_player and weapon.owner_player.is_multiplayer_authority():
+
+	if weapon.owner_player and weapon.owner_player.has_method("_is_local_player") and weapon.owner_player._is_local_player():
 		SignalStates.ReloadInput.connect(_on_reload)
 
 func _max_capacity() -> int:

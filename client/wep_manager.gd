@@ -8,21 +8,21 @@ class_name WeaponManager extends Node3D
 @onready var gun_mount: Node3D = $Arm/Right/GunMount
 @onready var anim_player: AnimationPlayer = $Arm/AnimationPlayer
 
-# Weapon index for switching
-# todo: change to server saved database?
-@export var equipped_weapon_ids: Array[String] = ["aek"] 
-var current_weapon_index: int = 0
+@export var equipped_weapon_ids: Array[String] = ["aek"] # todo: change this lol
+var current_weapon_index: = 0
 var current_weapon: Weapon
 
-var aim_marker: Marker3D = null # only present within the weapon ($StandardAimPosition)
-var is_aiming: bool = false
+var is_aiming: = false
 
-var bob_time: float = 0.0
-var current_sway: Vector3 = Vector3.ZERO
+var bob_time: = .0
+var current_sway: = Vector3.ZERO
 
 @export var weapon_logic_scene: PackedScene = preload("res://common/weapon/weapon_base.tscn")
 
-func _ready(): equip_weapon_by_index(0)
+func _ready(): 
+	equip_weapon_by_index(0)
+	var p := get_parent()
+	if p and p.has_method("_is_local_player") and p._is_local_player(): SignalStates.AimInput.connect(func(aim: bool): is_aiming = aim)
 
 func equip_weapon_by_index(index: int):
 	if index < 0 or index >= equipped_weapon_ids.size(): return
@@ -54,10 +54,8 @@ func equip_weapon_by_index(index: int):
 	var loaded_res = ResourceLoader.load(data.model)
 	var gun_model: Node3D
 
-	if loaded_res is PackedScene:
-		gun_model = (loaded_res as PackedScene).instantiate()
-	elif loaded_res is Node3D:
-		gun_model = (loaded_res as Node3D).duplicate()
+	if loaded_res is PackedScene: gun_model = (loaded_res as PackedScene).instantiate()
+	elif loaded_res is Node3D: gun_model = (loaded_res as Node3D).duplicate()
 	else:
 		push_warning("Unsupported model resource type for %s: %s" % [data.weapon_id, str(loaded_res)])
 		return
@@ -65,30 +63,26 @@ func equip_weapon_by_index(index: int):
 	gun_mount.add_child(gun_model)
 	gun_model.name = "weapon"
 	gun_model.scale = data.model_scale
-	# weird anim issues?
 
-	aim_marker = Marker3D.new()
-	aim_marker.name = "DynamicAimMarker"
-	gun_mount.add_child(aim_marker)
-		
-	aim_marker.position = data.aim_position
-	aim_marker.rotation_degrees = data.aim_rotation
-	
 	current_weapon_index = index
 	
 	if data.anim_idle: anim_player.play(data.anim_idle)
 
 func _process(delta: float):
-	global_position = global_position.lerp(main_camera.global_position, 50.0 * delta)
+	global_position = global_position.lerp(main_camera.global_position, 50 * delta)
 	global_rotation = main_camera.global_rotation
 	
-	var target_pos: = Vector3(0, -.215, 0)
-	if is_aiming and aim_marker: target_pos = aim_marker.position
-	arm_instance.position = arm_instance.position.lerp(target_pos, 12.0 * delta)
-	
-	var speed: = ClientState.local_player.velocity.length()
-	if speed > 0.1 and ClientState.local_player.is_on_floor():
-		bob_time += delta * speed * 0.5
+	var target_pos: = current_weapon.weapon_data.aim_position if is_aiming else Vector3(0, -.215, 0)
+	var target_rot: = current_weapon.weapon_data.aim_rotation if is_aiming else Vector3.ZERO
+
+	arm_instance.position = arm_instance.position.lerp(target_pos, 12 * delta)
+	arm_instance.rotation_degrees = arm_instance.rotation_degrees.lerp(target_rot, 12 * delta)
+
+	var player: = ClientState.local_player
+	var speed: = player.net_velocity.length() as float if player else .0
+
+	if speed > .1 and player and player.net_on_floor:
+		bob_time += delta * speed * .5
 		arm_instance.position += Vector3(sin(bob_time) * .002, cos(bob_time * 2) * .002, 0)
 	else:
 		bob_time += delta

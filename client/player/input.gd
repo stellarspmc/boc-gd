@@ -6,8 +6,8 @@ func _ready(): Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 func _input(event: InputEvent): # todo add toggle aim?
 	if event.is_action_pressed("aim_mode"): SignalStates.AimInput.emit(true); NetworkManager.request("aim", [true])
 	elif event.is_action_released("aim_mode"): SignalStates.AimInput.emit(false); NetworkManager.request("aim", [false])
-	elif event.is_action_pressed("fire"): NetworkManager.request("fire", [true])
-	elif event.is_action_released("fire"): NetworkManager.request("fire", [false])
+	elif event.is_action_pressed("fire"): SignalStates.FireInput.emit(true); NetworkManager.request("fire", [true])
+	elif event.is_action_released("fire"): SignalStates.FireInput.emit(false); NetworkManager.request("fire", [false])
 
 	# since i didnt bind / didnt bother to bind, using this for now
 	if event is InputEventKey and event.pressed and not event.echo and OS.is_debug_build():

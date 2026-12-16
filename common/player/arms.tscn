@@ -5,14 +5,14 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_8ipmw"]
 material = ExtResource("1_t2cb7")
-size = Vector3(0.75, 0.15, 0.15)
+size = Vector3(0.15, 0.15, 0.75)
 subdivide_width = 1
 subdivide_height = 1
 subdivide_depth = 1
 
 [sub_resource type="BoxMesh" id="BoxMesh_p2dyn"]
 material = ExtResource("2_2k0fr")
-size = Vector3(0.75, 0.15, 0.15)
+size = Vector3(0.15, 0.15, 0.75)
 subdivide_width = 1
 subdivide_height = 1
 subdivide_depth = 1
@@ -29,7 +29,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0.25)]
+"values": [Vector3(-0.25, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -53,7 +53,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, -0.17642623)]
+"values": [Vector3(0.25, 0, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -77,7 +77,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.0026448928, -0.0024530776, 0.012395253)]
+"values": [Vector3(0, -1.5707964, 0)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -89,7 +89,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.42, 0, 0.075)]
+"values": [Vector3(-0.07259166, 0, -0.43564042)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bnmoq"]
@@ -97,7 +97,7 @@ _data = {
 &"RESET": SubResource("Animation_at8p0")
 }
 
-[sub_resource type="Animation" id="Animation_2k0fr"]
+[sub_resource type="Animation" id="Animation_1g2yb"]
 resource_name = "rifle_idle"
 length = 0.001
 tracks/0/type = "value"
@@ -110,7 +110,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.29540512, -0.061157838, 0.12888357)]
+"values": [Vector3(-0.17, -0.06, -0.52380776)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -122,7 +122,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.06864714, -0.45337126, -0.18094046)]
+"values": [Vector3(0.13311374, -0.50584406, 0.26540816)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -134,7 +134,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, -0.17642623)]
+"values": [Vector3(0.145, 0, -0.17)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -146,7 +146,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, -0.029962674)]
+"values": [Vector3(0, 0, -0.029670598)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -158,7 +158,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.0026448928, -0.0024530776, 0.012395253)]
+"values": [Vector3(0, -1.5707964, 0)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -170,122 +170,22 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.42, 0, 0.075)]
-}
-
-[sub_resource type="Animation" id="Animation_a0umx"]
-resource_name = "rifle_inspect"
-length = 2.0
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Right/GunMount/weapon")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, -0.42, 0, 0.075)
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Left:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.77),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(-0.03826493, 0, 0.15354007), Vector3(-0.2945928, -0.074789196, 0.21658033)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Left:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.77),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, -0.3649538, 0), Vector3(-0.061805267, -0.35991362, -0.16268763)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Right:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.77),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, -0.17642623), Vector3(0, 0, -0.17642623)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Right:rotation")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.77),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.19415334, 0.20759167, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_1oin0"]
-resource_name = "rifle_reload"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Left:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0.25)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Right:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, -0.17642623)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Right:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(-0.07259166, 0, -0.43564042)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_at8p0"]
 _data = {
-&"rifle_idle": SubResource("Animation_2k0fr"),
-&"rifle_inspect": SubResource("Animation_a0umx"),
-&"rifle_reload": SubResource("Animation_1oin0")
+&"rifle_idle": SubResource("Animation_1g2yb")
 }
 
 [node name="Arm" type="Node3D" unique_id=1604815660]
 
 [node name="Left" type="MeshInstance3D" parent="." unique_id=1227906174]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0.25)
+transform = Transform3D(0.9999999, 0, 0, 0, 1.0000002, 0, 0, 0, 1, -0.25, 0, 0)
 mesh = SubResource("BoxMesh_8ipmw")
 
 [node name="Right" type="MeshInstance3D" parent="." unique_id=1571410314]
-transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -0.17642623)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.25, 0, 0)
 mesh = SubResource("BoxMesh_p2dyn")
 
 [node name="GunMount" type="Node3D" parent="Right" unique_id=932436008]
@@ -295,6 +195,7 @@ libraries/ = SubResource("AnimationLibrary_bnmoq")
 libraries/anim = SubResource("AnimationLibrary_at8p0")
 
 [node name="Center" type="Marker3D" parent="." unique_id=2074314024]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="TestCamera" type="Camera3D" parent="Center" unique_id=445107053]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.215, 0)

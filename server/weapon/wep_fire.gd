@@ -8,13 +8,14 @@ class_name WeaponFireModule extends Node
 @onready var CooldownTimer: Timer = $CooldownTimer
 
 var weapon: Weapon
-var cooldown: = 60 as float / 700
+var cooldown: = 60 / 700.
 func setup(w: Weapon):
 	weapon = w
-	if w.weapon_data: cooldown = 60 as float / w.weapon_data.rpm_fm.values()[0] as float
+	if w.weapon_data: cooldown = 60. / w.weapon_data.rpm_fm.values()[0]
 	
 	CooldownTimer.timeout.connect(_on_timeout)
-	if weapon.owner_player and weapon.owner_player.is_multiplayer_authority():
+	
+	if weapon.owner_player and weapon.owner_player.has_method("_is_local_player") and weapon.owner_player._is_local_player():
 		SignalStates.FireInput.connect(_on_fire)
 
 func _try_start_firing():
@@ -68,12 +69,9 @@ func _on_timeout():
 	elif weapon.current_fm == WeaponData.FireMode.A: _fire_once()
 
 func _fire_once():
-	var shooter: Node = weapon.owner_player
-	var shooter_peer: int = 0
-	if shooter != null:
-		shooter_peer = shooter.get_multiplayer_authority()
-		if shooter_peer <= 0:
-			shooter_peer = multiplayer.get_unique_id()
+	var shooter: = weapon.owner_player
+	var shooter_peer: = 0
+	if shooter != null: shooter_peer = multiplayer.get_unique_id() if shooter.owner_peer_id <= 0 else shooter.owner_peer_id
 
 	weapon.current_mag -= 1 # todo: maybe a gun can fire 2+ bullets at the same time?
 

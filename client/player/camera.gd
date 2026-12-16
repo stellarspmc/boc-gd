@@ -15,8 +15,7 @@ var recoil_current: Vector2 = Vector2.ZERO
 
 func _ready():
 	var p: = get_parent()
-	var is_auth: = p != null and p.has_method("is_multiplayer_authority") and p.is_multiplayer_authority()
-	if is_auth:
+	if p != null and p.has_method("_is_local_player") and p._is_local_player():
 		SignalStates.PlayerRunning.connect(_on_sprint)
 		SignalStates.WeaponRecoil.connect(_on_recoil)
 		SignalStates.AimInput.connect(_on_aim)
@@ -31,7 +30,7 @@ func _process(delta: float):
 	recoil_node.rotation_degrees.x = recoil_current.x
 	recoil_node.rotation_degrees.y = recoil_current.y
 
-func _on_recoil(v: Vector2): recoil_target += v * (.2 if is_aiming else 1.0)
+func _on_recoil(v: Vector2): recoil_target += v * (.2 if is_aiming else 1.)
 func _on_sprint(sprinting: bool):
 	is_sprinting = sprinting
 	_update_target_fov()

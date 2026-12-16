@@ -53,38 +53,8 @@ navigation_mesh = SubResource("NavigationMesh_11gm3")
 
 [node name="Enemies" type="Node3D" parent="." unique_id=546610455]
 
-[node name="Spawner" parent="Enemies" unique_id=1209733477 instance=ExtResource("6_7kfrt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0, -41)
-item = ExtResource("7_0j8eb")
-spawn_time = 2.0
-max_items = 2
-
-[node name="Spawner2" parent="Enemies" unique_id=1991087990 instance=ExtResource("6_7kfrt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -57)
-item = ExtResource("7_0j8eb")
-spawn_time = 2.0
-max_items = 2
-
-[node name="Spawner3" parent="Enemies" unique_id=441711825 instance=ExtResource("6_7kfrt")]
+[node name="Spawner" parent="Enemies" unique_id=441711825 instance=ExtResource("6_7kfrt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -69)
-item = ExtResource("7_0j8eb")
-spawn_time = 2.0
-max_items = 2
-
-[node name="Spawner4" parent="Enemies" unique_id=2016675943 instance=ExtResource("6_7kfrt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -70)
-item = ExtResource("7_0j8eb")
-spawn_time = 2.0
-max_items = 2
-
-[node name="Spawner5" parent="Enemies" unique_id=430676538 instance=ExtResource("6_7kfrt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.770529, 0, -68.9037)
-item = ExtResource("7_0j8eb")
-spawn_time = 2.0
-max_items = 2
-
-[node name="Spawner6" parent="Enemies" unique_id=988948671 instance=ExtResource("6_7kfrt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.043095, 0, -45.705246)
 item = ExtResource("7_0j8eb")
 spawn_time = 2.0
 max_items = 2
