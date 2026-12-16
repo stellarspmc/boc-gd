@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "b133"
+rank = 76
+name = "BMP133"
+description = "The BMP133 is a reliable pump-action shotgun used for hunting, home defense, and law enforcement."
+weight = 1.5
+ads_time = 0.1
+muzzle_velocity = 368.2
+ammo_type = 26
+mag_size = 4
+reserve_ammo = 36
+chamber = true
+head_multiplier = 1.2
+spread = Vector2(0.15, 0.4)

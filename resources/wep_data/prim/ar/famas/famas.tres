@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "famas"
+rank = 38
+name = "FAMAS"
+description = "The FAMAS is a French bullpup assault rifle renowned for its high rate of fire, compact design, and ergonomic features, making it effective in close to mid-range combat."
+weight = 3.61
+ads_time = 1
+muzzle_velocity = 882
+ammo_type = 0
+mag_size = 25
+reserve_ammo = 100
+reload_time = 2.3
+jam_time = 0.7
+chamber = true
+rpm_fm = {"A": 950, "B": 950, "S": 950}
+base_damage = Vector2(34, 20)
+damage_falloff = Vector2(17, 24)
+head_multiplier = 1.1
+spread = Vector2(10, 20)

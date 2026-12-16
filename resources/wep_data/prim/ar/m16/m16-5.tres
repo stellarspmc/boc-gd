@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m16-5"
+rank = 57
+name = "M16A5"
+description = "Since when is there an M16A5?"
+weight = 3.3
+ads_time = 1
+muzzle_velocity = 504
+ammo_type = 12
+mag_size = 15
+reserve_ammo = 75
+reload_time = 1.6
+jam_time = 2
+chamber = true
+rpm_fm = {"A": 1200}
+base_damage = Vector2(24, 16)
+damage_falloff = Vector2(7, 12.6)
+head_multiplier = 1.13
+spread = Vector2(0.1, 0.2)

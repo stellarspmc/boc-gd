@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "axis2"
+rank = 34
+name = "AXIS II"
+weight = 2.86
+ads_time = 0.1
+muzzle_velocity = 649.6
+ammo_type = 2
+mag_size = 4
+reserve_ammo = 36
+chamber = true
+rpm_fm = {"B": 48}
+base_damage = Vector2(33, 19)
+damage_falloff = Vector2(18.2, 42)
+head_multiplier = 4
+spread = Vector2(1, 2.5)

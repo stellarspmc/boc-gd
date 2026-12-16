@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "hk33"
+rank = 33
+name = "HK33"
+description = "The HK33 is a compact 5.56×45mm assault rifle. Known for its lightweight design and versatility, the HK33 is a popular choice in close-quarters combat scenarios."
+weight = 3.81
+ads_time = 1
+muzzle_velocity = 840
+ammo_type = 0
+mag_size = 30
+reserve_ammo = 120
+reload_time = 2.6
+jam_time = 0.4
+chamber = true
+rpm_fm = {"A": 700, "S": 700}
+base_damage = Vector2(32, 28)
+damage_falloff = Vector2(21, 33)
+head_multiplier = 1.1
+spread = Vector2(10, 20)

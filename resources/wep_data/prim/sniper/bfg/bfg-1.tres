@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "bfg-1"
+rank = 146
+name = "BFG-50A"
+description = "The BFG50A is a semi-automatic .50 caliber sniper rifle made by Serbu Firearms. It has a bullpup design, a detachable magazine, and is known for its power and effectiveness at long distances."
+ads_time = 0.1
+muzzle_velocity = 784
+ammo_type = 9
+mag_size = 3
+reserve_ammo = 36
+chamber = true
+rpm_fm = {"S": 35}
+base_damage = Vector2(95, 90)
+head_multiplier = 1.3

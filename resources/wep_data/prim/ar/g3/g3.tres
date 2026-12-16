@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "g3"
+rank = 3
+name = "G3A3"
+description = "The G3A3 is a German battle rifle chambered in 7.62×51mm NATO. Featuring a robust design, it offers semi-automatic and selective fire modes, making it effective for various combat scenarios."
+weight = 4.41
+ads_time = 1.2
+muzzle_velocity = 728
+ammo_type = 3
+mag_size = 10
+reserve_ammo = 60
+reload_time = 3
+jam_time = 0.4
+chamber = true
+rpm_fm = {"A": 600, "S": 600}
+base_damage = Vector2(43, 36)
+damage_falloff = Vector2(8.3, 17)
+head_multiplier = 1.1
+spread = Vector2(125, 160)
+recoil = {"Tilt": Vector2(-3.3, -3.3), "Yaw": Vector2(3.5, 4.3)}

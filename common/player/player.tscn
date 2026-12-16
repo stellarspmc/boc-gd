@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dau5ewl1inltl" path="res://common/player/player.gd" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://cgioimq153itn" path="res://client/player/camera.gd" id="2_boad6"]
+[ext_resource type="Material" uid="uid://onk5amtjoel5" path="res://resources/materials/black_mat.material" id="2_uslh8"]
 [ext_resource type="Script" uid="uid://b47n72omtncwa" path="res://client/wep_manager.gd" id="3_w3sq2"]
 [ext_resource type="PackedScene" uid="uid://ce2nh8u4n8rn5" path="res://common/player/arms.tscn" id="4_hg6s5"]
 [ext_resource type="Script" uid="uid://gku3bplish0s" path="res://common/utils/weapon_sub_viewport.gd" id="17_tqiix"]
@@ -11,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://ol7ybyeu817g" path="res://common/player/sfx/footstep_metal.ogg" id="21_g4c7l"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_t5cbi"]
+material = ExtResource("2_uslh8")
 radius = 0.35
 height = 1.85
 

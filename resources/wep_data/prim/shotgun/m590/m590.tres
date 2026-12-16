@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m590"
+rank = 33
+name = "M590"
+description = "The Mossberg 500 is a series of pump action shotguns manufactured by O.F. Mossberg & Sons."
+weight = 2.49
+ads_time = 0.1
+muzzle_velocity = 369.6
+ammo_type = 26
+mag_size = 6
+reserve_ammo = 42
+chamber = true
+head_multiplier = 1.2
+spread = Vector2(0.15, 0.4)

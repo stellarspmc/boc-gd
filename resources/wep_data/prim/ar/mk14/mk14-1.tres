@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "mk14-1"
+rank = 89
+name = "MK14 HMF"
+description = "Heavy Metal Fury modded MK14 EBR, now with deplated uranium rounds.... trades the ability to full auto for the damage."
+weight = 6.11
+ads_time = 1
+muzzle_velocity = 896
+ammo_type = 29
+mag_size = 5
+reserve_ammo = 100
+reload_time = 4.2
+jam_time = 4.6
+chamber = true
+rpm_fm = {"S": 725}
+base_damage = Vector2(81, 69)
+head_multiplier = 1.05
+spread = Vector2(10, 27)

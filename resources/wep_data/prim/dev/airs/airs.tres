@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "airs"
+rank = -1
+name = "AIR STRIKE"
+description = "nuke 0.5"
+weight = 100
+ads_time = 0.1
+muzzle_velocity = 11
+ammo_type = 29
+mag_size = 1
+reserve_ammo = 42
+chamber = false
+rpm_fm = {"S": 0}
+base_damage = Vector2(102, 100)
+damage_falloff = Vector2(280, 336)
+head_multiplier = 80
+spread = Vector2(0, 0)

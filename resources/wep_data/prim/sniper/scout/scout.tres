@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "scout"
+rank = 55
+name = "STEYR SCOUT"
+description = "The Steyr Scout is a modern bolt-action rifle designed by Steyr Mannlicher, an Austrian firearms manufacturer."
+weight = 3
+ads_time = 0.1
+muzzle_velocity = 840
+ammo_type = 0
+mag_size = 5
+reserve_ammo = 40
+chamber = true
+rpm_fm = {"S": 85}
+base_damage = Vector2(36, 25)
+damage_falloff = Vector2(21, 35)
+head_multiplier = 4
+spread = Vector2(0.2, 0.5)

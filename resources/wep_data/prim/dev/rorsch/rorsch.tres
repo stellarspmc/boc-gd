@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "rorsch"
+rank = -1
+name = "RG107"
+description = "haha funny rorsch mk1 thingy yay funny"
+weight = 15
+ads_time = 3
+muzzle_velocity = 1
+ammo_type = 29
+mag_size = 10
+reserve_ammo = 60
+reload_time = 7
+jam_time = 9
+chamber = true
+rpm_fm = {"A": 2400, "S": 2400}
+base_damage = Vector2(120, 115)
+damage_falloff = Vector2(28.6, 37.3)
+head_multiplier = 1.25
+spread = Vector2(1, 199)

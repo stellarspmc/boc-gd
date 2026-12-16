@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "bm4"
+rank = 69
+name = "BM4"
+description = "The BM4 is a popular semi-automatic shotgun known for its reliability and versatility. It is commonly used by military and law enforcement agencies around the world."
+weight = 3.54
+ads_time = 0.1
+muzzle_velocity = 364
+ammo_type = 26
+mag_size = 5
+reserve_ammo = 40
+chamber = false
+head_multiplier = 1.2
+spread = Vector2(0.15, 0.4)

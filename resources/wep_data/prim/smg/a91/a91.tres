@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "a91"
+rank = 91
+name = "A91"
+description = "The A-91 is a bullpup assault rifle developed during the 1990s by KBP Instrument Design Bureau in Tula, Soviet Union as an offspring of the 9A-91 firearm family."
+weight = 3.97
+ads_time = 0.1
+muzzle_velocity = 656.6
+ammo_type = 1
+mag_size = 30
+reserve_ammo = 120
+reload_time = 1.7
+jam_time = 2.3
+chamber = true
+rpm_fm = {"A": 800, "S": 800}
+base_damage = Vector2(25, 18)
+damage_falloff = Vector2(25, 65)
+head_multiplier = 1.05
+spread = Vector2(10, 20)

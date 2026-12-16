@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "uzi"
+rank = 13
+name = "UZI"
+ads_time = 0.1
+ammo_type = 11
+mag_size = 32
+reserve_ammo = 96
+chamber = false
+rpm_fm = {"A": 1200}
+head_multiplier = 1.1
+spread = Vector2(0.05, 0.2)

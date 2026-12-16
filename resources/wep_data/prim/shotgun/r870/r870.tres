@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "r870"
+rank = 3
+name = "R870"
+description = "The Remington Model 870 is a pump-action shotgun manufactured by Remington Arms Company, LLC."
+weight = 3.4
+ads_time = 0.1
+muzzle_velocity = 336
+ammo_type = 26
+mag_size = 7
+reserve_ammo = 42
+reload_time = 0.5
+jam_time = 0.3
+chamber = true
+head_multiplier = 1.2
+spread = Vector2(0.15, 0.4)

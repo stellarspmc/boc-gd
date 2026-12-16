@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "l85"
+rank = 85
+name = "L85A2"
+description = "The L85A2 is an upgraded variant of the original L85A1 assault rifle. Does anyone actually use this weapon?"
+weight = 3.82
+ads_time = 1
+muzzle_velocity = 826
+ammo_type = 0
+mag_size = 30
+reserve_ammo = 120
+reload_time = 2.6
+jam_time = 3
+chamber = true
+rpm_fm = {"A": 610, "S": 610}
+base_damage = Vector2(31, 23)
+damage_falloff = Vector2(18.2, 28)
+head_multiplier = 1.1
+spread = Vector2(10, 20)

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "b1918"
+rank = 66
+name = "BAR-1918"
+description = "The M1918 is a historic American automatic rifle, also known as the Browning Automatic Rifle (BAR). It was used during World War I and World War II."
+weight = 7.25
+ads_time = 0.1
+muzzle_velocity = 784
+ammo_type = 6
+mag_size = 20
+reserve_ammo = 100
+chamber = true
+rpm_fm = {"A": 550}
+base_damage = Vector2(39, 26)
+head_multiplier = 1.1
+spread = Vector2(0.25, 0.7)

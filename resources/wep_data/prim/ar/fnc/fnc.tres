@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "fnc"
+rank = 68
+name = "FN FNC"
+weight = 3.8
+ads_time = 1
+muzzle_velocity = 854
+ammo_type = 0
+mag_size = 20
+reserve_ammo = 100
+reload_time = 2.9
+jam_time = 3.4
+chamber = true
+rpm_fm = {"A": 700, "B": 700, "S": 700}
+base_damage = Vector2(33, 27)
+damage_falloff = Vector2(15.4, 26.6)
+head_multiplier = 1.15
+spread = Vector2(10, 20)

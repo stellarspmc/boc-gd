@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "sg543-1"
+rank = 54
+name = "SG 540"
+ads_time = 0.1
+muzzle_velocity = 900.2
+ammo_type = 0
+mag_size = 20
+reserve_ammo = 100
+chamber = true
+rpm_fm = {"A": 650, "S": 650}
+head_multiplier = 1.1
+spread = Vector2(10, 20)

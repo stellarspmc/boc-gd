@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "ast"
+rank = 86
+name = "ARMSEL STRIKER"
+description = "The Striker is a shotgun designed in 1981 by Hilton R. Walker. It is 12-gauge combat shotgun using a revolving cylinder feed."
+weight = 4.2
+ads_time = 0.1
+muzzle_velocity = 392
+ammo_type = 26
+mag_size = 12
+reserve_ammo = 60
+chamber = false
+rpm_fm = {"A": 350}
+head_multiplier = 1.1
+spread = Vector2(0.15, 0.4)

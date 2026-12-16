@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "cms20"
+rank = 174
+name = "CMS20"
+ads_time = 0.1
+muzzle_velocity = 448
+ammo_type = 22
+mag_size = 5
+reserve_ammo = 40
+chamber = true
+rpm_fm = {"S": 66}
+base_damage = Vector2(99, 97)
+damage_falloff = Vector2(21, 49)
+head_multiplier = 1.3
+spread = Vector2(1, 3)

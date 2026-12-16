@@ -1,48 +1,49 @@
 class_name WeaponData extends Resource
 
-@export var rank: int = 1
-@export var name: String = ""
-@export var weapon_id: String = ""
-@export var description: String = ""
+@export var weapon_id: = ""
+@export var rank: = 1
+@export var name: = ""
+@export var description: = ""
 @export var weight: float
 
 @export var ads_time: float
 @export var muzzle_velocity: float
 
-@export var ammo_type: BulletType = BulletType._556x45
-@export var mag_size: int = 30
-@export var reserve_ammo: int = 120
+@export var ammo_type: = BulletType._556x45
+@export var mag_size: = 30
+@export var reserve_ammo: = 120
 @export var reload_time: float
 @export var jam_time: float
-@export var chamber: bool = true
+@export var chamber: = true
 
-@export var rpm_fm: Dictionary = { A = 900, S = 900 } # no need to define as float, done in code
-@export var burst_rounds: int = 1 # 1 = semi/auto depending on other logic
-@export var pellet_count: int = 1 # >1 for shotguns
-@export var is_bolted: bool = false
+@export var rpm_fm: = { A = 900, S = 900 } # no need to define as float, done in code
+@export var burst_rounds: = 3 # for burst, won't affect A/S
+@export var pellet_count: = 8 # for shotguns
+@export var is_bolted: = false
+@export var is_pumped: = false
 
 @export var base_damage: Vector2
 @export var damage_falloff: Vector2
 @export var head_multiplier: float = 1.1
 @export var limb_multiplier: float = 0.95
 
-@export var spread: Vector2 = Vector2(45, 165)
-@export var recoil: Dictionary = {
+@export var spread: = Vector2(45, 165)
+@export var recoil: = {
 	Yaw = Vector2(-2.2, 3.2),
 	Tilt = Vector2(-1.8, 2.2)
 }
 
 
 @export var model: PackedScene
-@export var anim_idle: String = "anim/rifle_idle" # requires key / anim? not sure
-@export var anim_reload: String
+@export var anim_idle: = "anim/rifle_idle" # requires key / anim? not sure
+@export var anim_reload: = "anim/rifle_reload"
 @export var anim_sprint: String
 @export var anim_jammed: String
-@export var anim_inspect: String
+@export var anim_inspect: = "anim/rifle_inspect"
 
-@export var model_scale: Vector3 = Vector3(.12, .12, .12)
-@export var aim_position: Vector3 = Vector3(0, 0, 0)
-@export var aim_rotation: Vector3 = Vector3(0, 0, 0)
+@export var model_scale: = Vector3(.12, .12, .12)
+@export var aim_position: = Vector3(0, 0, 0)
+@export var aim_rotation: = Vector3(0, 0, 0)
 
 @export var weapon_source: String # credits
 

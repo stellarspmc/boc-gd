@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m1014"
+rank = 17
+name = "M1014"
+description = "The M1014 is a semi-automatic shotgun used by the United States military. It has a gas-operated system, a tubular magazine, and is known for its reliability and versatility in close-quarters combat situations."
+weight = 2.73
+ads_time = 0.1
+muzzle_velocity = 371
+ammo_type = 26
+mag_size = 7
+reserve_ammo = 42
+chamber = true
+head_multiplier = 1.2
+spread = Vector2(0.15, 0.4)

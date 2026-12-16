@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "ak103-2"
+rank = 82
+name = "AK-103M"
+description = "The AK-103M is a Russian assault rifle designed by small arms designer Mikhail Kalashnikov."
+weight = 3.8
+ads_time = 1
+muzzle_velocity = 672
+ammo_type = 4
+mag_size = 30
+reserve_ammo = 120
+chamber = true
+rpm_fm = {"A": 600, "S": 600}
+head_multiplier = 1.05

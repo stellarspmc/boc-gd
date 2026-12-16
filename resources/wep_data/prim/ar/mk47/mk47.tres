@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "mk47"
+rank = 47
+name = "MK47"
+weight = 2.69
+ads_time = 1
+muzzle_velocity = 803.6
+ammo_type = 4
+mag_size = 30
+reserve_ammo = 120
+reload_time = 2.6
+jam_time = 3.1
+chamber = true
+rpm_fm = {"S": 625}
+base_damage = Vector2(34, 26)
+damage_falloff = Vector2(11, 21)
+head_multiplier = 1.225
+spread = Vector2(10, 20)

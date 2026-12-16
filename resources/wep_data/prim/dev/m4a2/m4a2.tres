@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m4a2"
+rank = -1
+name = "M4A2 FULL"
+description = "admin testing"
+weight = 9.4
+ads_time = 0.1
+muzzle_velocity = 770
+ammo_type = 29
+mag_size = 69
+reserve_ammo = 420
+reload_time = 1.2
+jam_time = 1.8
+chamber = false
+rpm_fm = {"A": 1200, "B": 1200, "S": 1200}
+base_damage = Vector2(30, 20)
+damage_falloff = Vector2(13.4, 22.2)
+head_multiplier = 1.1
+spread = Vector2(1, 5)
+recoil = {"Tilt": Vector2(5, 5), "Yaw": Vector2(40, 40)}

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "aps"
+rank = 59
+name = "APS"
+weight = 3
+ads_time = 0.1
+muzzle_velocity = 322
+ammo_type = 29
+mag_size = 26
+reserve_ammo = 104
+reload_time = 2.1
+jam_time = 0.5
+chamber = true
+rpm_fm = {"A": 600, "S": 600}
+base_damage = Vector2(28, 17)
+damage_falloff = Vector2(9.8, 25.2)
+head_multiplier = 1.05
+spread = Vector2(10, 20)

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "kar98k"
+rank = 38
+name = "KAR98K"
+description = "WaW / PUBG / HLL / BF5 (wtf ur js gonna list all the games with the gun?)"
+weight = 3.7
+ads_time = 0.1
+muzzle_velocity = 697.2
+ammo_type = 19
+mag_size = 5
+reserve_ammo = 40
+chamber = true
+rpm_fm = {"B": 67}
+base_damage = Vector2(86, 81)
+damage_falloff = Vector2(41.2, 48)
+head_multiplier = 1.3
+spread = Vector2(0.5, 1.5)

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "usas12"
+rank = 145
+name = "USAS-12"
+description = "This weapon will haunt you even more in Shipment."
+weight = 5.4
+ads_time = 1.2
+muzzle_velocity = 336
+ammo_type = 26
+mag_size = 10
+reserve_ammo = 60
+reload_time = 2.3
+jam_time = 3
+chamber = false
+rpm_fm = {"A": 450}
+base_damage = Vector2(14, 10)
+damage_falloff = Vector2(4.2, 12.6)
+head_multiplier = 1.1
+spread = Vector2(0.45, 0.9)

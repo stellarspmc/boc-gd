@@ -8,6 +8,11 @@
 
 config_version=5
 
+[animation]
+
+warnings/check_invalid_skeleton_modifier_node_paths=false
+warnings/check_invalid_track_paths=false
+
 [application]
 
 config/name="BattlefieldOfColombus"
@@ -430,6 +435,10 @@ fullscreen={
 [playfab]
 
 title_id="18EF0E"
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
 
 [steam]
 

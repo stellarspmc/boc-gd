@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "vector"
+rank = 97
+name = "KRISS VECTOR"
+description = "The Vector can probably shred your enemies with the power of apple pies."
+weight = 2.72
+ads_time = 0.1
+muzzle_velocity = 280
+ammo_type = 11
+mag_size = 33
+reserve_ammo = 132
+reload_time = 1.4
+jam_time = 0.6
+chamber = true
+rpm_fm = {"A": 1800, "S": 1800}
+base_damage = Vector2(13, 9)
+damage_falloff = Vector2(7, 11.2)
+head_multiplier = 1.05
+spread = Vector2(10, 20)

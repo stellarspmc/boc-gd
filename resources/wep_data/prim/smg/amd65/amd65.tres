@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "amd65"
+rank = 65
+name = "AMD-65"
+description = "The AMD-65 is a Hungarian variant of the AKM rifle, known for its compact design with a folding stock and short barrel. It is widely used by armored infantry and paratrooper units."
+weight = 3.21
+ads_time = 0.1
+muzzle_velocity = 672
+ammo_type = 4
+mag_size = 30
+reserve_ammo = 120
+reload_time = 1.7
+jam_time = 0.6
+chamber = true
+rpm_fm = {"A": 750, "S": 750}
+base_damage = Vector2(24, 17)
+damage_falloff = Vector2(16.8, 23.8)
+head_multiplier = 1.05
+spread = Vector2(10, 20)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "usp-1"
+rank = 17
+name = "USP45"
+ads_time = 0.1
+ammo_type = 29
+mag_size = 12
+reserve_ammo = 36
+chamber = false
+rpm_fm = {"S": 650}
+base_damage = Vector2(32, 16)
+damage_falloff = Vector2(5, 12)
+head_multiplier = 1.1
+spread = Vector2(0.05, 0.2)

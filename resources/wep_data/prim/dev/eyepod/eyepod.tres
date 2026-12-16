@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "eyepod"
+rank = -1
+name = "EYEPOD SHOTTY"
+description = "eyepod shotty, gonna make you sussy"
+weight = 2
+ads_time = 0.1
+muzzle_velocity = 840
+ammo_type = 29
+mag_size = 2
+reserve_ammo = 1200
+chamber = false
+rpm_fm = {"S": 0, "B": 0}
+base_damage = Vector2(99, 85)
+damage_falloff = Vector2(8, 16.8)
+head_multiplier = 1.9
+spread = Vector2(1, 8.5)
