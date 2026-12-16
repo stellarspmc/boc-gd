@@ -34,7 +34,7 @@ class_name WeaponData extends Resource
 }
 
 
-@export var model: PackedScene
+@export var model: String
 @export var anim_idle: = "anim/rifle_idle" # requires key / anim? not sure
 @export var anim_reload: = "anim/rifle_reload"
 @export var anim_sprint: String

@@ -352,7 +352,7 @@ def main():
                     f'"Yaw": Vector2({fmt_num(y[0])}, {fmt_num(y[1])})}}'
                 )
 
-            lines.append(f'model = "res://resources/weapons/{weapon_id}.glb"')
+            lines.append(f'model = "res://resources/weapons/models/{weapon_id}.glb"')
             if weapon_source: lines.append(f'weapon_source = "{escape_tres_str(weapon_source)}"')
 
             with open(out_path, "w", encoding="utf-8") as out_f:

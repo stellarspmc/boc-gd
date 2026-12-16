@@ -42,20 +42,37 @@ func equip_weapon_by_index(index: int):
 	current_weapon.weapon_id = data.weapon_id
 	current_weapon.owner_player = get_parent() 
 	weapon_root.add_child(current_weapon)
+
+	if data.model.is_empty():
+		push_warning("Missing model path for weapon: %s" % data.weapon_id)
+		return
+
+	if not ResourceLoader.exists(data.model):
+		push_warning("Model file not found: %s" % data.model)
+		return
 	
-	if data.model:
-		var gun_model: = data.model.instantiate()
-		gun_mount.add_child(gun_model)
-		gun_model.name = "weapon"
-		gun_model.scale = data.model_scale
-		# weird anim issues?
+	var loaded_res = ResourceLoader.load(data.model)
+	var gun_model: Node3D
+
+	if loaded_res is PackedScene:
+		gun_model = (loaded_res as PackedScene).instantiate()
+	elif loaded_res is Node3D:
+		gun_model = (loaded_res as Node3D).duplicate()
+	else:
+		push_warning("Unsupported model resource type for %s: %s" % [data.weapon_id, str(loaded_res)])
+		return
 		
-		aim_marker = Marker3D.new()
-		aim_marker.name = "DynamicAimMarker"
-		gun_mount.add_child(aim_marker)
+	gun_mount.add_child(gun_model)
+	gun_model.name = "weapon"
+	gun_model.scale = data.model_scale
+	# weird anim issues?
+
+	aim_marker = Marker3D.new()
+	aim_marker.name = "DynamicAimMarker"
+	gun_mount.add_child(aim_marker)
 		
-		aim_marker.position = data.aim_position
-		aim_marker.rotation_degrees = data.aim_rotation
+	aim_marker.position = data.aim_position
+	aim_marker.rotation_degrees = data.aim_rotation
 	
 	current_weapon_index = index
 	

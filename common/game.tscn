@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://4wonuqyiwe3i"]
 
-[ext_resource type="Script" uid="uid://dkmynll8ikh2u" path="res://server/game.gd" id="1_wjs3i"]
+[ext_resource type="Script" uid="uid://dkmynll8ikh2u" path="res://common/game.gd" id="1_wjs3i"]
 [ext_resource type="Script" uid="uid://bee0xk53hkjjw" path="res://client/player/input.gd" id="2_rdsiv"]
 [ext_resource type="Texture2D" uid="uid://dai22j04w05eo" path="res://resources/env/skybox.png" id="3_o2bt2"]
 [ext_resource type="PackedScene" uid="uid://bqhvtdyjsnke3" path="res://client/hud/hud.tscn" id="4_8dxps"]

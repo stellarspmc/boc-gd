@@ -11,8 +11,6 @@ var weapon: Weapon
 var cooldown: = 60 as float / 700
 func setup(w: Weapon):
 	weapon = w
-	if OS.is_debug_build(): print("weapon (wep_fire.gd): %s" % w)
-	if OS.is_debug_build(): print("weapon_data (wep_fire.gd): %s" % w.weapon_data)
 	if w.weapon_data: cooldown = 60 as float / w.weapon_data.rpm_fm.values()[0] as float
 	
 	CooldownTimer.timeout.connect(_on_timeout)
@@ -22,7 +20,7 @@ func setup(w: Weapon):
 func _try_start_firing():
 	if not can_fire or weapon.is_reloading or weapon.jammed: return
 
-	if weapon.current_mag < weapon.weapon_data.burst_rounds:
+	if weapon.current_mag < (weapon.weapon_data.burst_rounds if weapon.current_fm == WeaponData.FireMode.B else 1):
 		weapon.reload_module._on_reload()
 		weapon.sfx_module.play_empty()
 		return
@@ -57,7 +55,7 @@ func _on_timeout():
 		burst_shots_left = 0
 		return
 
-	if weapon.current_mag < weapon.weapon_data.burst_rounds:
+	if weapon.current_mag < (weapon.weapon_data.burst_rounds if weapon.current_fm == WeaponData.FireMode.B else 1):
 		trigger_held = false
 		burst_shots_left = 0
 		weapon.reload_module._on_reload()
@@ -76,9 +74,6 @@ func _fire_once():
 		shooter_peer = shooter.get_multiplayer_authority()
 		if shooter_peer <= 0:
 			shooter_peer = multiplayer.get_unique_id()
-
-	if shooter_peer > 0: NetworkManager.notify_to(shooter_peer, "ammo_update", [weapon.current_mag, weapon.reserve])
-	else: SignalStates.UpdateHUD.emit()
 
 	weapon.current_mag -= 1 # todo: maybe a gun can fire 2+ bullets at the same time?
 
@@ -117,6 +112,9 @@ func _fire_once():
 	if randf() > .95:
 		weapon.jammed = true
 		SignalStates.WeaponJam.emit(true)
+	
+	if shooter_peer > 0: NetworkManager.notify_to(shooter_peer, "ammo_update", [weapon.current_mag, weapon.reserve])
+	else: SignalStates.UpdateHUD.emit()
 
 func set_gun_spread():
 	pass

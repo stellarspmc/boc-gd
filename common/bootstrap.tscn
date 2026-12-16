@@ -1,6 +1,50 @@
 [gd_scene format=3 uid="uid://c1oliccc4fa3a"]
 
 [ext_resource type="Script" uid="uid://dqucgdydgt4yb" path="res://common/bootstrap.gd" id="1_ugfn6"]
+[ext_resource type="Texture2D" uid="uid://b508vdeo43ide" path="res://resources/ui/boc_title.png" id="2_1em4a"]
+[ext_resource type="FontFile" uid="uid://dhqxynifnb3fi" path="res://resources/fonts/Karla-ExtraBold.ttf" id="3_7olql"]
 
-[node name="Bootstrap" type="Node3D" unique_id=338788849]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4y1uv"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 1)
+
+[node name="Bootstrap" type="Control" unique_id=355641266]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_ugfn6")
+
+[node name="BGColor" type="Panel" parent="." unique_id=1760469623]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4y1uv")
+
+[node name="BOCTexture" type="TextureRect" parent="." unique_id=1298398093]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_1em4a")
+
+[node name="ProgressLabel" type="Label" parent="." unique_id=149801857]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4
+anchor_top = 0.85
+anchor_right = 0.6
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_7olql")
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -6,7 +6,7 @@ extends Control
 
 func _on_deploy_pressed():
 	NetworkManager.request("deploy")
-	get_tree().change_scene_to_file("res://main.tscn")
+	get_tree().change_scene_to_file("res://common/game.tscn")
 
 func _on_retrieve_pressed():
 	pass
