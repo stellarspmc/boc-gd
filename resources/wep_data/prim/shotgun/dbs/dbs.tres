@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "dbs"
+rank = 57
+name = "DBS"
+description = "The DBS features two parallel barrels. It is typically break-action, allowing for two shots before reloading, and is commonly used for hunting and sport shooting."
+weight = 3.1
+ads_time = 0.1
+muzzle_velocity = 334.6
+ammo_type = 26
+mag_size = 2
+reserve_ammo = 40
+chamber = false
+rpm_fm = {"S": 0}
+pellet_count = 8
+head_multiplier = 1.2
+spread = Vector2(0.15, 0.4)
+model = "res://resources/weapons/models/dbs.glb"
+weapon_source = "DOUBLE BARREL SG"

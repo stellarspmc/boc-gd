@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "fg42"
+rank = 106
+name = "FG-42"
+description = "The FG-42 is a historic, selective-fire rifle designed for paratroopers, renowned for its high damage, versatile use, and robust construction suited for both automatic and semi-automatic fire."
+weight = 4.2
+ads_time = 1
+muzzle_velocity = 700
+ammo_type = 19
+mag_size = 10
+reserve_ammo = 100
+reload_time = 2.5
+jam_time = 0.9
+chamber = true
+rpm_fm = {"A": 900, "S": 900}
+base_damage = Vector2(34, 24)
+damage_falloff = Vector2(12.6, 21)
+head_multiplier = 1.2
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/fg42.glb"
+weapon_source = "FG42E"

@@ -34,15 +34,17 @@ class_name WeaponData extends Resource
 }
 
 @export var model: String
-@export var anim_idle: = "anim/rifle_idle" # requires key / anim? not sure
+@export var anim_idle: = "anim/rifle_idle" # these are default animations for rifles
 @export var anim_reload: = "anim/rifle_reload"
 @export var anim_sprint: String
 @export var anim_jammed: String
 @export var anim_inspect: = "anim/rifle_inspect"
 
-@export var model_scale: = Vector3(.12, .12, .12)
-@export var aim_position: = Vector3(0, 0, 0)
-@export var aim_rotation: = Vector3(0, 0, 0)
+@export var model_scale: = Vector3.ONE
+@export var aim_position: = Vector3.ZERO
+@export var aim_rotation: = Vector3.ZERO
+
+@export var model_rotation: = Vector3.ZERO
 
 @export var weapon_source: String # credits
 

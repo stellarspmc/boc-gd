@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "fx5c"
+rank = 71
+name = "FX-05C"
+weight = 3.22
+ads_time = 0.1
+muzzle_velocity = 845.04
+ammo_type = 0
+mag_size = 30
+reserve_ammo = 120
+chamber = true
+rpm_fm = {"A": 750, "S": 750, "B": 2100}
+base_damage = Vector2(21, 13)
+head_multiplier = 1.05
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/fx5c.glb"
+weapon_source = "fx-05 carbine"

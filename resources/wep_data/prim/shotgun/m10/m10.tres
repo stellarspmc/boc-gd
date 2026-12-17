@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m10"
+rank = 20
+name = "MAG10"
+weight = 4.6
+ads_time = 0.1
+muzzle_velocity = 312.2
+ammo_type = 26
+mag_size = 8
+reserve_ammo = 56
+chamber = false
+rpm_fm = {"S": 220}
+pellet_count = 8
+head_multiplier = 1.2
+spread = Vector2(0.15, 0.4)
+model = "res://resources/weapons/models/m10.glb"
+weapon_source = "fictional"

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "aa12"
+rank = 112
+name = "AA12"
+description = "This weapon will haunt you in Shipment."
+weight = 5.2
+ads_time = 1.15
+muzzle_velocity = 308
+ammo_type = 26
+mag_size = 8
+reserve_ammo = 56
+reload_time = 2.4
+jam_time = 0.6
+chamber = false
+rpm_fm = {"A": 330}
+pellet_count = 8
+base_damage = Vector2(16, 12)
+damage_falloff = Vector2(4.2, 16.8)
+head_multiplier = 1.1
+spread = Vector2(0.25, 0.7)
+recoil = {"Tilt": Vector2(5, -7), "Yaw": Vector2(8, -9)}
+model = "res://resources/weapons/models/aa12.glb"
+weapon_source = "as is"

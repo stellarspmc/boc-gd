@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "g36-2"
+rank = 24
+name = "G36KV"
+ads_time = 1
+ammo_type = 0
+spread = Vector2(10, 2)
+model = "res://resources/weapons/models/g36-2.glb"
+weapon_source = "as is"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "fs-1"
+rank = 45
+name = "FAMAS G2"
+weight = 3.61
+ads_time = 1
+muzzle_velocity = 812
+ammo_type = 0
+mag_size = 25
+reserve_ammo = 100
+chamber = true
+rpm_fm = {"A": 1050, "B": 1050, "S": 1050}
+head_multiplier = 1.1
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/fs-1.glb"
+weapon_source = "as is"

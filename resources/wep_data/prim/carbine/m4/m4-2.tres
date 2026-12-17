@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m4-2"
+rank = 200
+name = "M4A2 WEAKENED"
+weight = 8
+ads_time = 0.1
+muzzle_velocity = 336
+ammo_type = 29
+mag_size = 43
+reserve_ammo = 129
+reload_time = 5
+jam_time = 5.2
+chamber = true
+rpm_fm = {"A": 1000, "B": 1000, "S": 1000}
+base_damage = Vector2(29, 17)
+damage_falloff = Vector2(65, 110)
+head_multiplier = 1.1
+spread = Vector2(10, 20)
+recoil = {"Tilt": Vector2(-1.8, 2.2), "Yaw": Vector2(15, -18)}
+model = "res://resources/weapons/models/m4-2.glb"
+weapon_source = "fictional"

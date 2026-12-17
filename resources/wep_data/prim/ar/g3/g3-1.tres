@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "g3-1"
+rank = 6
+name = "G3A4"
+weight = 4.09
+ads_time = 1
+muzzle_velocity = 714
+ammo_type = 3
+mag_size = 20
+reserve_ammo = 100
+chamber = true
+rpm_fm = {"A": 600, "S": 600}
+head_multiplier = 1.15
+spread = Vector2(10, 21)
+model = "res://resources/weapons/models/g3-1.glb"
+weapon_source = "as is"

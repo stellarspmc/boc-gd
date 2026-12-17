@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cpxr56lmuabwx"]
+
+[ext_resource type="PackedScene" uid="uid://bgtag1r7f2yxt" path="res://resources/weapons/models/aek.glb" id="1_lmnwg"]
+
+[node name="Arm" type="Node3D" unique_id=1604815660]
+
+[node name="weapon" parent="." unique_id=1704244530 instance=ExtResource("1_lmnwg")]
+transform = Transform3D(-5.2453664e-09, 0, -0.12, 0, 0.12000001, 0, 0.12000001, 0, -5.245367e-09, 0, 0, 0)

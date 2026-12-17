@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "mini"
+rank = -1
+name = "NICKC MINIGUN"
+description = "widowmaker friend"
+weight = 39
+ads_time = 3
+muzzle_velocity = 784
+ammo_type = 9
+mag_size = 500
+reload_time = 4
+jam_time = 1
+chamber = false
+rpm_fm = {"A": 3200}
+base_damage = Vector2(19, 13)
+damage_falloff = Vector2(4.2, 20)
+head_multiplier = 1.05
+spread = Vector2(3, 95)
+recoil = {"Tilt": Vector2(5, 5), "Yaw": Vector2(15, -20)}
+model = "res://resources/weapons/models/mini.glb"
+weapon_source = "https://skfb.ly/6XVSp"

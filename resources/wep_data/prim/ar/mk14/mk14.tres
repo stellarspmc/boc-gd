@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "mk14"
+rank = 14
+name = "MK14 EBR"
+description = "Great power cames with great consequences."
+weight = 5.11
+ads_time = 1.05
+muzzle_velocity = 784
+ammo_type = 3
+mag_size = 20
+reserve_ammo = 100
+reload_time = 3.2
+jam_time = 0.4
+chamber = true
+rpm_fm = {"A": 725, "S": 725}
+base_damage = Vector2(38, 27)
+damage_falloff = Vector2(31, 42)
+head_multiplier = 1.225
+spread = Vector2(95, 125)
+recoil = {"Tilt": Vector2(-1.4, -1.8), "Yaw": Vector2(4.2, 4.2)}
+model = "res://resources/weapons/models/mk14.glb"
+weapon_source = "https://skfb.ly/6CS7x"

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "dp28"
+rank = 6
+name = "DP28"
+weight = 9.2
+ads_time = 0.1
+muzzle_velocity = 712.6
+ammo_type = 24
+mag_size = 47
+reserve_ammo = 188
+chamber = false
+rpm_fm = {"A": 600}
+base_damage = Vector2(32, 24)
+damage_falloff = Vector2(12, 21.1)
+head_multiplier = 1.1
+spread = Vector2(0.25, 0.7)
+model = "res://resources/weapons/models/dp28.glb"
+weapon_source = "as is"

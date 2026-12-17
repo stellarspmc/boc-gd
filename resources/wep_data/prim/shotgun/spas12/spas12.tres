@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "spas12"
+rank = 96
+name = "SPAS-12"
+description = "An iconic Italian gas-actuated combat shotgun with a 7 round tube magazine."
+weight = 4.4
+ads_time = 0.1
+muzzle_velocity = 366.8
+ammo_type = 26
+mag_size = 8
+reserve_ammo = 56
+chamber = true
+rpm_fm = {"S": 27}
+pellet_count = 8
+head_multiplier = 1.2
+spread = Vector2(0.15, 0.4)
+model = "res://resources/weapons/models/spas12.glb"
+weapon_source = "as is"

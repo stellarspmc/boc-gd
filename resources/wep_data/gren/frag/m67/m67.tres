@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m67"
+rank = 1
+name = "M67"
+weight = 0.4
+ads_time = 0
+muzzle_velocity = 3
+ammo_type = 31
+mag_size = 1
+reserve_ammo = 3
+reload_time = 0
+jam_time = 0
+chamber = false
+rpm_fm = {"S": 0}
+base_damage = Vector2(110, 0)
+damage_falloff = Vector2(0, 7)
+head_multiplier = 999
+spread = Vector2(45, 85)
+recoil = {"Tilt": Vector2(0, 0), "Yaw": Vector2(0, 0)}
+model = "res://resources/weapons/models/m67.glb"
+weapon_source = "https://skfb.ly/ooN6E"

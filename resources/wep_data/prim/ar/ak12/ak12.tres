@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "ak12"
+rank = 1
+name = "AK-12"
+description = "Everybody has to start somewhere..."
+weight = 3.3
+ads_time = 0.6
+muzzle_velocity = 812
+ammo_type = 1
+mag_size = 30
+reserve_ammo = 120
+reload_time = 2.4
+jam_time = 0.7
+chamber = true
+rpm_fm = {"A": 600, "S": 600, "B": 1000}
+base_damage = Vector2(34, 19)
+damage_falloff = Vector2(14, 25.7)
+head_multiplier = 1.1
+spread = Vector2(45, 110)
+recoil = {"Tilt": Vector2(-2.6, -2.8), "Yaw": Vector2(2.2, 2.4)}
+model = "res://resources/weapons/models/ak12.glb"
+weapon_source = "https://skfb.ly/69DSA"
+
+model_scale = Vector3(.11, .11, .11)
+aim_position = Vector3(0, 0, 0)
+aim_rotation = Vector3(0, 0, 0)
+model_rotation = Vector3(0, 90, 0)

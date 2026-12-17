@@ -74,7 +74,7 @@ func _process(delta: float):
 	global_rotation = main_camera.global_rotation
 	
 	var target_pos: = current_weapon.weapon_data.aim_position if is_aiming else Vector3(0, -.215, 0)
-	var target_rot: = current_weapon.weapon_data.aim_rotation if is_aiming else Vector3.ZERO
+	var target_rot: = current_weapon.weapon_data.aim_rotation if is_aiming else current_weapon.weapon_data.model_rotation # use degrees!!!!!
 
 	_arm_base_pos = _arm_base_pos.lerp(target_pos, 12.0 * delta)
 	arm_instance.rotation_degrees = arm_instance.rotation_degrees.lerp(target_rot, 12 * delta)

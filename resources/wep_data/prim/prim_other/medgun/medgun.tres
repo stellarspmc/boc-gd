@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "medgun"
+rank = 98
+name = "MediGun"
+description = "Produced by Eye."
+weight = 0.6
+ads_time = 0.1
+muzzle_velocity = 5.6
+ammo_type = 29
+mag_size = 1
+reserve_ammo = 5
+chamber = false
+rpm_fm = {"S": 60}
+base_damage = Vector2(80, 5)
+damage_falloff = Vector2(1.4, 5.6)
+head_multiplier = 1
+spread = Vector2(0.05, 0.1)
+model = "res://resources/weapons/models/medgun.glb"
+weapon_source = "fictional"

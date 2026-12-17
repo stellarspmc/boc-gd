@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "a160-1"
+name = "ARX-100"
+weight = 3.1
+ads_time = 1
+muzzle_velocity = 854
+ammo_type = 2
+mag_size = 30
+reserve_ammo = 120
+chamber = true
+rpm_fm = {"S": 700}
+head_multiplier = 1.1
+model = "res://resources/weapons/models/a160-1.glb"
+weapon_source = "as is"

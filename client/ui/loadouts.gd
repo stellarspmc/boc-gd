@@ -125,7 +125,7 @@ func set_weapon():
 	node3d.add_child(gun_model)
 	gun_model.name = "weapon"
 	gun_model.position = Vector3(0, 0, -.25)
-	gun_model.scale = data.model_scale
+	gun_model.scale = data.model_scale # use this to scale weapons
 
 # weapon-cate but misc buttons
 func _on_skin_pressed(): pass

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "g28"
+rank = 28
+name = "G28"
+weight = 5.8
+ads_time = 0.1
+muzzle_velocity = 721
+ammo_type = 3
+mag_size = 10
+reserve_ammo = 60
+chamber = true
+rpm_fm = {"S": 635}
+head_multiplier = 1.3
+spread = Vector2(0.3, 0.8)
+model = "res://resources/weapons/models/g28.glb"
+weapon_source = "as is"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "psg1"
+rank = 87
+name = "PSG-1"
+weight = 8.1
+ads_time = 0.1
+muzzle_velocity = 798
+ammo_type = 3
+mag_size = 5
+reserve_ammo = 40
+chamber = true
+rpm_fm = {"S": 38}
+head_multiplier = 1.3
+spread = Vector2(1, 3)
+model = "res://resources/weapons/models/psg1.glb"
+weapon_source = "as is"

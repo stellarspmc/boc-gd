@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "a91-1"
+rank = 102
+name = "A91 7.62"
+weight = 3.97
+ads_time = 0.1
+muzzle_velocity = 656.6
+ammo_type = 4
+mag_size = 30
+reserve_ammo = 120
+chamber = true
+rpm_fm = {"A": 650, "S": 650}
+head_multiplier = 1.05
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/a91-1.glb"
+weapon_source = "A91"

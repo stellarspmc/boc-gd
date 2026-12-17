@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "cqbr"
+rank = 13
+name = "C-CQBR"
+description = "The C-CQBR is a shortened version of the M4 carbine, optimized for close-quarters combat. It features a shorter barrel, collapsible stock, and enhanced maneuverability in tight spaces."
+weight = 2.8
+ads_time = 0.1
+muzzle_velocity = 770
+ammo_type = 0
+mag_size = 30
+reserve_ammo = 120
+reload_time = 2.2
+jam_time = 0.8
+chamber = true
+rpm_fm = {"A": 950, "S": 950}
+base_damage = Vector2(30, 24)
+damage_falloff = Vector2(19.6, 36.4)
+head_multiplier = 1.05
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/cqbr.glb"
+weapon_source = "as is"

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m60"
+rank = 55
+name = "M60"
+weight = 12
+ads_time = 0.1
+muzzle_velocity = 784
+ammo_type = 3
+mag_size = 100
+reserve_ammo = 200
+chamber = false
+rpm_fm = {"A": 650}
+base_damage = Vector2(43, 28)
+damage_falloff = Vector2(3.35, 13)
+head_multiplier = 1.1
+spread = Vector2(0.25, 0.7)
+recoil = {"Tilt": Vector2(29, -34), "Yaw": Vector2(31, -38)}
+model = "res://resources/weapons/models/m60.glb"
+weapon_source = "https://skfb.ly/6CNFv"

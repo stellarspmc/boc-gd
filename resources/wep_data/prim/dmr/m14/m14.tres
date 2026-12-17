@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m14"
+rank = 43
+name = "M14"
+ammo_type = 29
+model = "res://resources/weapons/models/m14.glb"
+weapon_source = "https://skfb.ly/6UVAA"

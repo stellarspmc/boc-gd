@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "ump"
+rank = 2
+name = "UMP45"
+description = "The UMP45 is a compact submachine gun chambered for .45 ACP ammunition. It is manufactured by Heckler & Koch and is favored for its versatility, reliability, and use in close-quarters combat."
+weight = 2.47
+ads_time = 0.1
+muzzle_velocity = 294
+ammo_type = 29
+mag_size = 25
+reserve_ammo = 100
+chamber = true
+rpm_fm = {"A": 650, "S": 650}
+base_damage = Vector2(31, 23)
+head_multiplier = 1.05
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/ump.glb"
+weapon_source = "as is"

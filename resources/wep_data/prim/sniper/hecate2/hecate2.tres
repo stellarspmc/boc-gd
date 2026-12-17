@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "hecate2"
+rank = 107
+name = "HECATE II"
+description = "HECATE II is a .50 caliber sniper rifle manufactured by Barrett Firearms. It features a bullpup design, advanced optics, and is known for its accuracy and long-range capabilities."
+weight = 13.48
+ads_time = 0.1
+muzzle_velocity = 756
+ammo_type = 9
+mag_size = 7
+reserve_ammo = 42
+reload_time = 3.1
+jam_time = 0.3
+chamber = true
+rpm_fm = {"S": 57}
+is_bolted = true
+base_damage = Vector2(97, 93)
+head_multiplier = 1.3
+spread = Vector2(1, 3)
+model = "res://resources/weapons/models/hecate2.glb"
+weapon_source = "as is"

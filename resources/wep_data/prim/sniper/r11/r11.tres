@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "r11"
+rank = 83
+name = "R11-RSASS"
+ads_time = 0.1
+muzzle_velocity = 588
+ammo_type = 5
+mag_size = 5
+reserve_ammo = 40
+reload_time = 2.1
+jam_time = 0.3
+chamber = true
+rpm_fm = {"S": 610}
+base_damage = Vector2(75, 67)
+damage_falloff = Vector2(15.6, 24.3)
+head_multiplier = 1.3
+spread = Vector2(0.5, 1.5)
+model = "res://resources/weapons/models/r11.glb"
+weapon_source = "as is"

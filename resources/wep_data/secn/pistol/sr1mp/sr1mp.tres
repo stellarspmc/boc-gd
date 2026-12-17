@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "sr1mp"
+rank = 100
+name = "SR-1MP GYURZA"
+ads_time = 0.1
+ammo_type = 11
+rpm_fm = {"S": 700}
+head_multiplier = 1.1
+spread = Vector2(0.05, 0.2)
+model = "res://resources/weapons/models/sr1mp.glb"

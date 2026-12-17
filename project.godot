@@ -68,6 +68,7 @@ folder_colors={
 "res://common/weapons/": "teal",
 "res://common/world/": "yellow",
 "res://resources/": "purple",
+"res://resources/weapons/": "red",
 "res://server/": "pink"
 }
 

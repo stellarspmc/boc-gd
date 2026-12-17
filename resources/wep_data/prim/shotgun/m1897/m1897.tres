@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m1897"
+rank = 19
+name = "M1897"
+description = "The M1897 is a pump-action shotgun that was used by the United States military. It features a distinctive exposed hammer, a tubular magazine, and was widely used in both World Wars."
+weight = 3.6
+ads_time = 0.1
+muzzle_velocity = 315
+ammo_type = 26
+mag_size = 5
+reserve_ammo = 40
+chamber = false
+rpm_fm = {"S": 250}
+pellet_count = 8
+is_pumped = true
+head_multiplier = 1.2
+spread = Vector2(0.15, 0.4)
+model = "res://resources/weapons/models/m1897.glb"
+weapon_source = "as is"

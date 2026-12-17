@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "g43"
+rank = 43
+name = "G43"
+description = "The Gewehr 43 is a semi-automatic rifle developed by Nazi Germany during World War II. It was a modification of the G41(W) using an improved gas system similar to that of the Soviet SVT-40."
+weight = 4.1
+ads_time = 0.1
+muzzle_velocity = 711.2
+ammo_type = 19
+mag_size = 10
+reserve_ammo = 60
+chamber = true
+rpm_fm = {"S": 32}
+head_multiplier = 1.3
+spread = Vector2(0.5, 1.5)
+model = "res://resources/weapons/models/g43.glb"
+weapon_source = "GEWEHR 43"

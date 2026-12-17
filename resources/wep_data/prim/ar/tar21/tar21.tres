@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "tar21"
+rank = 39
+name = "TAR-21"
+description = "shalom"
+weight = 3.27
+ads_time = 1
+muzzle_velocity = 837.2
+ammo_type = 0
+mag_size = 30
+reserve_ammo = 120
+reload_time = 2.4
+jam_time = 0.3
+chamber = true
+rpm_fm = {"A": 850, "S": 850}
+base_damage = Vector2(29, 23)
+damage_falloff = Vector2(11, 16)
+head_multiplier = 1.2325
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/tar21.glb"
+weapon_source = "as is"

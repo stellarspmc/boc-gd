@@ -39,6 +39,12 @@ SUBCAT_MAP = {
     "frag": "frag", "smoke": "smoke", "gas": "gas", "remote controlled": "rc",
 }
 
+PRESERVED_KEYS = (
+    "anim_idle", "anim_reload", "anim_sprint", "anim_jammed", "anim_inspect",
+    "model_scale", "model_rotation",
+    "aim_position", "aim_rotation", 
+)
+
 def clean_str(val) -> str:
     if val is None: return ""
     s = str(val).strip()
@@ -158,6 +164,18 @@ def map_ammo_index(val) -> int | None:
     try: return AMMO_MAP.index(s.lower().replace("×", "x"))
     except ValueError: return 29
 
+def read_preserved_lines(tres_path: str) -> list[str]:
+    if not os.path.exists(tres_path): return []
+    preserved = []
+    with open(tres_path, "r", encoding="utf-8") as f:
+        for line in f:
+            stripped = line.strip()
+            for key in PRESERVED_KEYS:
+                if stripped.startswith(f"{key} ="):
+                    preserved.append(stripped)
+                    break
+    return preserved
+
 def escape_tres_str(s: str) -> str: return s.replace("\\", "\\\\").replace('"', '\\"')
 def fmt_num(n) -> str:
     if isinstance(n, float) and n.is_integer(): return str(int(n))
@@ -213,6 +231,7 @@ def main():
             out_dir = os.path.join(*folder_parts)
             os.makedirs(out_dir, exist_ok=True)
             out_path = os.path.join(out_dir, f"{weapon_id}.tres")
+            preserved = read_preserved_lines(out_path)
 
             rank = parse_int(row[1]) if len(row) > 1 else None
             rpm_dict, is_bolted, is_pumped = (parse_rpm_and_action(row[2]) if len(row) > 2 else (None, False, False))
@@ -279,6 +298,7 @@ def main():
 
             lines.append(f'model = "res://resources/weapons/models/{weapon_id}.glb"')
             if weapon_source: lines.append(f'weapon_source = "{escape_tres_str(weapon_source)}"')
+            if preserved: lines.extend(preserved)
 
             with open(out_path, "w", encoding="utf-8") as out_f:
                 out_f.write("\n".join(lines) + "\n")

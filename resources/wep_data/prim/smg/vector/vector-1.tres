@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "vector-1"
+rank = 110
+name = "KRISS CLAYMORE"
+description = "The Kriss Vector but modded with .45 ACP Conversion kit, longer barrel and an extended magazine. With the cost of weight, reload speed and hipfire accuracy."
+weight = 3.91
+ads_time = 0.1
+muzzle_velocity = 266
+ammo_type = 29
+mag_size = 45
+reserve_ammo = 210
+reload_time = 2.2
+jam_time = 3
+chamber = true
+rpm_fm = {"A": 1600, "S": 1600}
+base_damage = Vector2(17, 13)
+head_multiplier = 1.02
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/vector-1.glb"
+weapon_source = "VECTOR"

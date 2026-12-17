@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "mpx"
+rank = 135
+name = "MPX"
+ads_time = 0.2
+ammo_type = 29
+reload_time = 1.2
+jam_time = 0.5
+model = "res://resources/weapons/models/mpx.glb"
+weapon_source = "https://skfb.ly/6RBnV"

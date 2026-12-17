@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m1916"
+rank = 56
+name = "M1916"
+weight = 4.4
+ads_time = 1
+muzzle_velocity = 602
+ammo_type = 17
+mag_size = 25
+reserve_ammo = 100
+reload_time = 3.5
+jam_time = 0.5
+chamber = true
+rpm_fm = {"A": 600, "S": 600}
+base_damage = Vector2(42, 31)
+damage_falloff = Vector2(7, 15.4)
+head_multiplier = 1.1
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/m1916.glb"
+weapon_source = "as is"

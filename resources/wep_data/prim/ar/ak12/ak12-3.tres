@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "ak12-3"
+rank = 38
+name = "AK-308"
+description = "The AK-308 is a variant of the AK platform chambered in the 7.62×51mm NATO cartridge. It combines the reliability and design of the AK with the larger, more powerful round."
+weight = 4.3
+ads_time = 0.6
+muzzle_velocity = 812
+ammo_type = 3
+mag_size = 30
+reserve_ammo = 120
+chamber = true
+rpm_fm = {"A": 700, "S": 700, "B": 1000}
+head_multiplier = 1.1
+spread = Vector2(10, 23)
+model = "res://resources/weapons/models/ak12-3.glb"
+weapon_source = "probably a mod of the ak12 model"

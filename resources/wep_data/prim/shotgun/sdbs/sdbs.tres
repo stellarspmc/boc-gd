@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "sdbs"
+rank = 73
+name = "SAWED OFF"
+description = "Who sawed off my gun?"
+weight = 2.8
+ads_time = 0.1
+muzzle_velocity = 315
+ammo_type = 26
+mag_size = 2
+reserve_ammo = 40
+chamber = false
+rpm_fm = {"S": 0}
+pellet_count = 8
+head_multiplier = 1.2
+spread = Vector2(0.15, 0.4)
+model = "res://resources/weapons/models/sdbs.glb"
+weapon_source = "DBS SHORTENED"

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "m4-1"
+rank = 122
+name = "M4A1 DU"
+description = "My M4A1... Who put depleted uranium rounds on it???"
+weight = 4
+ads_time = 0.1
+muzzle_velocity = 504
+ammo_type = 29
+mag_size = 20
+reserve_ammo = 100
+reload_time = 4
+jam_time = 4.7
+chamber = true
+rpm_fm = {"A": 525}
+base_damage = Vector2(55, 16)
+damage_falloff = Vector2(25, 65)
+head_multiplier = 1.05
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/m4-1.glb"
+weapon_source = "fictional"

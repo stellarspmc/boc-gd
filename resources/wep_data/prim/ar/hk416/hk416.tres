@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "hk416"
+rank = 41
+name = "HK416"
+description = "The HK416 is a reliable and versatile assault rifle known for its use by special forces. It fires 5.56×45mm NATO rounds and has a gas piston operating system."
+weight = 3.85
+ads_time = 1
+muzzle_velocity = 784
+ammo_type = 0
+mag_size = 30
+reserve_ammo = 120
+reload_time = 2
+jam_time = 0.4
+chamber = true
+rpm_fm = {"A": 800, "S": 800}
+base_damage = Vector2(30, 24)
+damage_falloff = Vector2(14, 21)
+head_multiplier = 1.125
+spread = Vector2(10, 20)
+model = "res://resources/weapons/models/hk416.glb"
+weapon_source = "as is"

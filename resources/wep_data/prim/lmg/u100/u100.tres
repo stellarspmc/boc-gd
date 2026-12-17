@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "u100"
+rank = 88
+name = "ULTIMAX 100"
+weight = 4.9
+ads_time = 0.1
+muzzle_velocity = 868
+ammo_type = 0
+mag_size = 100
+reserve_ammo = 200
+chamber = false
+rpm_fm = {"A": 500}
+base_damage = Vector2(29, 21)
+head_multiplier = 1.1
+spread = Vector2(0.25, 0.7)
+model = "res://resources/weapons/models/u100.glb"
+weapon_source = "as is"

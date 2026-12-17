@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://common/data/weapon_data.gd" id="1_wdata"]
+
+[resource]
+script = ExtResource("1_wdata")
+weapon_id = "awp"
+rank = 78
+name = "AWP"
+description = "Boom! Headshot. A high firerate bolt action sniper rifle with mid-high damage."
+weight = 6.5
+ads_time = 2.25
+muzzle_velocity = 781.2
+ammo_type = 3
+mag_size = 10
+reserve_ammo = 60
+reload_time = 2.4
+jam_time = 0.5
+chamber = true
+rpm_fm = {"S": 65}
+is_bolted = true
+base_damage = Vector2(78, 65)
+damage_falloff = Vector2(28, 44.8)
+head_multiplier = 1.45
+spread = Vector2(0.75, 2)
+recoil = {"Tilt": Vector2(6, -11), "Yaw": Vector2(3, -7)}
+model = "res://resources/weapons/models/awp.glb"
+weapon_source = "as is"
