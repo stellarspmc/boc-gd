@@ -16,7 +16,7 @@ class WeaponSkin extends Resource:
 			"scale": [scale.x, scale.y],
 		}
 
-	func from_dict(data: Dictionary) -> void:
+	func from_dict(data: Dictionary):
 		skin_id = str(data.get("skin_id", skin_id))
 		rarity = int(data.get("rarity", rarity))
 		var o = data.get("offset", [offset.x, offset.y])
@@ -53,7 +53,7 @@ class PlayerWeapon extends Resource:
 			"skins": skin_arr,
 		}
 
-	func from_dict(data: Dictionary) -> void:
+	func from_dict(data: Dictionary):
 		optics = _str_array(data.get("optics", []))
 		muzzle = _str_array(data.get("muzzle", []))
 		barrel = _str_array(data.get("barrel", []))
@@ -96,7 +96,7 @@ class PlayerLoadout extends Resource:
 			"grenade": grenade.duplicate(true),
 		}
 
-	func from_dict(data: Dictionary) -> void:
+	func from_dict(data: Dictionary):
 		primary = _dict(data.get("primary", {}))
 		secondary = _dict(data.get("secondary", {}))
 		melee = _dict(data.get("melee", {}))
@@ -113,7 +113,7 @@ class PlayerLoadout extends Resource:
 @export var xp: = 0
 @export var money: = 0
 @export var loadouts: Array[PlayerLoadout] = []
-@export var weapon_list: = {}
+@export var weapon_list: = ["ak12", "m4a1", "mp5sd", "p250"] # actually just save the wep id
 @export var player_card: = ""
 @export var player_banner: = ""
 @export var is_admin: = false
@@ -145,7 +145,7 @@ func to_dict() -> Dictionary:
 		"revives": revives,
 	}
 
-func from_dict(data: Dictionary) -> void:
+func from_dict(data: Dictionary):
 	steam_id = str(data.get("steam_id", steam_id))
 	player_name = str(data.get("player_name", player_name))
 	level = int(data.get("level", level))
@@ -159,8 +159,8 @@ func from_dict(data: Dictionary) -> void:
 	assists = int(data.get("assists", assists))
 	revives = int(data.get("revives", revives))
 
-	var wl = data.get("weapon_list", {})
-	weapon_list = wl.duplicate(true) if wl is Dictionary else {}
+	var wl = data.get("weapon_list", ["ak12", "m4a1", "mp5sd", "p250"])
+	weapon_list = wl.duplicate(true) if wl is Array else ["ak12", "m4a1", "mp5sd", "p250"]
 
 	var new_loadouts: Array[PlayerLoadout] = []
 	var raw_lo = data.get("loadouts", [])
@@ -174,7 +174,7 @@ func from_dict(data: Dictionary) -> void:
 				new_loadouts.append(item)
 	loadouts = new_loadouts
 
-func save_cache() -> void:
+func save_cache():
 	var f: = FileAccess.open(CACHE_PATH, FileAccess.WRITE)
 	if f == null:
 		return

@@ -295,7 +295,7 @@ func _s2c_head_rot_broadcast(args: Array):
 	SignalStates.PlayerHeadRot.emit(args[1], args[2])
 	# TODO: route to specific player model with args[0] (peer_id)
 
-func _s2c_match_state(args: Array) -> void:
+func _s2c_match_state(args: Array):
 	if args.size() < 1 or not (args[0] is Dictionary): return
 	var d: Dictionary = args[0]
 	MatchState.current_mode = str(d.get("mode", MatchState.current_mode))

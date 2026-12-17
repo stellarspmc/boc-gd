@@ -2,7 +2,7 @@ extends Node
 
 @onready var label: Label = $ProgressLabel
 
-func _ready() -> void:
+func _ready():
 	var args: = OS.get_cmdline_user_args()
 	var headless: = DisplayServer.get_name() == "headless"
 	var is_server: = headless or "--server" in args
@@ -17,7 +17,7 @@ func _ready() -> void:
 		await _wait_for_login()
 		get_tree().change_scene_to_file.call_deferred("res://client/ui/menu.tscn")
 
-func _wait_for_login() -> void:
+func _wait_for_login():
 	var result: Array[String] = [""]
 
 	SteamManager.login_succeeded.connect(func(_profile): result[0] = "ok", CONNECT_ONE_SHOT)
@@ -41,6 +41,6 @@ func _wait_for_login() -> void:
 	label.text = "Login timed out."
 	await _wait_for_any_key()
 
-func _wait_for_any_key() -> void:
+func _wait_for_any_key():
 	while not Input.is_anything_pressed():
 		await get_tree().process_frame

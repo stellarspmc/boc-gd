@@ -14,7 +14,7 @@ var _is_server: = false
 
 var _lobby_id: int
 
-func _ready() -> void:
+func _ready():
 
 	local_profile = PlayerData.load_cache()
 	if local_profile: cache_loaded.emit(local_profile)
@@ -74,7 +74,7 @@ func _ready() -> void:
 		for b in buf: hex += "%02X" % b
 		PlayFabManager.client.login_with_steam(hex, false, true, _make_info_params()))
 
-func _on_lobby_created(connect_status: Steam.Result, lobby_id: int) -> void:
+func _on_lobby_created(connect_status: Steam.Result, lobby_id: int):
 	if connect_status == Steam.Result.RESULT_OK:
 		print("successfully created lobby %s" % lobby_id)
 		_lobby_id = lobby_id
@@ -94,7 +94,7 @@ func _on_lobby_update(connect_status: Steam.Result, __lobby_id: int, __member_id
 	if connect_status == Steam.Result.RESULT_OK:
 		ClientRPC.set_state("In A Squad (%d/4)" % Steam.getNumLobbyMembers(_lobby_id))
 
-func _process(_delta: float) -> void:
+func _process(_delta: float):
 	if _is_server: return
 	Steam.run_callbacks()
 
@@ -114,7 +114,7 @@ func _dev_custom_id() -> String:
 	return "dev_" + user
 
 # should be ran whenever stuff happens
-func save_profile() -> void:
+func save_profile():
 	if not is_logged_in:
 		return
 	local_profile.save_cache()

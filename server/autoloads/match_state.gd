@@ -40,7 +40,7 @@ var is_dedicated_server: = false
 var port: = 47283
 var max_players: = 16
 
-func apply_cmdline(args: PackedStringArray) -> void:
+func apply_cmdline(args: PackedStringArray):
 	for a in args:
 		if a.begins_with("--mode="): current_mode = a.split("=")[1]
 		elif a.begins_with("--map="): current_map = a.split("=")[1]

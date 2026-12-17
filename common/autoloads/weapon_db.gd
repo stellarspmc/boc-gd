@@ -51,7 +51,7 @@ var is_variant_regex: = RegEx.create_from_string("\\-\\d+\\.tres$")
 var variant_get_regex = RegEx.create_from_string("-\\d+$")
 
 func _ready(): _scan_weapon_dir("res://resources/wep_data", "", "")
-func _scan_weapon_dir(dir_path: String, current_cat: String, current_subcat: String) -> void:
+func _scan_weapon_dir(dir_path: String, current_cat: String, current_subcat: String):
 	var dir: = DirAccess.open(dir_path)
 	if dir == null: push_warning("Weapon folder not found: %s" % dir_path); return
 
@@ -98,9 +98,9 @@ func _register(cat: String, cat2: String, res: WeaponData, is_variant: bool = fa
 
 		if OS.is_debug_build(): print("registered weapon: %s" % res.name)
 
-func get_weapon_data(weapon_id: String) -> WeaponData: return weapon_lookup.get(weapon_id, {}).get("data", null)
-func get_weapon_type(weapon_id: String) -> String: return weapon_lookup.get(weapon_id, {}).get("category", "Unknown")
-func get_weapon_sub_type(weapon_id: String) -> String: return weapon_lookup.get(weapon_id, {}).get("sub_category", "Unknown")
+func get_weapon_data(weapon_id: String) -> WeaponData: return weapon_lookup.get(weapon_id, {}).get("data")
+func get_weapon_type(weapon_id: String) -> String: return weapon_lookup.get(weapon_id, {}).get("category")
+func get_weapon_sub_type(weapon_id: String) -> String: return weapon_lookup.get(weapon_id, {}).get("sub_category")
 func is_weapon_gun(weapon_id: String) -> bool: return get_weapon_type(weapon_id) == "Primary" or get_weapon_type(weapon_id) == "Secondary"
 func is_weapon_admin(weapon_id: String) -> bool: return get_weapon_sub_type(weapon_id) == "Developer"
 
@@ -108,8 +108,7 @@ func get_all_type_weapons(cat: String, cat2: String) -> Array[WeaponData]:
 	var output: Array[WeaponData] = []
 	for i: String in weapon_lookup.keys():
 		var val: Dictionary = weapon_lookup[i]
-		if val.get("category", "Unknown") == cat and val.get("sub_category", "Unknown") == cat2:
-			output.append(val.get("data"))
+		if val.get("category") == cat and val.get("sub_category") == cat2: output.append(val.get("data"))
 
 	output.sort_custom(func(a: WeaponData,b: WeaponData)-> bool: return a.rank < b.rank)
 	return output
