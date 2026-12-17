@@ -174,12 +174,12 @@ M249,52,A 950,200 / 200,30 - 23,1.1,,840.00,,5.56×45mm NATO,0.1s,,,"0.25, 0.7",
 M60,55,A 650,100 / 200,43 - 28,1.1,3.35 - 13,784.00,,7.62×51mm NATO,0.1s,31-38,29-34,"0.25, 0.7",12,https://skfb.ly/6CNFv,m60,
 BAR-1918,66,A 550,20 + 1 / 100,39 - 26,1.1,,784.00,,.30-06 Springfield,0.1s,,,"0.25, 0.7",7.25,M1918 BAR,b1918,"The M1918 is a historic American automatic rifle, also known as the Browning Automatic Rifle (BAR). It was used during World War I and World War II."
 PKM,70,A 750,200 / 200,31 - 22,1.1,,758.80,,7.62×54mmR,0.1s,,,"0.25, 0.7",8.99,as is,pkm,
- - PCM,222,A 3000,500 / 1500,0 - 1,1.1,5 - 350,"1,736.00",9s / 9.4s,Brackets,0.1s,,,"0.1, 0.2",11,fictional,pkm-1,
-ULTIMAX 100,88,A 500,100 / 200,29 - 21,1.1,,868.00,,5.56×45mm NATO,0.1s,,,"0.25, 0.7",4.9,as is,u100,
+ - PCM,222,A 3000,500 / 1500,0 - 1,1.1,5 - 350,"1,736.00",9s / .4s,Brackets,0.1s,,,"0.1, 0.2",11,fictional,pkm-1,
+ULT-100,88,A 500,100 / 200,29 - 21,1.1,,868.00,,5.56×45mm NATO,0.1s,,,"0.25, 0.7",4.9,ULTIMAX 100,u100,
 RPK74,90,A 600,45 + 1 / 135,28 - 20,1.1,11 - 26.4,882.00,,5.45×39mm,0.1s,,,"0.25, 0.7",4.7,https://skfb.ly/6RQSS,rpk,
 L86 LSW,102,A 610,30 + 1 / 120,32 - 19,1.1,8.6 - 17.2,826.00,,5.56×45mm NATO,0.1s,,,"0.25, 0.7",3.82,as is,l86,The L86 LSW is a British family of weapons that were designed by RSAF Enfield.
 BREN,110,A 510,30 + 1 / 120,41 - 28,1.1,4.4 - 11.6,683.20,,.303 British,0.1s,,,"0.25, 0.7",10.3,as is,bren,"The BREN is a magazine-fed, gas-operated firearm that was used by various military forces. It is known for its reliability, accuracy, and its role in World War II."
-M2 BROWNING,144,A 600,100 / 200,68 - 37,1.1,7 - 32.2,812.00,,.50 BMG,0.1s,,,"0.25, 0.7",38,as is,m2b,
+M2 .50,144,A 600,100 / 200,68 - 37,1.1,7 - 32.2,812.00,,.50 BMG,0.1s,,,"0.25, 0.7",38,as is,m2b,
 Shotguns,,,,,,x - 1x,,,,,,,,,,,
 R870,3,PUMP 100,7 + 1 / 42,,1.2,,336.00,.5s / .3s,12 Gauge (8P),0.1s,,,"0.15, 0.4",3.4,as is,r870,"The Remington Model 870 is a pump-action shotgun manufactured by Remington Arms Company, LLC."
 KSG,7,PUMP 220,15 / 75,,1.2,,357.00,,12 Gauge (8P),0.1s,,,"0.15, 0.4",3.6,https://skfb.ly/6yqVW,ksg,
@@ -194,7 +194,7 @@ BMP153,72,PUMP 300,5 + 1 / 40,,1.2,,336.00,,12 Gauge (8P),0.1s,,,"0.15, 0.4",3.4
 SAWED OFF,73,S 0,2 / 40,,1.2,,315.00,,12 Gauge (8P),0.1s,,,"0.15, 0.4",2.8,DBS SHORTENED,sdbs,Who sawed off my gun?
 BMP133,76,PUMP 300,4 + 1 / 36,,1.2,,368.20,,12 Gauge (8P),0.1s,,,"0.15, 0.4",1.5,MP133,b133,"The BMP133 is a reliable pump-action shotgun used for hunting, home defense, and law enforcement."
 SHELL-1,77,S 440,12 / 72,96 - 16,1,4.2 - 9.8,42.00,,Shotgun Shell,0.1s,,,"0.15, 0.4",0.1,SHOTGUN SHELL,shell,What? Are you that desperate for kills to use a shotgun shell to throw at people?
-ARMSEL STRIKER,86,A 350,12 / 60,,1.1,,392.00,,12 Gauge (8P),0.1s,,,"0.15, 0.4",4.2,as is,ast,The Striker is a shotgun designed in 1981 by Hilton R. Walker. It is 12-gauge combat shotgun using a revolving cylinder feed.
+STRIKER-12,86,A 350,12 / 60,,1.1,,392.00,,12 Gauge (8P),0.1s,,,"0.15, 0.4",4.2,as is,ast,The Striker is a shotgun designed in 1981 by Hilton R. Walker. It is 12-gauge combat shotgun using a revolving cylinder feed.
 SPAS-12,96,S 27,8 + 1 / 56,,1.2,,366.80,,12 Gauge (8P),0.1s,,,"0.15, 0.4",4.4,as is,spas12,An iconic Italian gas-actuated combat shotgun with a 7 round tube magazine.
 KS-23,103,PUMP 60,,23 - 10,1.1,7 - 12.6,280.00,,12 Gauge (8P),0.1s,,,,,https://skfb.ly/6T96O,ks23,
 AA12,112,A 330,8 / 56,16 - 12,1.1,4.2 - 16.8,308.00,2.4s / .6s,12 Gauge (8P),1.15s,8-9,5-7,"0.25, 0.7",5.2,as is,aa12,This weapon will haunt you in Shipment.
@@ -245,17 +245,17 @@ FD338,142,BOLT 25,10 + 1 / 60,82 - 69,1.3,37.8 - 42.,840.00,2.7s / .3s,.338 Lapu
 M108-A,177,S 210,38 / 152,35 - 17,1,4.2 - 12.6,476.00,1s / 0s,.69 NW,0.1s,,,"0.75, 2",0.1,fictional,m107g,
 CMS20,174,S 66,5 + 1 / 40,99 - 97,1.3,21. - 49.,448.00,,20×42mm,0.1s,,,"1, 3",,as is,cms20,
 M1903,190,BOLT 59,5 + 1 / 40,65 - 40,1.3,46.5 - 67.7,761.60,,.30-03 Springfield,0.1s,,,"0.5, 1.5",3.95,as is,m1903,It's the M1903! I love this weapon for its simplicity.
-ANZIO 20MM,200,BOLT 14,2 + 1 / 36,102 - 99,1.1,65.2 - 97.1,924.00,4.2s / .3s,20×102mm,0.1s,,,"1, 3",27,as is,anzio,Who would ever bring a anti-material rifle to a infantry battlefield...
+ANZIO .79,200,BOLT 14,2 + 1 / 36,102 - 99,1.1,65.2 - 97.1,924.00,4.2s / .3s,20×102mm,0.1s,,,"1, 3",27,as is,anzio,Who would ever bring a anti-material rifle to a infantry battlefield...
 AX50,201,BOLT 54,5 + 1 / 40,,1.15,,840.00,,.50 BMG,0.1s,,,"1, 3",15,as is,ax50,
 POther,,,,,,,,,,,,,,,,,
 MediGun,98,S 60,1 / 5,80 - 5,1,1.4 - 5.6,5.60,,VitaShots (.69),0.1s,,,"0.05, 0.1",0.6,fictional,medgun,Produced by Eye.
 SHIELD,102,S 0,0 / 0,100 - 99,2,1.4 - 2.8,0.00,0s / 0s,0 (no reloading),0.1s,,,"0, 0",,as is,shield,
 PDev,,,,,,,,,,,,,,,,,
 AIR STRIKE,-1,S 0,1 / 42,102 - 100,80,280 - 336,"11,760.00",,40mm (.69),0.1s,,,"0, 0",100,Mortar,airs,nuke 0.5
-EYEPOD SHOTTY,-1,SB 0,2 / 1200,99 - 85,1.9,8 - 16.8,840.00,,Airpods (.69),0.1s,,,"1, 8.5",2,dbs + airpod,eyepod,"eyepod shotty, gonna make you sussy"
+EYEPOD,-1,SB 0,2 / 1200,99 - 85,1.9,8 - 16.8,840.00,,Airpods (.69),0.1s,,,"1, 8.5",2,dbs + airpod,eyepod,"eyepod shotty, gonna make you sussy"
 M4A2 FULL,-1,ABS 1200,69 / 420,30 - 20,1.1,13.4 - 22.2,770.00,1.2s / .6s,.69 NW,0.1s,40,5,"1, 5",9.4,https://skfb.ly/6VnUZ,m4a2,admin testing
-NICKC MINIGUN,-1,A 3200,500 / inf,19 - 13,1.05,4.2 - 20,784.00,4s / 1s,.50 BMG,3s,15-20,5,"3, 95",39,https://skfb.ly/6XVSp,mini,widowmaker friend
-PANZERFAUST 3,-1,S 0,1 / 42,,1.25,2.2 - 10,302.40,,smt lol (.69),0.1s,,,"1, 75",15,https://skfb.ly/ortxP,pzf,rpg friend
+MINIGUN,-1,A 3200,500 / inf,19 - 13,1.05,4.2 - 20,784.00,4s / 1s,.50 BMG,3s,15-20,5,"3, 95",39,https://skfb.ly/6XVSp,mini,widowmaker friend
+PF3,-1,S 0,1 / 42,,1.25,2.2 - 10,302.40,,smt lol (.69),0.1s,,,"1, 75",15,https://skfb.ly/ortxP,pzf,rpg friend
 RG107,-1,AS 2400,10 + 1 / 60,120 - 115,1.25,28.6 - 37.3,"1,680.00",7s / 2s,.69 NW,3s,,,"1, 199",15,https://skfb.ly/FF86,rorsch,haha funny rorsch mk1 thingy yay funny
 - RG2042,-1,AS 2400,10 + 1 / 60,120 - 115,1.25,28.6 - 37.3,"1,680.00",7s / 9s,.69 NW,3.5s,,,"1, 199",15,,railgun-1,haha funny rorsch mk4 thingy yay funny
 RPG-7,-1,S 0,1 / 42,105 - 90,1.25,2.2 - 10,302.40,,TBG-7V (.69),0.1s,,,"1, 75",6.3,RPG,rpg,explosive
@@ -280,19 +280,19 @@ OTS-33 PERNACH,33,,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,ots33,
 MAKAROV PM,36,,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,mpm,
 MP443,43,,,,,,,,9×19mm,0.1s,,,"0.05, 0.2",,,mp443,
 M45A1,45,,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,m45,
-DEAGLE XLX L5,52,S 330,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,dxlx,
+DEAGLE .44,52,S 330,,,1.1,,,,.44 Magnum,0.1s,,,"0.05, 0.2",,,dxlx,
 FIVE SEVEN,57,S 650,10 + 1 / 60,29 - 23,1.1,35 - 75,,0.8s / 1.25s,5.7×28mm,0.1s,,,"0.05, 0.2",0.617,5 7 lol,f7,
-93R,62,A 1600,,,,,,,9×19mm,0.1s,,,"0.05, 0.2",,https://skfb.ly/6vUWS,93r,"I lost my airsoft 93R somewhere in my home. (not a description at all, todo: change)"
-CZ-75 AUTO,62,A 1000,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,cz75,
 SKRP-68,68,,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,skrp68,
 VP70,70,S,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,vp70,
 AMT AUTOMAG,78,A,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,automag,
-NAGANT M1895 REVOLVER,89,S,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,m1895r,
 SR-1MP GYURZA,100,S,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,sr1mp,
 WALTHER PPK,118,S,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,ppk,
 STECHKIN APS,135,S,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,aps,
 Revolvers,,,,,,,,,,,,,,,,,
+M1895,89,S,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,m1895r,
 Machine Pistols,,,,,,,,,,,,,,,,,
+CZ-75 AUTO,62,A 1000,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,cz75,
+93R,93,A 1600,,,,,,,9×19mm,0.1s,,,"0.05, 0.2",,https://skfb.ly/6vUWS,93r,"I lost my airsoft 93R somewhere in my home. (not a description at all, todo: change)"
 Derringers,,,,,,,,,,,,,,,,,
 Launchers,,,,,,,,,,,,,,,,,
 Mini Shotguns,,,,,,,,,,,,,,,,,

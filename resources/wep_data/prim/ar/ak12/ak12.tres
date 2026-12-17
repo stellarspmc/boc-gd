@@ -25,7 +25,6 @@ spread = Vector2(45, 110)
 recoil = {"Tilt": Vector2(-2.6, -2.8), "Yaw": Vector2(2.2, 2.4)}
 model = "res://resources/weapons/models/ak12.glb"
 weapon_source = "https://skfb.ly/69DSA"
-
 model_scale = Vector3(.11, .11, .11)
 aim_position = Vector3(0, 0, 0)
 aim_rotation = Vector3(0, 0, 0)

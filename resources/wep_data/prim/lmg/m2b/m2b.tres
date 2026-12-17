@@ -6,7 +6,7 @@
 script = ExtResource("1_wdata")
 weapon_id = "m2b"
 rank = 144
-name = "M2 BROWNING"
+name = "M2 .50"
 weight = 38
 ads_time = 0.1
 muzzle_velocity = 812

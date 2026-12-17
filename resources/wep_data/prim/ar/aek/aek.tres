@@ -25,7 +25,6 @@ spread = Vector2(25, 45)
 recoil = {"Tilt": Vector2(1.1, 1.4), "Yaw": Vector2(-1.3, -1.3)}
 model = "res://resources/weapons/models/aek.glb"
 weapon_source = "as is"
-
 model_scale = Vector3(.12, .12, .12)
 aim_position = Vector3(0, 0, 0)
 aim_rotation = Vector3(0, 0, 0)

@@ -6,9 +6,9 @@
 script = ExtResource("1_wdata")
 weapon_id = "dxlx"
 rank = 52
-name = "DEAGLE XLX L5"
+name = "DEAGLE .44"
 ads_time = 0.1
-ammo_type = 11
+ammo_type = 29
 rpm_fm = {"S": 330}
 head_multiplier = 1.1
 spread = Vector2(0.05, 0.2)

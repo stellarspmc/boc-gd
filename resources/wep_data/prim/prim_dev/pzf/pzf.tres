@@ -6,7 +6,7 @@
 script = ExtResource("1_wdata")
 weapon_id = "pzf"
 rank = -1
-name = "PANZERFAUST 3"
+name = "PF3"
 description = "rpg friend"
 weight = 15
 ads_time = 0.1

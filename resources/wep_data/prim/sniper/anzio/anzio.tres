@@ -6,7 +6,7 @@
 script = ExtResource("1_wdata")
 weapon_id = "anzio"
 rank = 200
-name = "ANZIO 20MM"
+name = "ANZIO .79"
 description = "Who would ever bring a anti-material rifle to a infantry battlefield..."
 weight = 27
 ads_time = 0.1

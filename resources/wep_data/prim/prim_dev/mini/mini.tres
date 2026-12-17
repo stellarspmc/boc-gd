@@ -6,7 +6,7 @@
 script = ExtResource("1_wdata")
 weapon_id = "mini"
 rank = -1
-name = "NICKC MINIGUN"
+name = "MINIGUN"
 description = "widowmaker friend"
 weight = 39
 ads_time = 3

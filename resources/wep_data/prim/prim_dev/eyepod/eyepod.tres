@@ -6,7 +6,7 @@
 script = ExtResource("1_wdata")
 weapon_id = "eyepod"
 rank = -1
-name = "EYEPOD SHOTTY"
+name = "EYEPOD"
 description = "eyepod shotty, gonna make you sussy"
 weight = 2
 ads_time = 0.1

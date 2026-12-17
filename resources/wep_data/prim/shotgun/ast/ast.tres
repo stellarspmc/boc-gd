@@ -6,7 +6,7 @@
 script = ExtResource("1_wdata")
 weapon_id = "ast"
 rank = 86
-name = "ARMSEL STRIKER"
+name = "STRIKER-12"
 description = "The Striker is a shotgun designed in 1981 by Hilton R. Walker. It is 12-gauge combat shotgun using a revolving cylinder feed."
 weight = 4.2
 ads_time = 0.1
