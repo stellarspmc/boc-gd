@@ -5,97 +5,39 @@ import re
 CSV_PATH = "weapons.csv"
 WEP_DATA_PATH = "res://common/data/weapon_data.gd"
 
-BULLET_TYPE_INDEX = {
-    "_556x45": 0,
-    "_556x39": 1,
-    "_223REM": 2,
-    "_762x51": 3,
-    "_762x39": 4,
-    "_308W": 5,
-    "_30_06S": 6,
-    "_300BLK": 7,
-    "_300L": 8,
-    "_50BMG": 9,
-    "_1270x55": 10,
-    "_900x19": 11,
-    "_900x39": 12,
-    "_900x18": 13,
-    "_900x25": 14,
-    "_338L": 15,
-    "_408CT": 16,
-    "_650x50": 17,
-    "_32ACP": 18,
-    "_792x57": 19,
-    "_473x33": 20,
-    "_570x28": 21,
-    "_2000x42": 22,
-    "_2000x110": 23,
-    "_762x54R": 24,
-    "_303B": 25,
-    "_12G": 26,
-    "_20G": 27,
-    "_410B": 28,
-    "_69NW": 29,
-    "SHELL": 30,
-}
-
 SHOTGUN_AMMO_INDICES = {26, 27, 28, 30}
+AMMO_MAP = [
+    "5.56x45mm nato", "5.45x39mm", ".223 remington",
+    "7.62x51mm nato", "7.62x39mm", ".308 winchester", ".30-06 springfield", ".300 blackout", ".300 lapua",
+    ".50 bmg", "12.7x55mm", "9x19mm", "9x39mm", "9x18mm", "9x25mm",
+    ".338 lapua",
+    ".408 cheytac",
+    "6.5x50mm",
+    ".32 acp",
+    "7.92x57mm",
+    "4.73x33mm",
+    "5.7x28mm",
+    "20x42mm", "20x102mm",
+    "7.62x54mmr", ".303 british",
+    "12 gauge (8p)", "20 gauge", ".410 bore",
+    ".69 nw", "shotgun shell", "grenades"
+]
 
-AMMO_MAP = {
-    "5.56x45mm nato": "_556x45",
-    "5.45x39mm": "_556x39",
-    ".223 remington": "_223REM",
-    "7.62x51mm nato": "_762x51",
-    "7.62x39mm": "_762x39",
-    ".308 winchester": "_308W",
-    ".30-06 springfield": "_30_06S",
-    ".300 blackout": "_300BLK",
-    ".300 lapua": "_300L",
-    ".50 bmg": "_50BMG",
-    "12.7x55mm": "_1270x55",
-    "9x19mm": "_900x19",
-    "9x39mm": "_900x39",
-    "9x18mm": "_900x18",
-    "9x25mm": "_900x25",
-    ".338 lapua": "_338L",
-    ".408 cheytac": "_408CT",
-    "6.5x50mm": "_650x50",
-    ".32 acp": "_32ACP",
-    "7.92x57mm": "_792x57",
-    "4.73x33mm": "_473x33",
-    "5.7x28mm": "_570x28",
-    "20x42mm": "_2000x42",
-    "20x102mm": "_2000x110",
-    "7.62x54mmr": "_762x54R",
-    ".303 british": "_303B",
-    "12 gauge (8p)": "_12G",
-    "20 gauge": "_20G",
-    ".410 bore": "_410B",
-    ".69 nw": "_69NW",
-    "shotgun shell": "SHELL",
-}
-
-SLOT_MAP = {
-    "primaries": "prim",
-    "secondaries": "secn",
-    "melee": "mele",
-    "grenades": "gren",
-}
-
+SLOT_MAP = {"primaries": "prim", "secondaries": "secn", "melee": "mele", "grenades": "gren"}
 SUBCAT_MAP = {
-    "assault rifles": "ar",
-    "carbines": "carbine",
-    "smg": "smg",
-    "lmg": "lmg",
-    "shotguns": "shotgun",
-    "dmr": "dmr",
-    "snipers": "sniper",
-    "pistols": "pistol",
-    "revolvers": "revolver",
-    "others": "other",
-    "developers": "dev",
+    # prim
+    "assault rifles": "ar", "smg": "smg", "dmr": "dmr", "pother": "prim_other", "pdev": "prim_dev",
+    "carbines": "carbine", "shotguns": "shotgun", "snipers": "sniper", "lmg": "lmg",
+    # secn
+    "machine pistols": "mpistol", "derringers": "derringer", "mini shotguns": "msg", "sother": "secn_others", "sdev": "secn_dev",
+    "pistols": "pistol", "revolvers": "revolver", "launchers": "launcher", "bows": "bow",
+    # mele
+    "swords": "sword", "close range": "crange", "blunt": "blunt", "mother": "mele_others", "mdev": "mele_dev", 
+    "daggers": "dagger", "katanas": "katana", "bludgeoning": "bgeon", "hybrid": "hybrid",
+    # gren
+    "incendiary": "inc", "flash": "flash", "light": "light", "gother": "gren_others", "gdev": "gren_dev",
+    "frag": "frag", "smoke": "smoke", "gas": "gas", "remote controlled": "rc",
 }
-
 
 def clean_str(val) -> str:
     if val is None: return ""
@@ -103,21 +45,16 @@ def clean_str(val) -> str:
     if s.upper() in ("#REF!", "#VALUE!", "#NAME?", "#N/A", "N/A", "NAN"): return ""
     return s
 
-
 def normalize_decimals(s: str) -> str: return re.sub(r"(?<![\w.])\.(\d+)", r"0.\1", s)
-
-
 def parse_float(val):
     s = normalize_decimals(clean_str(val))
     if not s: return None
     m = re.search(r"-?\d+(?:\.\d+)?", s)
     return float(m.group(0)) if m else None
 
-
 def parse_int(val):
     f = parse_float(val)
     return int(round(f)) if f is not None else None
-
 
 def parse_rpm_and_action(val):
     """
@@ -150,7 +87,6 @@ def parse_rpm_and_action(val):
 
     return (rpm_dict or None), is_bolted, is_pumped
 
-
 def parse_mag(val):
     """Parses '30 + 1 / 120' into (mag_size, chamber, reserve_ammo)."""
     s = clean_str(val)
@@ -164,7 +100,6 @@ def parse_mag(val):
     res = int(res_m.group(0)) if res_m else None
     return mag, chamber, res
 
-
 def parse_pair(val):
     """Parses two numbers from a range/pair string such as '34 - 19', '14 - 25.7', or '45,110'."""
     s = normalize_decimals(clean_str(val))
@@ -174,7 +109,6 @@ def parse_pair(val):
     if len(nums) == 1: return (nums[0], nums[0])
     return None
 
-
 def parse_reload_jam(val):
     """Splits '$I' into (reload_time, jam_time)."""
     s = clean_str(val)
@@ -183,7 +117,6 @@ def parse_reload_jam(val):
     rl = parse_float(parts[0])
     jam = parse_float(parts[1]) if len(parts) > 1 else None
     return rl, jam
-
 
 def parse_directional_vec2(val, pos_dirs: set, neg_dirs: set):
     """
@@ -219,22 +152,16 @@ def parse_directional_vec2(val, pos_dirs: set, neg_dirs: set):
 
     return parse_pair(s)
 
-
 def map_ammo_index(val) -> int | None:
     s = clean_str(val)
-    if not s: return None
-    norm = s.lower().replace("×", "x")
-    enum_key = AMMO_MAP.get(norm, "_69NW")
-    return BULLET_TYPE_INDEX.get(enum_key, BULLET_TYPE_INDEX["_69NW"])
-
+    if not s: return 29
+    try: return AMMO_MAP.index(s.lower().replace("×", "x"))
+    except ValueError: return 29
 
 def escape_tres_str(s: str) -> str: return s.replace("\\", "\\\\").replace('"', '\\"')
-
-
 def fmt_num(n) -> str:
     if isinstance(n, float) and n.is_integer(): return str(int(n))
     return f"{n:g}"
-
 
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -276,13 +203,11 @@ def main():
             weapon_name = re.sub(r"^-\s*", "", col_a).strip()
             weapon_id = col_q
 
-            if not is_variant:
-                current_base_id = weapon_id
+            if not is_variant: current_base_id = weapon_id
             group_id = current_base_id if current_base_id else weapon_id
 
             folder_parts = [current_slot]
-            if current_subcat:
-                folder_parts.append(current_subcat)
+            if current_subcat: folder_parts.append(current_subcat)
             folder_parts.append(group_id)
 
             out_dir = os.path.join(*folder_parts)

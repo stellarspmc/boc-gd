@@ -32,6 +32,8 @@ signal PlayerExploiting(kick: bool)
 signal PlayerDead(enemy)
 signal PlayerJoined(player)
 
+signal PlayerSwitchedToLoadout
+
 @warning_ignore_restore("unused_signal")
 
 enum DamagedType { FALL, ENEMY, TEAM }

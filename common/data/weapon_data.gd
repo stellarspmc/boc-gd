@@ -33,7 +33,6 @@ class_name WeaponData extends Resource
 	Tilt = Vector2(-1.8, 2.2)
 }
 
-
 @export var model: String
 @export var anim_idle: = "anim/rifle_idle" # requires key / anim? not sure
 @export var anim_reload: = "anim/rifle_reload"
@@ -63,5 +62,5 @@ enum BulletType { # ammo that are the same diameter are grouped, todo: incompati
 	_2000x42, _2000x110, # .78
 	_762x54R, _303B, # 7.62x54 is .31 while .303 is .312 (despite 7.62 being .308)
 	_12G, _20G, _410B, # shotgun ammunition
-	_69NW, SHELL, # custom ammunition
+	_69NW, SHELL, GRENADE, # custom ammunition
 }

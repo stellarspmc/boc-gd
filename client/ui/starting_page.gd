@@ -32,6 +32,7 @@ func _on_stage_pressed():
 	pass # Replace with function body.
 
 func _on_loadouts_pressed():
+	SignalStates.PlayerSwitchedToLoadout.emit()
 	get_tree().current_scene.get_node("Loadouts").visible = true
 	get_tree().current_scene.get_node("StartingFrame").visible = false
 

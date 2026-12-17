@@ -84,7 +84,9 @@ func _on_lobby_created(connect_status: Steam.Result, lobby_id: int) -> void:
 		Steam.setLobbyData(_lobby_id, "lobby_type", "party") # or "match"
 		Steam.setLobbyData(_lobby_id, "lobby_name", "TestLobby")
 		Steam.setLobbyData(_lobby_id, "owner_steam_id", str(Steam.getSteamID()))
-
+		
+		# if Steam.LobbyType() check lobby type is public -> match; else? party (but can have private games, todo)
+		
 		ClientRPC.set_state("In A Squad (%d/4)" % Steam.getNumLobbyMembers(_lobby_id))
 	else: printerr("failed to create a lobby: %s" % connect_status)
 
