@@ -12,10 +12,7 @@ var _steam_auth_ticket: = {}
 var _steam_ok: = false
 var _is_server: = false
 
-var _lobby_id: int
-
 func _ready():
-
 	local_profile = PlayerData.load_cache()
 	if local_profile: cache_loaded.emit(local_profile)
 	else: local_profile = PlayerData.new()
@@ -53,12 +50,8 @@ func _ready():
 
 			if not had_remote or changed: save_profile()))
 
-	# lobby stuff
-	Steam.lobby_created.connect(_on_lobby_created)
-	Steam.lobby_data_update.connect(_on_lobby_update)
-
 	# auth!!!!!!!!
-	if is_logged_in or PlayFabManager.client.is_logged_in: return
+	if is_logged_in: return
 
 	if OS.is_debug_build():
 		print("dev auth: custom id = %s" % _dev_custom_id())
@@ -75,26 +68,6 @@ func _ready():
 		var hex: = ""
 		for b in buf: hex += "%02X" % b
 		PlayFabManager.client.login_with_steam(hex, false, true, _make_info_params()))
-
-func _on_lobby_created(connect_status: Steam.Result, lobby_id: int): # since party and squad functions are both here, so putting here until todo
-	if connect_status == Steam.Result.RESULT_OK:
-		print("successfully created lobby %s" % lobby_id)
-		_lobby_id = lobby_id
-		
-		if OS.is_debug_build(): Steam.setLobbyData(_lobby_id, "game", "spmc_boc")
-		Steam.setLobbyData(_lobby_id, "version", ProjectSettings.get_setting("application/config/version"))
-		Steam.setLobbyData(_lobby_id, "lobby_type", "party") # or "match"
-		Steam.setLobbyData(_lobby_id, "lobby_name", "TestLobby")
-		Steam.setLobbyData(_lobby_id, "owner_steam_id", str(Steam.getSteamID()))
-		
-		# if Steam.LobbyType() check lobby type is public -> match; else? party (but can have private games, todo)
-		
-		ClientRPC.set_state("In A Squad (%d/4)" % Steam.getNumLobbyMembers(_lobby_id))
-	else: printerr("failed to create a lobby: %s" % connect_status)
-
-func _on_lobby_update(connect_status: Steam.Result, __lobby_id: int, __member_id: int):
-	if connect_status == Steam.Result.RESULT_OK:
-		ClientRPC.set_state("In A Squad (%d/4)" % Steam.getNumLobbyMembers(_lobby_id))
 
 func _process(_delta: float):
 	if _is_server: return

@@ -42,7 +42,7 @@ class_name WeaponData extends Resource
 
 @export var model_scale: = 1.
 @export var aim_position: = Vector3.ZERO
-@export var aim_rotation: = Vector3.ZERO
+@export var aim_rotation: = Vector3.ZERO # i dont see the point, removing soon 
 
 @export var model_rotation: = Vector3.ZERO
 

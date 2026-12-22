@@ -14,9 +14,9 @@ func _ready():
 	Steam.lobby_joined.connect(_on_join)
 
 func _initial_search(): # no filters
-	# Steam.addRequestLobbyListStringFilter("lobby_type", "match", Steam.LOBBY_COMPARISON_EQUAL)
-	#Steam.addRequestLobbyListStringFilter("version", ProjectSettings.get_setting("application/config/version"), Steam.LOBBY_COMPARISON_EQUAL)
-	#Steam.addRequestLobbyListStringFilter("game", "spmc_boc", Steam.LOBBY_COMPARISON_EQUAL)
+	Steam.addRequestLobbyListStringFilter("lobby_type", "match", Steam.LOBBY_COMPARISON_EQUAL)
+	Steam.addRequestLobbyListStringFilter("version", ProjectSettings.get_setting("application/config/version"), Steam.LOBBY_COMPARISON_EQUAL)
+	Steam.addRequestLobbyListStringFilter("game", "spmc_boc", Steam.LOBBY_COMPARISON_EQUAL)
 
 	Steam.requestLobbyList()
 
@@ -60,8 +60,9 @@ func update_match_list():
 		new_server.pressed.connect(func(): 
 			server_id = server.id
 			if server.source == ServerData.ServerSource.DEDICATED: NetworkManager.join(server.get_ip(), server.get_port())
-			else: Steam.joinLobby(server.id)
-		) # run server joining code
+			else: NetworkManager.join(str(server.id), -1)
+			get_tree().change_scene_to_file("res://common/game.tscn")
+		) # todo
 
 func _on_join(id: int, _permissions: int, _locked: int, response: Steam.ChatRoomEnterResponse):
 	print([id, _permissions, _locked, response])

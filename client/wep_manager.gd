@@ -8,22 +8,21 @@ class_name WeaponManager extends Node3D
 @onready var gun_mount: Node3D = $Arm/Right/GunMount
 @onready var anim_player: AnimationPlayer = $Arm/AnimationPlayer
 
+@onready var player: = get_parent()
+
+var weapon_logic_scene: PackedScene = preload("res://common/weapon/weapon_base.tscn")
+
 @export var equipped_weapon_ids: Array[String] = ["aek"] # todo: change this lol
 var current_weapon_index: = 0
 var current_weapon: Weapon
 
 var is_aiming: = false
-
 var bob_time: = .0
 var current_sway: = Vector3.ZERO
 var _arm_base_pos: = Vector3.ZERO
 
-@export var weapon_logic_scene: PackedScene = preload("res://common/weapon/weapon_base.tscn")
-
-func _ready(): 
-	equip_weapon_by_index(0)
-	var p: = get_parent()
-	if p and p.has_method("_is_local_player") and p._is_local_player(): SignalStates.AimInput.connect(func(aim: bool): is_aiming = aim)
+func _ready():
+	if player and player.has_method("_is_local_player") and player._is_local_player(): SignalStates.AimInput.connect(func(aim: bool): is_aiming = aim)
 
 func equip_weapon_by_index(index: int):
 	if index < 0 or index >= equipped_weapon_ids.size(): return
@@ -64,22 +63,21 @@ func equip_weapon_by_index(index: int):
 	gun_mount.add_child(gun_model)
 	gun_model.name = "weapon"
 	gun_model.scale = Vector3(data.model_scale, data.model_scale, data.model_scale)
+	gun_model.rotation_degrees = current_weapon.weapon_data.model_rotation
 
 	current_weapon_index = index
 	
 	if data.anim_idle: anim_player.play(data.anim_idle)
 
 func _process(delta: float):
-	global_position = global_position.lerp(main_camera.global_position, 50 * delta)
+	if not player.deployed or not current_weapon: return
+
+	global_position = global_position.lerp(main_camera.global_position, 1 - exp(-50 * delta))
 	global_rotation = main_camera.global_rotation
 	
 	var target_pos: = current_weapon.weapon_data.aim_position if is_aiming else Vector3(0, -.215, 0)
-	var target_rot: = current_weapon.weapon_data.aim_rotation if is_aiming else current_weapon.weapon_data.model_rotation # use degrees!!!!!
 
-	_arm_base_pos = _arm_base_pos.lerp(target_pos, 12.0 * delta)
-	arm_instance.rotation_degrees = arm_instance.rotation_degrees.lerp(target_rot, 12 * delta)
-
-	var player: = ClientState.local_player
+	_arm_base_pos = _arm_base_pos.lerp(target_pos, 1 - exp(-12 * delta))
 	var speed: = player.net_velocity.length() as float if player else .0
 
 	var bob_requirement: bool = (speed > .1 and player.net_on_floor)

@@ -6,17 +6,16 @@ class_name MainGame extends Node3D
 @export var dev_port: = NetworkManager.DEFAULT_PORT
 
 @onready var game_timer: Timer = $GameTimer
+@onready var pregame_timer: Timer = $PreGameTimer
 
 var _map_loaded: = false
 
 func _ready():
+	pregame_timer.timeout.connect(_on_pretime)
+	game_timer.timeout.connect(_on_end)
+
 	await get_tree().process_frame
 	NetworkManager.find_spawner()
-
-	if not NetworkManager.has_online_peer():
-		match dev_net_mode:
-			"host": NetworkManager.host(dev_port)
-			"join": NetworkManager.join(dev_join_address, dev_port)
 	
 	_load_map_if_ready()
 
@@ -24,18 +23,18 @@ func _ready():
 	else: NetworkManager.connected_to_server.connect(_load_map_if_ready)
 
 	# if ingame, assign team!!!
-
-	#await get_tree().process_frame
-	#NetworkManager.ensure_local_player() # run after deploy, not immediately after switching scene
+	await get_tree().process_frame
+	NetworkManager.ensure_local_player()
 
 func _process(_d: float):
-	# do check: if 
-	if MatchState.needs_players:
-		pass # check if the match has 50% of people
-	else: pass # start (give 10s grace time before starting game)
+	if not MatchState.game_started: # dont run when already game started, redundant
+		if MatchState.needs_players: 
+			if MatchState.players.size() < MatchState.max_players / 2.: start_game() # its ok to compare float to int
+		else: start_game() # start (give 10s grace time before starting game)
 
-	if not game_timer.is_stopped(): return
-	if Engine.get_physics_frames() % 60 == 0:
+	if not pregame_timer.is_stopped() and Engine.get_physics_frames() % 20 == 0: MatchState.pregame_time = pregame_timer.time_left
+	if not MatchState.game_started: return
+	if Engine.get_physics_frames() % 20 == 0:
 		MatchState.match_time_left = game_timer.time_left
 
 func _load_map_if_ready():
@@ -50,8 +49,13 @@ func _load_map_if_ready():
 
 func start_game():
 	if MatchState.game_started: return
+	pregame_timer.start()
+
+func _on_pretime(): 
 	MatchState.game_started = true
 	game_timer.start(GamemodeDB.get_gm(MatchState.current_mode).time_limit)
+
+func _on_end(): pass # game end
 
 func _exit_tree() -> void:
 	if multiplayer.is_server():

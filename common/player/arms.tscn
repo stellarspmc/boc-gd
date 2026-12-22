@@ -70,14 +70,14 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("weapon:position")
+tracks/4/path = NodePath("Right/GunMount/weapon:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.07259166, 0, -0.43564042)]
+"values": [Vector3(-0.073, 0, -0.43600002)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bnmoq"]
@@ -139,14 +139,14 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("weapon:position")
+tracks/4/path = NodePath("Right/GunMount/weapon:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.07259166, 0, -0.43564042)]
+"values": [Vector3(-0.073, 0, -0.39764652)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_at8p0"]

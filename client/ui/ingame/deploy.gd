@@ -4,10 +4,14 @@ func _ready():
 	# right now assume server state is correct
 	$ServerIndicator/ServerDetails/RichTextLabel.text = "%s [color=#f7bf31]|[/color] %s" % [MatchState.current_mode.to_upper(), MatchState.current_map.to_upper()]
 	
+	(get_tree().current_scene.get_node("MapPreviewCamera") as Camera3D).make_current()
 	if MatchState.needs_players:
 		$ServerIndicator/Score.visible = false
 		$ServerIndicator/PreGameLabel.visible = true
 		$ServerIndicator/PreGameLabel.text = "Waiting For Players: %d / %d" % [MatchState.players.size(), MatchState.max_players]
+	
+	#if MatchState.pregame_time != .0:
+
 
 func _process(_d: float) -> void:
 	# check if the serverstate is collected to player, if not idk do stuff
@@ -17,4 +21,18 @@ func _process(_d: float) -> void:
 	pass
 
 func seconds_to_timer(sec: float) -> String: return "%2d:%2d" % [floor(sec / 60), int(sec) % 60]
-func _on_deploy() -> void: NetworkManager.request("deploy")
+func _on_deploy(): 
+	get_tree().current_scene.get_node("HUD/HUD").visible = true
+	get_tree().current_scene.get_node("HUD/InServerDeploy").visible = false
+
+	(get_tree().current_scene.get_node("MapPreviewCamera") as Camera3D).clear_current()
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	NetworkManager.request("deploy")
+
+	var local = ClientState.local_player
+	if local and local.camera: local.camera.make_current()
+
+	# i guess ill do this here
+	var wep_manager: = local.get_node_or_null("WeaponsManager")
+	if wep_manager: wep_manager.equip_weapon_by_index(0)
+	SignalStates.UpdateHUD.emit()

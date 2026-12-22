@@ -43,6 +43,7 @@ const S2C: = {
 	"remove_player": "_s2c_remove_player",
 	"sync_existing_players": "_s2c_sync_existing_players",
 	"head_rot_broadcast": "_s2c_head_rot_broadcast",
+	"deployed": "_s2c_deployed",
 	"match_state": "_s2c_match_state"
 }
 
@@ -93,22 +94,33 @@ func _ready():
 	# !!! the code next is in res://common/main.gd
 
 # !!!important functions
-func host(port: int = DEFAULT_PORT):
-	if has_online_peer(): print("mp_net: already hosting"); return
-	var peer: = ENetMultiplayerPeer.new()
-	if peer.create_server(port) != OK: push_error("mp_net: host failed on port %d" % port); return
+func host(port: int = DEFAULT_PORT) -> bool:
+	if has_online_peer(): print("mp_net: already hosting"); return false
+	var peer: MultiplayerPeer
+
+	if port > 1:
+		var enet: = ENetMultiplayerPeer.new()
+		if enet.create_server(port) != OK: push_error("mp_net: host failed on port %d" % port); return false
+		peer = enet
+	else: peer = SteamMultiplayerPeer.new()
+	
 	multiplayer.multiplayer_peer = peer
 	is_server = true
 	print("mp_net: hosting %d" % port)
-	
-	# if not _spawner: find_spawner()
-	#await get_tree().process_frame
-	# peer 1 = server's own player
+	return true
 
 func join(address: String, port: int = DEFAULT_PORT):
 	if has_online_peer(): print("mp_net: already connected"); return
-	var peer: = ENetMultiplayerPeer.new()
-	if peer.create_client(address, port) != OK: push_error("mp_net: join failed %s:%d" % [address, port]); return
+	var peer: MultiplayerPeer
+	if port > 1:
+		var enet: = ENetMultiplayerPeer.new()
+		if enet.create_client(address, port) != OK: push_error("mp_net: join failed %s:%d" % [address, port]); return
+		peer = enet
+	else: 
+		var steam: = SteamMultiplayerPeer.new()
+		if steam.connect_to_lobby(int(address)) != OK: push_error("steam_mp: join failed %s" % address); return
+		peer = steam
+	
 	multiplayer.multiplayer_peer = peer
 	is_server = false
 	print("mp_net: joining %s:%d" % [address, port])
@@ -194,40 +206,53 @@ func rpc_notify_id(action: String, args: Array):
 func _c2s_inspect(_sender: int, _args: Array): SignalStates.InspectInput.emit()
 func _c2s_switch_weapon(_sender: int, args: Array): SignalStates.SwitchWeapon.emit(_arg_int(args, 0, SignalStates.WeaponType.PRIMARY))
 func _c2s_change_loadout(_sender: int, args: Array): SignalStates.ChangeLoadout.emit(_arg_str(args, 0), _arg_str(args, 1), _arg_str(args, 2), _arg_str(args, 3))
-func _c2s_deploy(_sender: int, _args: Array): SignalStates.PlayerDeploy.emit()
 func _c2s_purchase(_sender: int, args: Array): SignalStates.WeaponPurchase.emit(_arg_str(args, 0))
 
+func _c2s_deploy(sender: int, _args: Array) -> void:
+	if player_deployed(sender): return
+	var p = MatchState.get_player(sender)
+	p.deployed = true
+	p.visible = true
+	var spawn: = MatchState.get_player_spawn()
+	p.global_position = spawn
+	p.net_position = spawn
+	notify_to(sender, "deployed", [sender]) # notify("deployed", [sender]) probably dont need to tell anyone they deployed
+
 func _c2s_fire(sender: int, args: Array):
+	if not player_deployed(sender): return
 	var w: = _get_active_weapon(sender)
 	if w == null: return
 	w.fire_module._on_fire(_arg_bool(args, 0))
 
 func _c2s_reload(sender: int, _args: Array):
+	if not player_deployed(sender): return
 	var w: = _get_active_weapon(sender)
 	if w: w.reload_module._on_reload()
 
 func _c2s_aim(sender: int, args: Array):
+	if not player_deployed(sender): return
 	var p: = MatchState.get_player(sender)
-	if p == null: return
 	var aim: bool = _arg_bool(args, 0)
 	p.is_aiming = aim
 	var w: = _get_active_weapon(sender)
 	if w: w.aim_module._on_aim(aim)
 
 func _c2s_fire_mode(sender: int, args: Array):
+	if not player_deployed(sender): return
 	var w: = _get_active_weapon(sender)
 	if w: w.current_fm = _arg_int(args, 0, WeaponData.FireMode.A) as WeaponData.FireMode
 
 func _c2s_head_rot(sender: int, args: Array):
+	if not player_deployed(sender): return
 	if args.size() < 2: return
 	# todo: filter out sender too far BUT if scoped then different story (only relay the ones in cone of sight)
 	notify("head_rot_broadcast", [sender, args[0], args[1]])
 
 func _c2s_player_input(sender: int, args: Array):
+	if not player_deployed(sender): return
 	if args.size() < 5: return
 	#if not multiplayer.is_server(): return
 	var p: = MatchState.get_player(sender)
-	if p == null: return
 
 	var dir = args[0]
 	if dir is Vector2: if dir.length() > 1: dir = dir.normalized()
@@ -248,6 +273,19 @@ func _s2c_hud_update(_args: Array): SignalStates.UpdateHUD.emit()
 func _s2c_jam(args: Array): SignalStates.WeaponJam.emit(_arg_bool(args, 0))
 func _s2c_player_joined(args: Array): SignalStates.PlayerJoined.emit(args[0] if args.size() > 0 else null)
 func _s2c_shot_fired(_args: Array): pass # TODO
+
+func _s2c_deployed(args: Array) -> void:
+	if args.is_empty(): return
+	var peer_id: int = int(args[0])
+	SignalStates.PlayerDeploy.emit(peer_id)
+
+	if ClientState.local_player and peer_id == multiplayer.get_unique_id():
+		if multiplayer.has_multiplayer_peer(): pass
+
+		# actually, these are all done in _on_deploy
+		# Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		# var local = ClientState.local_player
+		# if local: local.camera.make_current()
 
 func _s2c_damaged(args: Array):
 	if args.size() < 3: return
@@ -323,6 +361,8 @@ func _get_active_weapon(sender: int) -> Weapon:
 	var wm = p.get_node_or_null("WeaponsManager")
 	return wm.current_weapon if wm else null
 
+func player_deployed(sender: int) -> bool: return MatchState.get_player(sender) != null and MatchState.get_player(sender).deployed
+
 # helper spawn functions
 func ensure_local_player():
 	if MatchState.is_dedicated_server: return
@@ -352,7 +392,7 @@ func _spawn_player_node(peer_id: int) -> Node:
 	p.name = str(peer_id)
 	p.owner_peer_id = peer_id
 	p.set_multiplayer_authority(1) # set server to own the player, not the client
-	var pos: = MatchState.get_player_spawn(peer_id)
+	var pos: = Vector3(peer_id % 32, -15, 0)
 	p.position = pos
 	if "net_position" in p: p.net_position = pos
 	return p

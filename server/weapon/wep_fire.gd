@@ -80,26 +80,23 @@ func _fire_once():
 		bullet.wep_id = weapon.weapon_id
 		get_tree().current_scene.add_child(bullet)
 
-		var origin: Vector3
-		var dir: Vector3
+		var origin: = Vector3.ZERO
+		var dir: = Vector3.ZERO
 		if shooter and shooter.has_method("get_eye_position"):
 			origin = shooter.get_eye_position()
 			dir = shooter.get_aim_direction()
 		elif ClientState.local_player and ClientState.local_player.camera:
 			origin = ClientState.local_player.camera.global_position
 			dir = -ClientState.local_player.camera.global_transform.basis.z
-		else:
-			origin = muzzle_flash_position.global_position
-			dir = -muzzle_flash_position.global_transform.basis.z
 
+		bullet.spawn_origin = origin
 		bullet.global_position = origin
 		bullet.look_at(origin + dir, Vector3.UP)
 		bullet.shooter = shooter
 	
 	weapon.sfx_module.play_firing()
-	if muzzle_flash_position and firing_vfx:
-		var muzzle_instance = firing_vfx.instantiate()
-		muzzle_flash_position.add_child(muzzle_instance)
+	#if muzzle_flash_position and firing_vfx:
+		#firing_vfx.instantiate().add_child(muzzle_instance) todo: fix this
 
 	can_fire = false
 	CooldownTimer.start(cooldown)

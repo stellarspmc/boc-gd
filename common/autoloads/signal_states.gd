@@ -15,7 +15,7 @@ signal FMInput(change: WeaponData.FireMode)
 signal SwitchWeapon(type: WeaponType)
 
 signal ChangeLoadout(primary: String, secondary: String, melee: String, grenade: String)
-signal PlayerDeploy
+signal PlayerDeploy(peer_id: int)
 signal PlayerRunning(run: bool)
 signal PlayerHeadRot(vec: Vector3, rot: Quaternion)
 signal WeaponPurchase(wep_id: String)

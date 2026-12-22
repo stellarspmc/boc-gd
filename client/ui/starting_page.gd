@@ -4,13 +4,11 @@ extends Control
 # for any information go to menu.gd
 
 func _on_deploy_pressed():
-	Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_FRIENDS_ONLY, 4)
+	LobbyCreation.create_party_lobby(4)
 	
 	get_tree().current_scene.get_node("MatchIndicator").visible = true
 
-func _on_retrieve_pressed(): # using this as a temporary joining area
-	ClientState.connection = "join" # temp!!!!!!!! everything is temp
-	get_tree().change_scene_to_file("res://common/game.tscn")
+func _on_retrieve_pressed(): pass
 
 func _on_battle_pressed():
 	pass
@@ -22,33 +20,46 @@ func _on_server_list_pressed():
 	# no need for any networking stuff, all done within servers.gd
 
 func _on_host_match_pressed():
+	if not NetworkManager.host(-1): return # use steam
+	LobbyCreation.create_match_lobby(32)
 	get_tree().change_scene_to_file("res://common/game.tscn")
-	NetworkManager.request("deploy") 	
-	#NetworkManager.host(NetworkManager.DEFAULT_PORT) <- should be this, and game.gd shouldn't handle anything lol
 
-func _on_money_pressed():
-	pass
+func _on_money_pressed(): pass # todo: idk lol since no micro-transations (maybe?)
 
-func _on_stage_pressed():
-	pass # Replace with function body.
+func _on_stage_pressed(): pass # not stage, because not in match, can be used for something else
 
 func _on_loadouts_pressed():
 	SignalStates.PlayerSwitchedToLoadout.emit()
 	get_tree().current_scene.get_node("Loadouts").visible = true
 	get_tree().current_scene.get_node("StartingFrame").visible = false
 
-func _on_player_card_pressed():
-	pass # Replace with function body.
+func _on_player_card_pressed(): # TODO TODO TODO TODO
+	return
+	# todo: SignalStates.PlayerSwitchedToPCard.emit()
+	get_tree().current_scene.get_node("PlayerCard").visible = true
+	get_tree().current_scene.get_node("StartingFrame").visible = false
 
-func _on_inventory_pressed():
-	pass # Replace with function body.
+func _on_inventory_pressed(): # TODO TODO TODO TODO
+	return
+	# todo: SignalStates.PlayerSwitchedToInventory.emit()
+	get_tree().current_scene.get_node("Inventory").visible = true # only show skins in inventory
+	get_tree().current_scene.get_node("StartingFrame").visible = false
 
-func _on_shop_pressed():
-	pass # Replace with function body.
+func _on_shop_pressed(): # TODO TODO TODO TODO
+	return
+	# todo: SignalStates.PlayerSwitchedToShop.emit()
+	get_tree().current_scene.get_node("Shop").visible = true
+	get_tree().current_scene.get_node("StartingFrame").visible = false
 
-func _on_settings_pressed():
-	pass # Replace with function body.
+func _on_settings_pressed(): # TODO TODO TODO TODO
+	return
+	# todo: SignalStates.PlayerSwitchedToSettings.emit()
+	get_tree().current_scene.get_node("Settings").visible = true
+	get_tree().current_scene.get_node("StartingFrame").visible = false
 
 func _on_invite_pressed():
-	Steam.activateGameOverlayInviteDialog(SteamManager._lobby_id)
+	if LobbyCreation._lobby_id: Steam.activateGameOverlayInviteDialog(LobbyCreation._lobby_id)
+	else: 
+		$BottomMenu/Invite/Label.text = "no lobby id!"
+		get_tree().create_timer(1.25).timeout.connect(func(): $BottomMenu/Invite/Label.text = "Invite")
 	# todo: test?

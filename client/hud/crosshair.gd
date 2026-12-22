@@ -13,12 +13,12 @@ const LINE_LENGTH: = 10.
 const CENTER_DOT_SIZE: = 2.
 
 # spread settings
-@export var spread_smoothing: = 10. # visual catch-up speed
-@export var fire_spread_step: = 5.5 # added per shot (px)
-@export var fire_recovery_per_sec: = 14. # decay when not firing (px/sec)
-@export var movement_influence: = .35 # walking/sprint base fraction of max-min
-@export var sprint_extra_influence: = .25 # extra when near sprint speed
-@export var air_influence: = .5 # extra when airborne
+const SPREAD_SMOOTHING = 10. # visual catch-up speed
+const FIRE_SPREAD_STEP = 5.5 # added per shot (px)
+const FIRE_RECOVERY_PER_SEC = 14. # decay when not firing (px/sec)
+const MOVEMENT_INFLUENCE = .35 # walking/sprint base fraction of max-min
+const SPRINT_EXTRA_INFLUENCE = .25 # extra when near sprint speed
+const AIR_INFLUENCE = .5 # extra when airborne
 
 var MIN_SPREAD: = 20.
 var MAX_SPREAD: = 45.
@@ -53,15 +53,13 @@ func _process(delta: float):
 	_refresh_weapon_spread() # handles weapon switching
 	_update_target_spread(delta)
 
-	# frame-rate independent
-	var t: = 1 - exp(-spread_smoothing * delta)
-	current_spread = lerp(current_spread, target_spread, t)
+	current_spread = lerp(current_spread, target_spread, 1 - exp(-SPREAD_SMOOTHING * delta))
 
 	_update_crosshair_positions()
 
 func _update_target_spread(delta: float):
 	# fire spread decays over time
-	fire_spread = move_toward(fire_spread, 0, fire_recovery_per_sec * delta)
+	fire_spread = move_toward(fire_spread, 0, 1 - exp(-FIRE_RECOVERY_PER_SEC * delta))
 
 	# movement contribution (recomputed every frame)
 	var movement_factor: float = 0
@@ -72,9 +70,9 @@ func _update_target_spread(delta: float):
 		var sprint_speed: float = player.sprint_speed if player.get("sprint_speed") else 12
 		var ratio: float = clamp(horiz / sprint_speed, 0, 1)
 
-		if not player.is_on_floor(): movement_factor = movement_influence + air_influence
-		elif ratio > 0.6: movement_factor = movement_influence + sprint_extra_influence * ratio
-		else: movement_factor = movement_influence * (ratio / .6)
+		if not player.is_on_floor(): movement_factor = MOVEMENT_INFLUENCE + AIR_INFLUENCE
+		elif ratio > 0.6: movement_factor = MOVEMENT_INFLUENCE + SPRINT_EXTRA_INFLUENCE * ratio
+		else: movement_factor = MOVEMENT_INFLUENCE * (ratio / .6)
 
 	var movement_spread: float = lerp(MIN_SPREAD, MAX_SPREAD, clamp(movement_factor, 0, 1))
 
@@ -83,7 +81,7 @@ func _update_target_spread(delta: float):
 
 func _on_fire(_vec:):
 	if is_aiming: return
-	fire_spread = min(fire_spread + fire_spread_step, MAX_SPREAD - MIN_SPREAD)
+	fire_spread = min(fire_spread + FIRE_SPREAD_STEP, MAX_SPREAD - MIN_SPREAD)
 
 func _on_aim(aim:):
 	is_aiming = aim

@@ -8,6 +8,8 @@ var match_time_left: = 600.
 var game_started: = false
 var needs_players: = false
 
+var pregame_time: = 0.
+
 # peer_id -> player
 var players: = {}
 
@@ -32,9 +34,11 @@ func get_player_by_node(node: Node) -> int:
 			return id
 	return -1
 
-func get_player_spawn(peer_id: int) -> Vector3:
-	var index: = peer_id % 8
-	return Vector3((index - 3.5) * 2, 0, 0)
+func get_player_spawn() -> Vector3:
+	var map = MapDB.get_map(current_map)
+
+	if map.random_spawn: return Vector3(randf_range(-map.size.x/2, map.size.x/2), map.y_location, randf_range(-map.size.y/2, map.size.y/2))
+	else: return Vector3.ZERO # todo: add map things lol idk
 
 # add to sess stats
 func add_kill(peer_id: int, distance: float, is_headshot: bool = false):

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://i3v82muv47ra"]
 
-[ext_resource type="PackedScene" uid="uid://bjg7xseiiam4u" path="res://common/world/static/cargo.tscn" id="2_kfa7i"]
-[ext_resource type="PackedScene" uid="uid://cnijacbx27yf1" path="res://common/world/static/block.tscn" id="3_x27he"]
-[ext_resource type="PackedScene" uid="uid://d4chreocdbarb" path="res://common/world/static/wreck.tscn" id="4_mmx4b"]
-[ext_resource type="PackedScene" uid="uid://de3jue2haoecm" path="res://common/world/static/torch.tscn" id="5_x27he"]
+[ext_resource type="PackedScene" uid="uid://bjg7xseiiam4u" path="res://resources/props/scenes/cargo.tscn" id="2_kfa7i"]
+[ext_resource type="PackedScene" uid="uid://cnijacbx27yf1" path="res://resources/props/scenes/block.tscn" id="3_x27he"]
+[ext_resource type="PackedScene" uid="uid://d4chreocdbarb" path="res://resources/props/scenes/wreck.tscn" id="4_mmx4b"]
+[ext_resource type="PackedScene" uid="uid://de3jue2haoecm" path="res://resources/props/scenes/torch.tscn" id="5_x27he"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ku4rg"]
 albedo_color = Color(0.14446819, 0.1968559, 0.24842113, 1)
@@ -11,7 +11,7 @@ albedo_color = Color(0.14446819, 0.1968559, 0.24842113, 1)
 [node name="test_level" type="Node3D" unique_id=2042929182]
 
 [node name="Baseplate" type="CSGBox3D" parent="." unique_id=198086441]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -40)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 collision_layer = 5
 collision_mask = 5
@@ -81,7 +81,7 @@ transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.70710
 surface_material_override/0 = null
 
 [node name="cargo2" parent="fps_demo_props" unique_id=915658116 instance=ExtResource("2_kfa7i")]
-transform = Transform3D(0.9659257, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, 0.9659257, 24, 0, -58)
+transform = Transform3D(0.9659257, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, 0.9659257, 24, 0, 32)
 surface_material_override/0 = null
 
 [node name="block" parent="fps_demo_props" unique_id=1844565960 instance=ExtResource("3_x27he")]
