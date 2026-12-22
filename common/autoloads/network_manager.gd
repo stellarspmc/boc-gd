@@ -79,9 +79,10 @@ func _ready():
 				"yaw": p.net_aim_yaw,
 				"pitch": p.net_aim_pitch,
 			})
+
+		notify_to(peer_id, "match_state", [MatchState.to_dict()])
 		if existing.size() > 0: 
 			notify_to(peer_id, "sync_existing_players", [existing])
-			notify_to(peer_id, "match_state", [MatchState.to_dict()])
 	)
 
 	multiplayer.peer_disconnected.connect(func(peer_id: int):

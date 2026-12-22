@@ -25,3 +25,7 @@ spread = Vector2(1, 5)
 recoil = {"Tilt": Vector2(5, 5), "Yaw": Vector2(40, 40)}
 model = "res://resources/weapons/models/m4a2.glb"
 weapon_source = "https://skfb.ly/6VnUZ"
+model_scale = 0.013
+aim_position = Vector3(0, 0, 0)
+aim_rotation = Vector3(0, 0, 0)
+model_rotation = Vector3(0, 90, 0)

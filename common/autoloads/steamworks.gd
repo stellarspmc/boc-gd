@@ -58,6 +58,8 @@ func _ready():
 	Steam.lobby_data_update.connect(_on_lobby_update)
 
 	# auth!!!!!!!!
+	if is_logged_in or PlayFabManager.client.is_logged_in: return
+
 	if OS.is_debug_build():
 		print("dev auth: custom id = %s" % _dev_custom_id())
 		PlayFabManager.client.login_with_custom_id(_dev_custom_id(), true, _make_info_params())
@@ -74,7 +76,7 @@ func _ready():
 		for b in buf: hex += "%02X" % b
 		PlayFabManager.client.login_with_steam(hex, false, true, _make_info_params()))
 
-func _on_lobby_created(connect_status: Steam.Result, lobby_id: int):
+func _on_lobby_created(connect_status: Steam.Result, lobby_id: int): # since party and squad functions are both here, so putting here until todo
 	if connect_status == Steam.Result.RESULT_OK:
 		print("successfully created lobby %s" % lobby_id)
 		_lobby_id = lobby_id

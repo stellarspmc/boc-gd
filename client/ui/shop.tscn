@@ -1,0 +1,477 @@
+[gd_scene format=3 uid="uid://cocr71var5aor"]
+
+[ext_resource type="Script" uid="uid://b8g83f2xo5g28" path="res://client/ui/loadouts.gd" id="1_o66r6"]
+[ext_resource type="FontFile" uid="uid://b8ee310rh3s27" path="res://resources/fonts/Karla-Regular.ttf" id="2_nrtag"]
+[ext_resource type="FontFile" uid="uid://cb8jqmmhyeo6k" path="res://resources/fonts/Karla-Medium.ttf" id="3_sm17d"]
+[ext_resource type="FontFile" uid="uid://dhqxynifnb3fi" path="res://resources/fonts/Karla-ExtraBold.ttf" id="4_cmoaw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stvs2"]
+bg_color = Color(0.20392157, 0.39215687, 0.92156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6b3cl"]
+bg_color = Color(0.9372549, 0.3254902, 0.3254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cyory"]
+bg_color = Color(0.49411765, 0.8, 0.52156866, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ny14"]
+bg_color = Color(0.84763205, 0.57549673, 0.9401042, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6gng"]
+bg_color = Color(0.7395834, 0.4145516, 0.444023, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6okv"]
+bg_color = Color(0.92156863, 0.9194091, 0.4934942, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x0vkt"]
+bg_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nobcx"]
+bg_color = Color(0.32941177, 0.654902, 1, 0.3019608)
+
+[sub_resource type="Environment" id="Environment_h2uru"]
+
+[node name="Loadouts" type="Control" unique_id=1280266820]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o66r6")
+
+[node name="WeaponCategory" type="VBoxContainer" parent="." unique_id=584019124]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.015
+anchor_top = 0.215
+anchor_right = 0.115
+anchor_bottom = 0.215
+theme_override_constants/separation = 8
+
+[node name="Primary" type="Button" parent="WeaponCategory" unique_id=1303918992]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_stvs2")
+text = "Primary
+"
+
+[node name="Secondary" type="Button" parent="WeaponCategory" unique_id=2097891778]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_stvs2")
+text = "Secondary"
+
+[node name="Melee" type="Button" parent="WeaponCategory" unique_id=2122427254]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_stvs2")
+text = "Melee"
+
+[node name="Grenade" type="Button" parent="WeaponCategory" unique_id=874132376]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_stvs2")
+text = "Grenade"
+
+[node name="Empty" type="ColorRect" parent="WeaponCategory" unique_id=1580743391]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Skin" type="Button" parent="WeaponCategory" unique_id=972032268]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_stvs2")
+text = "Change Skin"
+
+[node name="Attachments" type="Button" parent="WeaponCategory" unique_id=186791766]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_stvs2")
+text = "Attachments"
+
+[node name="Variants" type="Button" parent="WeaponCategory" unique_id=1901301893]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_stvs2")
+text = "Variants"
+
+[node name="WeaponStats" type="Button" parent="WeaponCategory" unique_id=1599833363]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_stvs2")
+text = "Weapon Stats"
+
+[node name="Empty2" type="ColorRect" parent="WeaponCategory" unique_id=479035877]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Back" type="Button" parent="WeaponCategory" unique_id=1752015360]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_6b3cl")
+text = "Back"
+
+[node name="WeaponSubCategory" type="BoxContainer" parent="." unique_id=341332850]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13
+anchor_top = 0.215
+anchor_right = 0.53
+anchor_bottom = 0.215
+offset_bottom = -21.0
+grow_vertical = 0
+theme_override_constants/separation = 8
+vertical = true
+
+[node name="Sub1" type="HBoxContainer" parent="WeaponSubCategory" unique_id=1558828825]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="A1" type="Button" parent="WeaponSubCategory/Sub1" unique_id=1314937276]
+custom_minimum_size = Vector2(192, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_cyory")
+text = "Carbine"
+
+[node name="A2" type="Button" parent="WeaponSubCategory/Sub1" unique_id=2107052466]
+custom_minimum_size = Vector2(192, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_4ny14")
+text = "Shotguns"
+
+[node name="A3" type="Button" parent="WeaponSubCategory/Sub1" unique_id=974251803]
+custom_minimum_size = Vector2(192, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_i6gng")
+text = "Snipers"
+
+[node name="A4" type="Button" parent="WeaponSubCategory/Sub1" unique_id=1309442365]
+custom_minimum_size = Vector2(192, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_f6okv")
+text = "LMG"
+
+[node name="Sub2" type="HBoxContainer" parent="WeaponSubCategory" unique_id=1869137193]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="B1" type="Button" parent="WeaponSubCategory/Sub2" unique_id=477302874]
+custom_minimum_size = Vector2(192, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_cyory")
+text = "Assault Rifles"
+
+[node name="B2" type="Button" parent="WeaponSubCategory/Sub2" unique_id=1818552644]
+custom_minimum_size = Vector2(192, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_4ny14")
+text = "SMG"
+
+[node name="B3" type="Button" parent="WeaponSubCategory/Sub2" unique_id=1100226131]
+custom_minimum_size = Vector2(192, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_i6gng")
+text = "DMR"
+
+[node name="B4" type="Button" parent="WeaponSubCategory/Sub2" unique_id=775333564]
+custom_minimum_size = Vector2(192, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_f6okv")
+text = "Others"
+
+[node name="Weapons" type="BoxContainer" parent="." unique_id=2008282911]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13
+anchor_top = 0.215
+anchor_right = 0.13
+anchor_bottom = 0.215
+offset_right = 792.0
+theme_override_constants/separation = 8
+
+[node name="Row1" type="ScrollContainer" parent="Weapons" unique_id=1332864184]
+custom_minimum_size = Vector2(192, 603)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="List" type="VBoxContainer" parent="Weapons/Row1" unique_id=591303451]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Weapon1" type="Button" parent="Weapons/Row1/List" unique_id=333802032]
+visible = false
+custom_minimum_size = Vector2(192, 39)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_x0vkt")
+
+[node name="LevelContainer" type="AspectRatioContainer" parent="Weapons/Row1/List/Weapon1" unique_id=2093610607]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+alignment_horizontal = 0
+
+[node name="LevelBox" type="ColorRect" parent="Weapons/Row1/List/Weapon1/LevelContainer" unique_id=37813711]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.20392157, 0.39215687, 0.92156863, 0.8)
+
+[node name="CenterContainer" type="CenterContainer" parent="Weapons/Row1/List/Weapon1/LevelContainer/LevelBox" unique_id=933491323]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LevelLabel" type="Label" parent="Weapons/Row1/List/Weapon1/LevelContainer/LevelBox/CenterContainer" unique_id=1405573581]
+layout_mode = 2
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_sm17d")
+theme_override_font_sizes/font_size = 24
+text = "917"
+
+[node name="WeaponLabel" type="RichTextLabel" parent="Weapons/Row1/List/Weapon1" unique_id=1159460171]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22
+anchor_top = 0.1
+anchor_right = 0.99
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+theme_override_fonts/normal_font = ExtResource("2_nrtag")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "AEK-971"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Row2" type="ScrollContainer" parent="Weapons" unique_id=1540769712]
+custom_minimum_size = Vector2(192, 603)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="List" type="VBoxContainer" parent="Weapons/Row2" unique_id=1167821592]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Row3" type="ScrollContainer" parent="Weapons" unique_id=1624402227]
+custom_minimum_size = Vector2(192, 603)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="List" type="VBoxContainer" parent="Weapons/Row3" unique_id=2068650681]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Row4" type="ScrollContainer" parent="Weapons" unique_id=874361966]
+custom_minimum_size = Vector2(192, 603)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="List" type="VBoxContainer" parent="Weapons/Row4" unique_id=2042730949]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WeaponDisplay" type="Panel" parent="." unique_id=1950342611]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.785
+anchor_top = 0.115
+anchor_right = 0.985
+anchor_bottom = 0.515
+
+[node name="WepName" type="Label" parent="WeaponDisplay" unique_id=2003899155]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.994
+anchor_bottom = 0.3
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("4_cmoaw")
+theme_override_font_sizes/font_size = 120
+text = "M4A1"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="WeaponDisplay" unique_id=1380646323]
+custom_minimum_size = Vector2(373, 324)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.25
+anchor_right = 0.97
+anchor_bottom = 1.0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 28
+text = "The M4A1 is a lightweight, compact, and reliable selective-fire carbine. It offers durability, simplicity, and modular design, making it easy to customize for different missions."
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="WeaponPurchase" type="Button" parent="." unique_id=149858582]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4
+anchor_top = 0.85
+anchor_right = 0.6
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+theme_override_fonts/font = ExtResource("2_nrtag")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_nobcx")
+text = "Purchase for $324,235"
+
+[node name="WeaponViewportContainer" type="SubViewportContainer" parent="." unique_id=300565923]
+modulate = Color(1, 1, 1, 0.33333334)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="WeaponViewportContainer" unique_id=470128249]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Node3D" type="Node3D" parent="WeaponViewportContainer/Viewport" unique_id=673096461]
+
+[node name="Camera3D" type="Camera3D" parent="WeaponViewportContainer/Viewport/Node3D" unique_id=1024272348]
+current = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="WeaponViewportContainer/Viewport/Node3D" unique_id=560128484]
+environment = SubResource("Environment_h2uru")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WeaponViewportContainer/Viewport/Node3D" unique_id=1705367399]
+
+[connection signal="pressed" from="WeaponCategory/Primary" to="." method="_on_primary_pressed"]
+[connection signal="pressed" from="WeaponCategory/Secondary" to="." method="_on_secondary_pressed"]
+[connection signal="pressed" from="WeaponCategory/Melee" to="." method="_on_melee_pressed"]
+[connection signal="pressed" from="WeaponCategory/Grenade" to="." method="_on_grenade_pressed"]
+[connection signal="pressed" from="WeaponCategory/Skin" to="." method="_on_skin_pressed"]
+[connection signal="pressed" from="WeaponCategory/Attachments" to="." method="_on_attachments_pressed"]
+[connection signal="pressed" from="WeaponCategory/Variants" to="." method="_on_variants_pressed"]
+[connection signal="pressed" from="WeaponCategory/WeaponStats" to="." method="_on_weapon_stats_pressed"]
+[connection signal="pressed" from="WeaponCategory/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="WeaponSubCategory/Sub1/A1" to="." method="_on_carbine_pressed"]
+[connection signal="pressed" from="WeaponSubCategory/Sub1/A2" to="." method="_on_shotgun_pressed"]
+[connection signal="pressed" from="WeaponSubCategory/Sub1/A3" to="." method="_on_sniper_pressed"]
+[connection signal="pressed" from="WeaponSubCategory/Sub1/A4" to="." method="_on_lmg_pressed"]
+[connection signal="pressed" from="WeaponSubCategory/Sub2/B1" to="." method="_on_ar_pressed"]
+[connection signal="pressed" from="WeaponSubCategory/Sub2/B2" to="." method="_on_smg_pressed"]
+[connection signal="pressed" from="WeaponSubCategory/Sub2/B3" to="." method="_on_dmr_pressed"]
+[connection signal="pressed" from="WeaponSubCategory/Sub2/B4" to="." method="_on_others_pressed"]

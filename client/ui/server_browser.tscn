@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ckny3m8ye2ixa" path="res://client/ui/servers.gd" id="1_x4psl"]
 [ext_resource type="FontFile" uid="uid://b8ee310rh3s27" path="res://resources/fonts/Karla-Regular.ttf" id="2_v3sq6"]
+[ext_resource type="Texture2D" uid="uid://n57yisg7t6mu" path="res://resources/maps/bocmap_shipment.png" id="4_i6gng"]
+[ext_resource type="FontFile" uid="uid://cb8jqmmhyeo6k" path="res://resources/fonts/Karla-Medium.ttf" id="5_f6okv"]
 [ext_resource type="FontFile" uid="uid://dhqxynifnb3fi" path="res://resources/fonts/Karla-ExtraBold.ttf" id="14_ocoo0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahesn"]
@@ -22,7 +24,8 @@ bg_color = Color(0.16078432, 0.16078432, 0.16078432, 0.3137255)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n77ta"]
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgla6"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lmnwg"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.4)
 corner_detail = 1
 
 [node name="ServerBrowser" type="Control" unique_id=1280266820]
@@ -161,7 +164,9 @@ theme_override_constants/shadow_offset_y = 1
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_v3sq6")
 theme_override_font_sizes/font_size = 28
-text = "This is locker and is gonna be your death lol"
+text = "This is locker and is gonna be your death lol
+
+wip menu!!!"
 
 [node name="ServerSorting" type="Panel" parent="." unique_id=1786605401]
 layout_mode = 1
@@ -176,15 +181,106 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_n77ta")
 
-[node name="Servers" type="Panel" parent="." unique_id=567080359]
+[node name="Container" type="ScrollContainer" parent="." unique_id=477297565]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.13
 anchor_top = 0.215
 anchor_right = 0.635
 anchor_bottom = 0.975
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="List" type="VBoxContainer" parent="Container" unique_id=385236464]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_constants/separation = 8
+
+[node name="Server1" type="Button" parent="Container/List" unique_id=269719111]
+visible = false
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_lmnwg")
+
+[node name="MapTexture" type="TextureRect" parent="Container/List/Server1" unique_id=1771968655]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.15
+anchor_bottom = 1.0
+texture = ExtResource("4_i6gng")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="ServerName" type="Label" parent="Container/List/Server1" unique_id=1989203351]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.17
+anchor_top = 0.2
+anchor_right = 0.67
+anchor_bottom = 0.5
 grow_horizontal = 0
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_qgla6")
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_f6okv")
+theme_override_font_sizes/font_size = 22
+text = "LOCKER 24/7 2400 TICKETS"
+vertical_alignment = 1
+
+[node name="PlayerCount" type="Label" parent="Container/List/Server1" unique_id=1609121083]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7
+anchor_top = 0.2
+anchor_right = 0.85
+anchor_bottom = 0.8
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_f6okv")
+theme_override_font_sizes/font_size = 34
+text = "36/64 [1]"
+vertical_alignment = 1
+
+[node name="ServerPing" type="Label" parent="Container/List/Server1" unique_id=560341931]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.92
+anchor_top = 0.2
+anchor_right = 0.99
+anchor_bottom = 0.8
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_f6okv")
+theme_override_font_sizes/font_size = 28
+text = "330"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ServerAspects" type="Label" parent="Container/List/Server1" unique_id=837479065]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.17
+anchor_top = 0.55
+anchor_right = 0.67
+anchor_bottom = 0.75
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+theme_override_fonts/font = ExtResource("5_f6okv")
+theme_override_font_sizes/font_size = 14
+text = "TEAM DEATHMATCH - CRANE - DEFAULT - 30HZ"
+vertical_alignment = 1
+
+[node name="NoServerLabel" type="Label" parent="." unique_id=1195482436]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13
+anchor_top = 0.215
+anchor_right = 0.635
+anchor_bottom = 0.975
+theme_override_colors/font_color = Color(0.8117647, 0.8117647, 0.8117647, 1)
+theme_override_fonts/font = ExtResource("14_ocoo0")
+theme_override_font_sizes/font_size = 101
+text = "FOUND NO SERVER"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="ServerFilters/Back" to="." method="_on_back_pressed"]

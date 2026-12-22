@@ -40,7 +40,7 @@ class_name WeaponData extends Resource
 @export var anim_jammed: String
 @export var anim_inspect: = "anim/rifle_inspect"
 
-@export var model_scale: = Vector3.ONE
+@export var model_scale: = 1.
 @export var aim_position: = Vector3.ZERO
 @export var aim_rotation: = Vector3.ZERO
 

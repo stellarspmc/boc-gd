@@ -47,14 +47,14 @@ var weapon_variant_db: = {}
 var weapon_lookup: = {} # use the helper functions below
 var weapon_variant_lookup: = {} # "original": String (wep_id), "data": WeaponData
 
-var is_variant_regex: = RegEx.create_from_string("\\-\\d+\\.tres$")
+var is_variant_regex: = RegEx.create_from_string("\\-\\d+\\.tres")
 var variant_get_regex = RegEx.create_from_string("-\\d+$")
 
 func _ready(): _scan_weapon_dir("res://resources/wep_data", "", "")
 func _scan_weapon_dir(dir_path: String, current_cat: String, current_subcat: String):
 	var dir: = DirAccess.open(dir_path)
 	if dir == null: push_warning("Weapon folder not found: %s" % dir_path); return
-
+	
 	dir.list_dir_begin()
 	var entry: = dir.get_next()
 	while entry != "":
@@ -70,9 +70,9 @@ func _scan_weapon_dir(dir_path: String, current_cat: String, current_subcat: Str
 			elif SUBCAT_FOLDER_MAP.has(lower): next_subcat = SUBCAT_FOLDER_MAP[lower]
 
 			_scan_weapon_dir(full_path, next_cat, next_subcat)
-		elif entry.ends_with(".tres"):
+		elif entry.contains(".tres"): # after comp, becomes .tres.remap
 			var variant: = (is_variant_regex.search(entry) != null)
-			var loaded: = ResourceLoader.load(full_path)
+			var loaded: = ResourceLoader.load(full_path.trim_suffix(".remap"))
 			if loaded is WeaponData and not current_cat.is_empty():
 				var sub: = current_subcat if not current_subcat.is_empty() else "Others"
 				_register(current_cat, sub, loaded, variant)

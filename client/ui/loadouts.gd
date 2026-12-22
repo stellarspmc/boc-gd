@@ -24,7 +24,7 @@ func update_subcate():
 			change_cate_weapons(1, WeaponDB.get_all_type_weapons("Primary", "AR" if category[0] else "Carbine"))
 			change_cate_weapons(2, WeaponDB.get_all_type_weapons("Primary", "SMG" if category[1] else "Shotgun"))
 			change_cate_weapons(3, WeaponDB.get_all_type_weapons("Primary", "DMR" if category[2] else "Sniper"))
-			change_cate_weapons(4, WeaponDB.get_all_type_weapons("Primary", "Other" if category[3] else "LMG")) # add case for dev weapons
+			change_cate_weapons(4, WeaponDB.get_all_type_weapons("Primary", "Developer" if category[3] else "LMG")) # add case for dev weapons
 		"secn": 
 			change_cate_weapons(1, WeaponDB.get_all_type_weapons("Secondary", "MachinePistol" if category[0] else "Pistol"))
 			change_cate_weapons(2, WeaponDB.get_all_type_weapons("Secondary", "Derringer" if category[1] else "Revolver"))
@@ -102,6 +102,8 @@ func set_weapon():
 	else: $WeaponPurchase.text = "Purchase for $%s" % Utils.format_number(WeaponDB.get_weapon_price(SteamManager.local_profile.level, highlighted_weapon))
 	
 	var data: = WeaponDB.get_weapon_data(highlighted_weapon)
+	if data == null: return
+	
 	$WeaponDisplay/WepName.text = data.name
 	$WeaponDisplay/Description.text = data.description
 
@@ -124,8 +126,13 @@ func set_weapon():
 	
 	node3d.add_child(gun_model)
 	gun_model.name = "weapon"
-	gun_model.position = Vector3(0, 0, -.25)
-	gun_model.scale = data.model_scale # use this to scale weapons
+	gun_model.position = Vector3(.07, -.02, -.25)
+	gun_model.scale = Vector3(data.model_scale, data.model_scale, data.model_scale) # use this to scale weapons
+
+	# unified rotation, barrel facing left, pointing up 
+	if data.model_rotation.y == -90: gun_model.rotation_degrees = Vector3(0, 0, -25)
+	if data.model_rotation.y == 90: gun_model.rotation_degrees = Vector3(0, 180, 25)
+	# for other orientations, todo
 
 # weapon-cate but misc buttons
 func _on_skin_pressed(): pass

@@ -63,7 +63,7 @@ func equip_weapon_by_index(index: int):
 		
 	gun_mount.add_child(gun_model)
 	gun_model.name = "weapon"
-	gun_model.scale = data.model_scale
+	gun_model.scale = Vector3(data.model_scale, data.model_scale, data.model_scale)
 
 	current_weapon_index = index
 	

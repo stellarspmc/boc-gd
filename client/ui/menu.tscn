@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://brw1iud1k0p5d" path="res://client/ui/starting_page.tscn" id="5_mwtie"]
 [ext_resource type="PackedScene" uid="uid://bn1eyedmo8qis" path="res://client/ui/server_browser.tscn" id="6_nec42"]
 [ext_resource type="PackedScene" uid="uid://dtv12p5exbgyv" path="res://client/ui/loadouts.tscn" id="7_dh6w5"]
+[ext_resource type="FontFile" uid="uid://dsvg76uy8st4u" path="res://resources/fonts/Karla-ExtraLight.ttf" id="9_mwtie"]
 
 [node name="MainUI" type="Control" unique_id=1071088922]
 layout_mode = 3
@@ -137,3 +138,24 @@ layout_mode = 1
 [node name="Loadouts" parent="." unique_id=1547506639 instance=ExtResource("7_dh6w5")]
 visible = false
 layout_mode = 1
+
+[node name="VersionLabel" type="Label" parent="." unique_id=1500977907]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 0.01
+anchor_bottom = 1.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("9_mwtie")
+theme_override_font_sizes/font_size = 22
+text = "Version - DEV BUILD"
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="IPTEMPTEMPTEMP" type="LineEdit" parent="." unique_id=682391885]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.15
+placeholder_text = "input ip here"
+
+[connection signal="text_submitted" from="IPTEMPTEMPTEMP" to="." method="_on_ip"]

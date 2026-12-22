@@ -1,20 +1,24 @@
 extends Node
 
-var current_mode: = "TDM"
-var current_map: = "Crane"
+var current_mode: = "tdm"
+var current_map: = "test_map"
 var server_name: = "Official Server #1"
 var match_time_left: = 600.
 
-# peer_id -> Player node (CharacterBody3D)
+var game_started: = false
+var needs_players: = false
+
+# peer_id -> player
 var players: = {}
 
 # peer_id -> match stats
 var session_stats: = {}
 
+# player funcs
 func register_player(peer_id: int, node: Node):
 	players[peer_id] = node
 	if not session_stats.has(peer_id):
-		session_stats[peer_id] = { "kills": 0, "deaths": 0, "assists": 0, "score": 0 }
+		session_stats[peer_id] = { "kills": 0, "deaths": 0, "assists": 0, "score": 0, "cash": 0 }
 
 func unregister_player(peer_id: int):
 	players.erase(peer_id)
@@ -28,13 +32,29 @@ func get_player_by_node(node: Node) -> int:
 			return id
 	return -1
 
-func add_kill(peer_id: int, amount: int = 1):
-	if session_stats.has(peer_id):
-		session_stats[peer_id]["kills"] += amount
-
 func get_player_spawn(peer_id: int) -> Vector3:
 	var index: = peer_id % 8
 	return Vector3((index - 3.5) * 2, 0, 0)
+
+# add to sess stats
+func add_kill(peer_id: int, distance: float, is_headshot: bool = false):
+	if session_stats.has(peer_id):
+		session_stats[peer_id]["kills"] += 1
+		session_stats[peer_id]["score"] += 250 * (1.5 if is_headshot else 1.) * Utils.get_xp_distance(distance)
+		session_stats[peer_id]["cash"] += 100 * (1.1 if is_headshot else 1.) * Utils.get_xp_distance(distance)
+	else: pass # did not register? what happened
+	
+func add_death(peer_id: int): 
+	if session_stats.has(peer_id):
+		session_stats[peer_id]["deaths"] += 1
+	else: pass # did not register? what happened
+
+func add_assist(peer_id: int, damage_done: float = 50):
+	if session_stats.has(peer_id):
+		session_stats[peer_id]["assists"] += 1
+		session_stats[peer_id]["score"] += 100 * damage_done / 50
+		session_stats[peer_id]["cash"] += 20 * damage_done / 50
+	else: pass # did not register? what happened
 
 var is_dedicated_server: = false
 var port: = 47283
@@ -54,4 +74,5 @@ func to_dict() -> Dictionary:
 		"server_name": server_name,
 		"max_players": max_players,
 		"match_time_left": match_time_left,
+		"game_started": game_started
 	}

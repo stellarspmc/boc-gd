@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://cpxr56lmuabwx"]
 
 [ext_resource type="PackedScene" uid="uid://bgtag1r7f2yxt" path="res://resources/weapons/models/aek.glb" id="1_lmnwg"]
+[ext_resource type="PackedScene" uid="uid://crd8adcd81a3d" path="res://resources/weapons/models/ak74.glb" id="2_jd2jw"]
+[ext_resource type="PackedScene" uid="uid://c6ts1hkkoaa25" path="res://resources/weapons/models/m4.glb" id="3_lmnwg"]
 
 [node name="Arm" type="Node3D" unique_id=1604815660]
 
 [node name="weapon" parent="." unique_id=1704244530 instance=ExtResource("1_lmnwg")]
-transform = Transform3D(-5.2453664e-09, 0, -0.12, 0, 0.12000001, 0, 0.12000001, 0, -5.245367e-09, 0, 0, 0)
+transform = Transform3D(0.120000005, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 0, 0, 0)
+
+[node name="ak74" parent="." unique_id=1444910080 instance=ExtResource("2_jd2jw")]
+transform = Transform3D(-4.808253e-09, 0, 0.11, 0, 0.11, 0, -0.11, 0, -4.808253e-09, 0, 0, 1)
+
+[node name="m4" parent="." unique_id=1179506464 instance=ExtResource("3_lmnwg")]
+transform = Transform3D(-6.119594e-09, 0, 0.14, 0, 0.14, 0, -0.14, 0, -6.119594e-09, -0.413, 0, 0.8565589)

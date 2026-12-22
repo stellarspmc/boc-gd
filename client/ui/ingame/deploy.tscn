@@ -1,633 +1,241 @@
 [gd_scene format=3 uid="uid://cy8lbyah8vwiq"]
 
-[ext_resource type="Script" uid="uid://3u7x7ao0jh5n" path="res://client/ui/starting_page.gd" id="1_p14me"]
-[ext_resource type="FontFile" uid="uid://b8ee310rh3s27" path="res://resources/fonts/Karla-Regular.ttf" id="2_nc626"]
-[ext_resource type="Texture2D" uid="uid://cqdm10u6f8ihs" path="res://resources/ui/background.png" id="3_48exb"]
+[ext_resource type="Script" uid="uid://cdgo366s7ryhb" path="res://client/ui/ingame/deploy.gd" id="1_cuuhr"]
+[ext_resource type="FontFile" uid="uid://cb8jqmmhyeo6k" path="res://resources/fonts/Karla-Medium.ttf" id="2_4s8ci"]
 [ext_resource type="FontFile" uid="uid://c7efnw0l5c7iw" path="res://resources/fonts/Karla-Bold.ttf" id="4_uxkk5"]
-[ext_resource type="Texture2D" uid="uid://n57yisg7t6mu" path="res://resources/maps/bocmap_shipment.png" id="5_tttp7"]
-[ext_resource type="Texture2D" uid="uid://d2ml665yrrfpt" path="res://resources/achievements/pl.png" id="6_25xy5"]
-[ext_resource type="Texture2D" uid="uid://d56upcclsgp6" path="res://resources/ui/cash.jpg" id="7_qogta"]
-[ext_resource type="Texture2D" uid="uid://brehf0wa2tdc2" path="res://resources/maps/bocmap_garden.png" id="8_byu0y"]
-[ext_resource type="Texture2D" uid="uid://bcvsp0jjyhimn" path="res://resources/ui/armory.jpg" id="9_qckuj"]
-[ext_resource type="Texture2D" uid="uid://8w05h5m7j3xw" path="res://resources/ui/pfplayer.png" id="10_g42jg"]
-[ext_resource type="Texture2D" uid="uid://bd10x8yqiaepu" path="res://resources/ui/inventory.jpg" id="11_84ab0"]
-[ext_resource type="Texture2D" uid="uid://ka6tek7okbr6" path="res://resources/ui/settings.png" id="12_ieoam"]
-[ext_resource type="Texture2D" uid="uid://bi8uqgim5vqbr" path="res://resources/ui/invite.png" id="13_dvl64"]
 [ext_resource type="FontFile" uid="uid://dhqxynifnb3fi" path="res://resources/fonts/Karla-ExtraBold.ttf" id="14_oyoi6"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stvs2"]
-bg_color = Color(0.20392157, 0.39215687, 0.92156863, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tw5aa"]
-bg_color = Color(0.7490196, 0.7490196, 0.7490196, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uslh8"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4s8ci"]
 draw_center = false
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
 
-[node name="StartingFrame" type="Control" unique_id=1280266820]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a01t0"]
+bg_color = Color(0.49411765, 0.8, 0.52156866, 1)
+
+[node name="InServerDeploy" type="Control" unique_id=1280266820]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_p14me")
+script = ExtResource("1_cuuhr")
 
-[node name="ChangeMode" type="HBoxContainer" parent="." unique_id=1080402730]
+[node name="ServerIndicator" type="ColorRect" parent="." unique_id=786932318]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.042
-anchor_top = 0.14
-anchor_right = 0.282
-anchor_bottom = 0.19
-theme_override_constants/separation = 0
+anchor_right = 1.0
+anchor_bottom = 0.065
+color = Color(0.18431373, 0.18431373, 0.18431373, 1)
 
-[node name="Battle" type="Button" parent="ChangeMode" unique_id=300152660]
-custom_minimum_size = Vector2(240, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.7490196, 0.7490196, 0.7490196, 1)
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_stvs2")
-text = "Battle"
-
-[node name="Retrieve" type="Button" parent="ChangeMode" unique_id=1684377460]
-custom_minimum_size = Vector2(240, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.20392157, 0.39215687, 0.92156863, 1)
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_tw5aa")
-text = "Retrieve"
-
-[node name="Battle" type="HBoxContainer" parent="." unique_id=848975305]
+[node name="Score" type="Panel" parent="ServerIndicator" unique_id=1148696132]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.042
-anchor_top = 0.21
-anchor_right = 0.4
-anchor_bottom = 0.43
-theme_override_constants/separation = 20
+anchor_left = 0.35
+anchor_right = 0.65
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4s8ci")
 
-[node name="Deploy" type="TextureButton" parent="Battle" unique_id=1695742672]
-custom_minimum_size = Vector2(360, 240)
-layout_mode = 2
-texture_normal = ExtResource("3_48exb")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="Title" type="Label" parent="Battle/Deploy" unique_id=1015488990]
+[node name="TimeLabel" type="Label" parent="ServerIndicator/Score" unique_id=1973292008]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.075
-anchor_top = 0.1
-anchor_right = 0.904
-anchor_bottom = 0.275
+anchor_left = 0.4
+anchor_top = 0.15
+anchor_right = 0.6
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8117647, 0.8117647, 0.8117647, 1)
+theme_override_fonts/font = ExtResource("2_4s8ci")
+theme_override_font_sizes/font_size = 28
+text = "13:37"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LSideLabel" type="Label" parent="ServerIndicator/Score" unique_id=73737093]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.15
+anchor_right = 0.08
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.49411765, 0.8, 0.52156866, 1)
 theme_override_fonts/font = ExtResource("4_uxkk5")
-theme_override_font_sizes/font_size = 30
-text = "Quick Match"
+theme_override_font_sizes/font_size = 28
+text = "OH"
+vertical_alignment = 1
 
-[node name="TipLabel" type="Label" parent="Battle/Deploy" unique_id=1253263739]
+[node name="LSideScore" type="Label" parent="ServerIndicator/Score" unique_id=438456314]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.075
+anchor_left = 0.08
+anchor_top = 0.15
+anchor_right = 0.2
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.49411765, 0.8, 0.52156866, 1)
+theme_override_fonts/font = ExtResource("2_4s8ci")
+theme_override_font_sizes/font_size = 28
+text = "1093"
+vertical_alignment = 1
+
+[node name="RSideLabel" type="Label" parent="ServerIndicator/Score" unique_id=849487133]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.92
+anchor_top = 0.15
+anchor_right = 1.0
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9372549, 0.3254902, 0.3254902, 1)
+theme_override_fonts/font = ExtResource("4_uxkk5")
+theme_override_font_sizes/font_size = 28
+text = "FL"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RSideScore" type="Label" parent="ServerIndicator/Score" unique_id=1361386498]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_top = 0.15
+anchor_right = 0.92
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9372549, 0.3254902, 0.3254902, 1)
+theme_override_fonts/font = ExtResource("2_4s8ci")
+theme_override_font_sizes/font_size = 28
+text = "579"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="LScoreProgress" type="ColorRect" parent="ServerIndicator/Score" unique_id=1360553351]
+layout_mode = 1
+anchors_preset = -1
 anchor_top = 0.7
-anchor_right = 0.475
-anchor_bottom = 0.85
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 12
-text = "    Find A Match"
-vertical_alignment = 1
+anchor_right = 0.48
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49411765, 0.8, 0.52156866, 0.14509805)
 
-[node name="Description" type="Label" parent="Battle/Deploy" unique_id=1288477429]
+[node name="Frame" type="ColorRect" parent="ServerIndicator/Score/LScoreProgress" unique_id=1284794739]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.075
-anchor_top = 0.3
-anchor_right = 0.904
-anchor_bottom = 0.4
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 14
-text = "  We want you to fight for chaos."
-
-[node name="BorderPanel" type="Panel" parent="Battle/Deploy" unique_id=1499799998]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchor_right = 0.547
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+color = Color(0.49411765, 0.8, 0.52156866, 1)
 
-[node name="ServerList" type="TextureButton" parent="Battle" unique_id=162943333]
-custom_minimum_size = Vector2(360, 240)
-layout_mode = 2
-texture_normal = ExtResource("5_tttp7")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="Description" type="Label" parent="Battle/ServerList" unique_id=513825746]
+[node name="RScoreProgress" type="ColorRect" parent="ServerIndicator/Score" unique_id=1033712368]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.075
-anchor_top = 0.3
-anchor_right = 0.904
-anchor_bottom = 0.4
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 14
-text = "  Find the weirdest match of all time here!"
-
-[node name="TipLabel" type="Label" parent="Battle/ServerList" unique_id=43914805]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.075
+anchor_left = 0.52
 anchor_top = 0.7
-anchor_right = 0.475
-anchor_bottom = 0.85
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 12
-text = "    Browse Servers"
-vertical_alignment = 1
+anchor_right = 1.0
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9372549, 0.3254902, 0.3254902, 0.14509805)
 
-[node name="Title" type="Label" parent="Battle/ServerList" unique_id=1582279570]
+[node name="Frame" type="ColorRect" parent="ServerIndicator/Score/RScoreProgress" unique_id=1472433639]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.075
-anchor_top = 0.1
-anchor_right = 0.904
-anchor_bottom = 0.275
-offset_bottom = 1.5983963
-theme_override_fonts/font = ExtResource("4_uxkk5")
-theme_override_font_sizes/font_size = 30
-text = "Server Browser"
+anchor_left = 0.711
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9372549, 0.3254902, 0.3254902, 1)
 
-[node name="BorderPanel" type="Panel" parent="Battle/ServerList" unique_id=969063849]
+[node name="ServerDetails" type="Panel" parent="ServerIndicator" unique_id=2092358897]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.695
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4s8ci")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ServerIndicator/ServerDetails" unique_id=233931958]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
-
-[node name="HostMatch" type="TextureButton" parent="Battle" unique_id=302144330]
-custom_minimum_size = Vector2(360, 240)
-layout_mode = 2
-texture_normal = ExtResource("6_25xy5")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="Description" type="Label" parent="Battle/HostMatch" unique_id=1200494153]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.075
-anchor_top = 0.3
-anchor_right = 0.904
-anchor_bottom = 0.4
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 14
-text = "  Go crazy in your match!"
-
-[node name="TipLabel" type="Label" parent="Battle/HostMatch" unique_id=318692916]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.075
-anchor_top = 0.7
-anchor_right = 0.475
-anchor_bottom = 0.85
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 12
-text = "    Host Game"
-vertical_alignment = 1
-
-[node name="Title" type="Label" parent="Battle/HostMatch" unique_id=1533278051]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.075
-anchor_top = 0.1
-anchor_right = 0.904
-anchor_bottom = 0.275
-offset_bottom = 1.5983963
-theme_override_fonts/font = ExtResource("4_uxkk5")
-theme_override_font_sizes/font_size = 30
-text = "Host Your Battle"
-
-[node name="BorderPanel" type="Panel" parent="Battle/HostMatch" unique_id=354624155]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
-
-[node name="Information" type="HBoxContainer" parent="." unique_id=2025026424]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.042
-anchor_top = 0.63
-anchor_right = 0.3
-anchor_bottom = 0.76
-theme_override_constants/separation = 20
-
-[node name="Money" type="TextureButton" parent="Information" unique_id=299105832]
-custom_minimum_size = Vector2(240, 120)
-layout_mode = 2
-texture_normal = ExtResource("7_qogta")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="CenterContainer" type="CenterContainer" parent="Information/Money" unique_id=1119562489]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="Information/Money/CenterContainer" unique_id=896798968]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_uxkk5")
-theme_override_font_sizes/font_size = 34
-text = "$923,543,123"
-
-[node name="BorderPanel" type="Panel" parent="Information/Money" unique_id=1350024592]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
-
-[node name="Stage" type="TextureButton" parent="Information" unique_id=80729311]
-custom_minimum_size = Vector2(240, 120)
-layout_mode = 2
-texture_normal = ExtResource("8_byu0y")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="CenterContainer" type="CenterContainer" parent="Information/Stage" unique_id=52683507]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Control" type="Control" parent="Information/Stage/CenterContainer" unique_id=249057478]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Information/Stage/CenterContainer/Control" unique_id=322035615]
-layout_mode = 1
-anchors_preset = -1
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_uxkk5")
-theme_override_font_sizes/font_size = 32
-text = "Crane"
-
-[node name="Label2" type="Label" parent="Information/Stage/CenterContainer/Control" unique_id=1015909702]
-layout_mode = 1
-anchors_preset = -1
-grow_horizontal = 2
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 18
-text = "Team Deathmatch"
-
-[node name="BorderPanel" type="Panel" parent="Information/Stage" unique_id=1335307618]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
-
-[node name="BottomMenu" type="HBoxContainer" parent="." unique_id=621347247]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.042
-anchor_top = 0.78
-anchor_right = 0.958
-anchor_bottom = 0.95
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 20
-
-[node name="Loadouts" type="TextureButton" parent="BottomMenu" unique_id=1297024292]
-custom_minimum_size = Vector2(180, 120)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture_normal = ExtResource("9_qckuj")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="Label" type="Label" parent="BottomMenu/Loadouts" unique_id=1562785344]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.05
-anchor_top = 0.05
-anchor_right = 0.05
-anchor_bottom = 0.05
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 35
-text = "Loadouts"
+theme_override_colors/default_color = Color(0.8117647, 0.8117647, 0.8117647, 1)
+theme_override_fonts/normal_font = ExtResource("4_uxkk5")
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "TEAM DEATHMATCH [color=#f7bf31]|[/color] CRANE SITE DELUXE"
+fit_content = true
+autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BorderPanel" type="Panel" parent="BottomMenu/Loadouts" unique_id=14354394]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
-
-[node name="PlayerCard" type="TextureButton" parent="BottomMenu" unique_id=565112417]
-custom_minimum_size = Vector2(180, 120)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture_normal = ExtResource("10_g42jg")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="Label" type="Label" parent="BottomMenu/PlayerCard" unique_id=2097165121]
+[node name="PreGameLabel" type="RichTextLabel" parent="ServerIndicator" unique_id=315345755]
+visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.05
-anchor_top = 0.05
-anchor_right = 0.05
-anchor_bottom = 0.05
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 35
-text = "Player Card"
+anchor_left = 0.4
+anchor_top = 0.2
+anchor_right = 0.6
+anchor_bottom = 0.8
+theme_override_colors/default_color = Color(0.8117647, 0.8117647, 0.8117647, 1)
+theme_override_fonts/normal_font = ExtResource("14_oyoi6")
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = "Waiting For Players: 32 / 64"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BorderPanel" type="Panel" parent="BottomMenu/PlayerCard" unique_id=1209304670]
+[node name="Loadouts" type="ColorRect" parent="." unique_id=1561829307]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_top = 0.935
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
+color = Color(0.18431373, 0.18431373, 0.18431373, 1)
 
-[node name="Inventory" type="TextureButton" parent="BottomMenu" unique_id=2069774970]
-custom_minimum_size = Vector2(180, 120)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture_normal = ExtResource("11_84ab0")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="Label" type="Label" parent="BottomMenu/Inventory" unique_id=2061547536]
+[node name="DeployButton" type="Button" parent="Loadouts" unique_id=874846194]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.05
-anchor_top = 0.05
-anchor_right = 0.05
-anchor_bottom = 0.05
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 35
-text = "Inventory"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BorderPanel" type="Panel" parent="BottomMenu/Inventory" unique_id=105834379]
-layout_mode = 1
-anchors_preset = 15
+anchor_left = 0.9
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
-
-[node name="Shop" type="TextureButton" parent="BottomMenu" unique_id=451393024]
-custom_minimum_size = Vector2(180, 120)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture_normal = ExtResource("5_tttp7")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="Label" type="Label" parent="BottomMenu/Shop" unique_id=2078495469]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.05
-anchor_top = 0.05
-anchor_right = 0.05
-anchor_bottom = 0.05
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 35
-text = "Shop"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BorderPanel" type="Panel" parent="BottomMenu/Shop" unique_id=1321063602]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
-
-[node name="Settings" type="TextureButton" parent="BottomMenu" unique_id=1603625787]
-custom_minimum_size = Vector2(180, 120)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture_normal = ExtResource("12_ieoam")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="Label" type="Label" parent="BottomMenu/Settings" unique_id=751775088]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.05
-anchor_top = 0.05
-anchor_right = 0.05
-anchor_bottom = 0.05
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 35
-text = "Settings"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BorderPanel" type="Panel" parent="BottomMenu/Settings" unique_id=1248608378]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
-
-[node name="Invite" type="TextureButton" parent="BottomMenu" unique_id=1565526387]
-custom_minimum_size = Vector2(80, 120)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture_normal = ExtResource("13_dvl64")
-ignore_texture_size = true
-stretch_mode = 6
-
-[node name="Label" type="Label" parent="BottomMenu/Invite" unique_id=1519871420]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.05
-anchor_top = 0.05
-anchor_right = 0.05
-anchor_bottom = 0.05
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 35
-text = "Invite"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BorderPanel" type="Panel" parent="BottomMenu/Invite" unique_id=1013881972]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uslh8")
-
-[node name="Squad" type="VBoxContainer" parent="." unique_id=1444637646]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.76
-anchor_top = 0.14
-anchor_right = 0.958
-anchor_bottom = 0.14
-theme_override_constants/separation = 6
-
-[node name="Title" type="ColorRect" parent="Squad" unique_id=315136420]
-custom_minimum_size = Vector2(0, 60)
-layout_mode = 2
-color = Color(0.20392157, 0.39215687, 0.92156863, 1)
-
-[node name="Text" type="Label" parent="Squad/Title" unique_id=94522846]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.03
-anchor_top = 0.17
-anchor_right = 0.47
-anchor_bottom = 0.83
-grow_vertical = 2
-theme_override_constants/outline_size = 3
+theme_override_colors/font_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
 theme_override_fonts/font = ExtResource("4_uxkk5")
-theme_override_font_sizes/font_size = 32
-text = "Your Squad"
-vertical_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_a01t0")
+text = "DEPLOY"
 
-[node name="Count" type="Label" parent="Squad/Title" unique_id=1867921532]
+[node name="ConquestIndicator" type="ColorRect" parent="." unique_id=1707500233]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.51
-anchor_top = 0.6
-anchor_right = 0.51
-anchor_bottom = 0.62
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("2_nc626")
-theme_override_font_sizes/font_size = 12
-text = "[1/4]"
-
-[node name="Mate1" type="ColorRect" parent="Squad" unique_id=268717076]
-custom_minimum_size = Vector2(0, 60)
-layout_mode = 2
-color = Color(0.5583668, 0.6067709, 0.5468091, 1)
-
-[node name="Text" type="Label" parent="Squad/Mate1" unique_id=225154886]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.2
-anchor_top = 0.17
-anchor_right = 0.96
-anchor_bottom = 0.83
-offset_left = -3.0517578e-05
-grow_vertical = 2
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_uxkk5")
-theme_override_font_sizes/font_size = 32
-text = "tcfplayz"
-vertical_alignment = 1
-
-[node name="LevelContainer" type="AspectRatioContainer" parent="Squad/Mate1" unique_id=1301435020]
-layout_mode = 1
-anchors_preset = -1
+anchor_top = 0.065
 anchor_right = 1.0
-anchor_bottom = 1.0
-alignment_horizontal = 0
+anchor_bottom = 0.13
+color = Color(0.18431373, 0.18431373, 0.18431373, 0.14509805)
 
-[node name="LevelBox" type="ColorRect" parent="Squad/Mate1/LevelContainer" unique_id=516762129]
-layout_mode = 2
-color = Color(0.20392157, 0.39215687, 0.92156863, 0.8)
+[node name="ViewportFeed" type="SubViewportContainer" parent="." unique_id=1031982700]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="CenterContainer" type="CenterContainer" parent="Squad/Mate1/LevelContainer/LevelBox" unique_id=1437726161]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="SubViewport" type="SubViewport" parent="ViewportFeed" unique_id=507271950]
+handle_input_locally = false
+render_target_update_mode = 0
 
-[node name="LevelLabel" type="Label" parent="Squad/Mate1/LevelContainer/LevelBox/CenterContainer" unique_id=1389232487]
-layout_mode = 2
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("14_oyoi6")
-theme_override_font_sizes/font_size = 34
-text = "917"
-
-[connection signal="pressed" from="ChangeMode/Battle" to="." method="_on_battle_pressed"]
-[connection signal="pressed" from="ChangeMode/Retrieve" to="." method="_on_retrieve_pressed"]
-[connection signal="pressed" from="Battle/Deploy" to="." method="_on_deploy_pressed"]
-[connection signal="pressed" from="Battle/ServerList" to="." method="_on_server_list_pressed"]
-[connection signal="pressed" from="Battle/HostMatch" to="." method="_on_host_match_pressed"]
-[connection signal="pressed" from="Information/Money" to="." method="_on_money_pressed"]
-[connection signal="pressed" from="Information/Stage" to="." method="_on_stage_pressed"]
-[connection signal="pressed" from="BottomMenu/Loadouts" to="." method="_on_loadouts_pressed"]
-[connection signal="pressed" from="BottomMenu/PlayerCard" to="." method="_on_player_card_pressed"]
-[connection signal="pressed" from="BottomMenu/Inventory" to="." method="_on_inventory_pressed"]
-[connection signal="pressed" from="BottomMenu/Shop" to="." method="_on_shop_pressed"]
-[connection signal="pressed" from="BottomMenu/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="BottomMenu/Invite" to="." method="_on_invite_pressed"]
+[connection signal="pressed" from="Loadouts/DeployButton" to="." method="_on_deploy"]

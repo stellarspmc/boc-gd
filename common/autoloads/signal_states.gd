@@ -33,6 +33,7 @@ signal PlayerDead(enemy)
 signal PlayerJoined(player)
 
 signal PlayerSwitchedToLoadout
+signal PlayerSwitchedToBrowser # server browser exclusive
 
 @warning_ignore_restore("unused_signal")
 
