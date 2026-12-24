@@ -6,7 +6,7 @@
 script = ExtResource("1_wdata")
 weapon_id = "mp40"
 rank = 40
-name = "MP40S"
+name = "MP40"
 weight = 4
 ads_time = 0.1
 muzzle_velocity = 350
@@ -19,4 +19,4 @@ base_damage = Vector2(32, 23)
 head_multiplier = 1.05
 spread = Vector2(10, 20)
 model = "res://resources/weapons/models/mp40.glb"
-weapon_source = "as is"
+weapon_source = "https://skfb.ly/69A77"

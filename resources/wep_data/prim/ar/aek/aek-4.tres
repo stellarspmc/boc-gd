@@ -21,4 +21,4 @@ base_damage = Vector2(29, 17)
 head_multiplier = 1.1
 spread = Vector2(10, 20)
 model = "res://resources/weapons/models/aek-4.glb"
-weapon_source = "as is"
+weapon_source = "probably same model"

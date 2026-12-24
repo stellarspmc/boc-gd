@@ -22,4 +22,4 @@ damage_falloff = Vector2(16, 23)
 head_multiplier = 1.1
 spread = Vector2(10, 20)
 model = "res://resources/weapons/models/xm8.glb"
-weapon_source = "as is"
+weapon_source = "https://skfb.ly/6uOYn"

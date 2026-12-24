@@ -44,7 +44,8 @@ const S2C: = {
 	"sync_existing_players": "_s2c_sync_existing_players",
 	"head_rot_broadcast": "_s2c_head_rot_broadcast",
 	"deployed": "_s2c_deployed",
-	"match_state": "_s2c_match_state"
+	"match_state": "_s2c_match_state",
+	"match_started": "_s2c_match_started"
 }
 
 func _ready():
@@ -102,7 +103,11 @@ func host(port: int = DEFAULT_PORT) -> bool:
 		var enet: = ENetMultiplayerPeer.new()
 		if enet.create_server(port) != OK: push_error("mp_net: host failed on port %d" % port); return false
 		peer = enet
-	else: peer = SteamMultiplayerPeer.new()
+	else: 
+		var steam: = SteamMultiplayerPeer.new()
+		steam.create_host(0)
+		steam.server_relay = true
+		peer = steam
 	
 	multiplayer.multiplayer_peer = peer
 	is_server = true
@@ -210,6 +215,7 @@ func _c2s_purchase(_sender: int, args: Array): SignalStates.WeaponPurchase.emit(
 
 func _c2s_deploy(sender: int, _args: Array) -> void:
 	if player_deployed(sender): return
+	if not MatchState.game_started: return
 	var p = MatchState.get_player(sender)
 	p.deployed = true
 	p.visible = true
@@ -273,9 +279,11 @@ func _s2c_hud_update(_args: Array): SignalStates.UpdateHUD.emit()
 func _s2c_jam(args: Array): SignalStates.WeaponJam.emit(_arg_bool(args, 0))
 func _s2c_player_joined(args: Array): SignalStates.PlayerJoined.emit(args[0] if args.size() > 0 else null)
 func _s2c_shot_fired(_args: Array): pass # TODO
+func _s2c_match_started(_args: Array): SignalStates.GameStarted.emit()
 
-func _s2c_deployed(args: Array) -> void:
+func _s2c_deployed(args: Array):
 	if args.is_empty(): return
+	if not MatchState.game_started: return
 	var peer_id: int = int(args[0])
 	SignalStates.PlayerDeploy.emit(peer_id)
 

@@ -20,4 +20,4 @@ base_damage = Vector2(30, 23)
 head_multiplier = 1.1
 spread = Vector2(0.25, 0.7)
 model = "res://resources/weapons/models/m249.glb"
-weapon_source = "as is"
+weapon_source = "https://skfb.ly/6w7AJ"

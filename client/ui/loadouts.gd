@@ -1,6 +1,6 @@
 extends Control
 
-var highlighted_weapon: = "ak12" # change this to persist highlight
+#var highlighted_weapon: = "ak12" # change this to persist highlight
 var category: Array[bool] = [false, false, false, false] # exactly 4 category slots, no more, no less, A is false, B is true
 var weapon_type: = "prim" # prim, secn, mele, gren
 
@@ -41,7 +41,7 @@ func update_subcate():
 			change_cate_weapons(3, WeaponDB.get_all_type_weapons("Grenade", "Light" if category[2] else "Gas"))
 			change_cate_weapons(4, WeaponDB.get_all_type_weapons("Grenade", "Other" if category[3] else "RC")) # add case for dev weapons
 
-	set_weapon()
+	set_weapon(ClientState.default_selected_weapon)
 
 func change_cate_weapons(row: int, wep_datum: Array[WeaponData]):
 	var list: VBoxContainer = $Weapons.get_node("Row%d/List" % row)
@@ -64,7 +64,7 @@ func change_cate_weapons(row: int, wep_datum: Array[WeaponData]):
 		new_wep.get_node("WeaponLabel").text = wep_data.name
 		new_wep.get_node("LevelContainer/LevelBox/CenterContainer/LevelLabel").text = str(wep_data.rank)
 		new_wep.get_node("LevelContainer/LevelBox").color = Color(.424, .753, .988).lerp(Color(.545, .424, .988), clampf(wep_data.rank/float(max_rank), 0, 1))
-		new_wep.pressed.connect(func(): highlighted_weapon = wep_data.weapon_id; set_weapon())
+		new_wep.pressed.connect(func(): set_weapon(wep_data.weapon_id))
 
 # weapon-cate changes
 func _on_primary_pressed() : weapon_type = "prim"; update_cate()
@@ -96,17 +96,17 @@ func update_cate():
 	update_subcate()
 
 # highlighted weapon
-func set_weapon():
-	if highlighted_weapon.is_empty(): return
-	if SteamManager.local_profile.weapon_list.has(highlighted_weapon): $WeaponPurchase.visible = false
-	else: $WeaponPurchase.text = "Purchase for $%s" % Utils.format_number(WeaponDB.get_weapon_price(SteamManager.local_profile.level, highlighted_weapon))
-	
-	var data: = WeaponDB.get_weapon_data(highlighted_weapon)
+var purchase_wep: = ClientState.default_selected_weapon
+func set_weapon(w_id: String):
+	$WeaponPurchase.visible = not SteamManager.local_profile.weapon_list.has(w_id)
+
+	var data: = WeaponDB.get_weapon_data(w_id)
 	if data == null: return
 	
 	$WeaponDisplay/WepName.text = data.name
 	$WeaponDisplay/Description.text = data.description
 
+	#if FileAccess.file_exists(data.model):
 	var loaded_res = ResourceLoader.load(data.model)
 	var gun_model: Node3D
 
@@ -115,24 +115,29 @@ func set_weapon():
 	if original_model != null:
 		node3d.remove_child(original_model)
 		original_model.queue_free()
-	
+		
 	# original_model is discarded because gun_model is here
-
 	if loaded_res is PackedScene: gun_model = (loaded_res as PackedScene).instantiate()
 	elif loaded_res is Node3D: gun_model = (loaded_res as Node3D).duplicate()
 	else:
 		push_warning("Unsupported model resource type for %s: %s" % [data.weapon_id, str(loaded_res)])
 		return
-	
+		
 	node3d.add_child(gun_model)
 	gun_model.name = "weapon"
-	gun_model.position = Vector3(.07, -.02, -.25)
+	gun_model.position = Vector3(.07, -.02, -.65)
 	gun_model.scale = Vector3(data.model_scale, data.model_scale, data.model_scale) # use this to scale weapons
-
+	
 	# unified rotation, barrel facing left, pointing up 
 	if data.model_rotation.y == -90: gun_model.rotation_degrees = Vector3(0, 0, -25)
 	if data.model_rotation.y == 90: gun_model.rotation_degrees = Vector3(0, 180, 25)
 	# for other orientations, todo
+
+	if SteamManager.local_profile.weapon_list.has(w_id): ClientState.default_selected_weapon = w_id
+	else: $WeaponPurchase.text = "Purchase for $%s" % Utils.format_number(WeaponDB.get_weapon_price(SteamManager.local_profile.level, w_id))
+	purchase_wep = w_id
+
+func _on_purchase(): pass
 
 # weapon-cate but misc buttons
 func _on_skin_pressed(): pass

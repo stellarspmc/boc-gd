@@ -7,6 +7,7 @@ var match_time_left: = 600.
 
 var game_started: = false
 var needs_players: = false
+var game_starting_pretime: = false
 
 var pregame_time: = 0.
 

@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_wdata")
-weapon_id = "m4-1"
+weapon_id = "m4a1-1"
 rank = 122
 name = "M4A1 DU"
 description = "My M4A1... Who put depleted uranium rounds on it???"
@@ -22,5 +22,5 @@ base_damage = Vector2(55, 16)
 damage_falloff = Vector2(25, 65)
 head_multiplier = 1.05
 spread = Vector2(10, 20)
-model = "res://resources/weapons/models/m4-1.glb"
+model = "res://resources/weapons/models/m4a1-1.glb"
 weapon_source = "fictional"

@@ -81,6 +81,7 @@ func _scan_weapon_dir(dir_path: String, current_cat: String, current_subcat: Str
 
 func _register(cat: String, cat2: String, res: WeaponData, is_variant: bool = false):
 	if res == null or res.weapon_id.is_empty(): return
+	if not FileAccess.file_exists(res.model): return # just a failsafe for now
 	if is_variant:
 		var original_name: = variant_get_regex.sub(res.weapon_id, "")
 		if not weapon_variant_db.has(original_name): weapon_variant_db[original_name] = []

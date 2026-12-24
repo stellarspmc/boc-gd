@@ -34,7 +34,6 @@ func _ready():
 			if had_remote:
 				var parsed = JSON.parse_string(response.data["Data"][PROFILE_KEY]["Value"])
 				if parsed is Dictionary: local_profile.from_dict(parsed)
-
 			var changed: = false
 			if _steam_ok:
 				if local_profile.steam_id == "":
@@ -72,6 +71,8 @@ func _ready():
 func _process(_delta: float):
 	if _is_server: return
 	Steam.run_callbacks()
+
+	if Engine.get_process_frames() % 3600 == 0: save_profile()
 
 func _make_info_params() -> GetPlayerCombinedInfoRequestParams:
 	var p: = GetPlayerCombinedInfoRequestParams.new()

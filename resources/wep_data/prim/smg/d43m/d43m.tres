@@ -19,4 +19,4 @@ base_damage = Vector2(31, 22)
 head_multiplier = 1.05
 spread = Vector2(10, 20)
 model = "res://resources/weapons/models/d43m.glb"
-weapon_source = "DANUVIA 43M"
+weapon_source = "https://skfb.ly/6RpuZ"

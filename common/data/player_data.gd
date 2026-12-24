@@ -146,6 +146,8 @@ func to_dict() -> Dictionary:
 	}
 
 func from_dict(data: Dictionary):
+	if OS.is_debug_build(): print(data) # debugs only!!!
+
 	steam_id = str(data.get("steam_id", steam_id))
 	player_name = str(data.get("player_name", player_name))
 	level = int(data.get("level", level))
@@ -159,8 +161,8 @@ func from_dict(data: Dictionary):
 	assists = int(data.get("assists", assists))
 	revives = int(data.get("revives", revives))
 
-	var wl = data.get("weapon_list", ["ak12", "m4a1", "mp5sd", "p250"])
-	weapon_list = wl.duplicate(true) if wl is Array else ["ak12", "m4a1", "mp5sd", "p250"]
+	var wl: Array = data.get("weapon_list", ["ak12", "m4a1", "mp5sd", "p250"])
+	weapon_list = ["ak12", "m4a1", "mp5sd", "p250"] if wl.is_empty() else wl.duplicate(true)
 
 	var new_loadouts: Array[PlayerLoadout] = []
 	var raw_lo = data.get("loadouts", [])

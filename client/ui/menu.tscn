@@ -151,11 +151,3 @@ theme_override_font_sizes/font_size = 22
 text = "Version - DEV BUILD"
 horizontal_alignment = 1
 vertical_alignment = 3
-
-[node name="IPTEMPTEMPTEMP" type="LineEdit" parent="." unique_id=682391885]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.15
-placeholder_text = "input ip here"
-
-[connection signal="text_submitted" from="IPTEMPTEMPTEMP" to="." method="_on_ip"]

@@ -5,11 +5,20 @@
 [resource]
 script = ExtResource("1_wdata")
 weapon_id = "mpx"
-rank = 135
+rank = 80
 name = "MPX"
+weight = 2.1
 ads_time = 0.2
-ammo_type = 29
+muzzle_velocity = 310.8
+ammo_type = 11
+mag_size = 30
+reserve_ammo = 120
 reload_time = 1.2
 jam_time = 0.5
+chamber = true
+rpm_fm = {"A": 850, "S": 850}
+base_damage = Vector2(30, 24)
+head_multiplier = 1.05
+spread = Vector2(10, 20)
 model = "res://resources/weapons/models/mpx.glb"
 weapon_source = "https://skfb.ly/6RBnV"

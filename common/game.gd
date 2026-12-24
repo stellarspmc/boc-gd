@@ -16,7 +16,6 @@ func _ready():
 
 	await get_tree().process_frame
 	NetworkManager.find_spawner()
-	
 	_load_map_if_ready()
 
 	if multiplayer.is_server(): pass
@@ -26,8 +25,10 @@ func _ready():
 	await get_tree().process_frame
 	NetworkManager.ensure_local_player()
 
+	print(MatchState.game_started)
+
 func _process(_d: float):
-	if not MatchState.game_started: # dont run when already game started, redundant
+	if not MatchState.game_started and not MatchState.game_starting_pretime: # dont run when already game started, redundant
 		if MatchState.needs_players: 
 			if MatchState.players.size() < MatchState.max_players / 2.: start_game() # its ok to compare float to int
 		else: start_game() # start (give 10s grace time before starting game)
@@ -50,10 +51,15 @@ func _load_map_if_ready():
 func start_game():
 	if MatchState.game_started: return
 	pregame_timer.start()
+	MatchState.game_starting_pretime = true
+	print("starting timer")
 
 func _on_pretime(): 
 	MatchState.game_started = true
+	MatchState.game_starting_pretime = false # cuz started
+	NetworkManager.notify("match_started")
 	game_timer.start(GamemodeDB.get_gm(MatchState.current_mode).time_limit)
+	print("starting match")
 
 func _on_end(): pass # game end
 

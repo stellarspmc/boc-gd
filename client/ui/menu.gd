@@ -30,6 +30,3 @@ func update_squad(data: PlayerData):
 	
 func update_match(): # get match map and mode
 	pass # todo
-
-func _on_ip(ip: String) -> void: # TEMP TEMP TEMP
-	ClientState.ip = ip

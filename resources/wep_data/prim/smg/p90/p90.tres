@@ -6,7 +6,7 @@
 script = ExtResource("1_wdata")
 weapon_id = "p90"
 rank = 90
-name = "FN P90"
+name = "P90"
 description = "The P90 is a compact bullpup submachine gun manufactured by FN Herstal. It utilizes a unique horizontal magazine and fires the 5.7x28mm cartridge, offering high capacity, controllability, and armor-piercing capabilities."
 weight = 2.54
 ads_time = 0.1
@@ -20,4 +20,4 @@ base_damage = Vector2(24, 19)
 head_multiplier = 1.05
 spread = Vector2(10, 20)
 model = "res://resources/weapons/models/p90.glb"
-weapon_source = "as is"
+weapon_source = "https://skfb.ly/69vA6"

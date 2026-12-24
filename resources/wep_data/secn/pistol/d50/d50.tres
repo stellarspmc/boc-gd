@@ -13,3 +13,4 @@ rpm_fm = {"S": 450}
 head_multiplier = 1.1
 spread = Vector2(0.05, 0.2)
 model = "res://resources/weapons/models/d50.glb"
+weapon_source = "https://skfb.ly/6uFz9"

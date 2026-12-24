@@ -50,8 +50,6 @@ var net_on_floor: = false
 @onready var weapons_manager: Node3D = $WeaponsManager
 @onready var player_model: = $PlayerModel
 
-@export var weapon: Node3D
-
 var radians_per_count: float = (2.0 * PI) / (PlayerSettings.CM_360 * PlayerSettings.DPI / 2.54)
 
 func _is_local_player() -> bool: return owner_peer_id == multiplayer.get_unique_id()
@@ -206,9 +204,12 @@ func get_damage(damage: float, direction: Vector3, type: SignalStates.DamagedTyp
 	if not multiplayer.is_server(): return
 	current_health -= damage
 	if current_health <= 0:
+		var pos: = Vector3(owner_peer_id % 32, -15, 0)
 		current_health = 0
 		is_alive = false
-		NetworkManager.notify_to(owner_peer_id, "dead", [null])
+		position = pos
+		net_position = pos
+		NetworkManager.notify_to(owner_peer_id, "dead")
 	else: velocity += direction * HIT_STAGGER
 	NetworkManager.notify_to(owner_peer_id, "damaged", [current_health, -damage, type])
 

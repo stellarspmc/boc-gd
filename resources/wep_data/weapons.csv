@@ -1,56 +1,56 @@
 Weapons,Rank ,RPM,Mag. Sizes,Dmg.,Head Mul.,Range,Muzzle Velocity,Reload Speed,Ammo Type,Aim Time,Recoil,,Spread,Weight,RL / link,wepid,Description
 max 10 chara,,"fm, rpm",Mag / Reserve,Max - Min,,Min - Max,m / s,rl time / jam t,,s,yaw,tilt,"min, max",kg,,,
 Primaries,,> 1200 RPM,,100 is still max,,todo: variant by decimals,875 / 420,,,,left is +ve,,,8 / 2,,,
-Assault Rifles,,,,,,,1stud=0.28m,,,,,right is -ve,,,,,
+Assault Rifles,,,,,,TO BE BALANCED,1stud=0.28m,,,,,right is -ve,,,,,
 AK-12,1,AS 600 / B 1000,30 + 1 / 120,34 - 19,1.1,14 - 25.7,812.00,2.4s / .7s,5.45×39mm,.6s,U2.2-2.4,R2.6-2.8,"45,110",3.3,https://skfb.ly/69DSA,ak12,Everybody has to start somewhere...
- - AK-15,15,AS 600 / B 1000,30 + 1 / 120,,1.1,,812.00,,7.62x39mm,.6s,,,"10,21",4.16,probably a mod of the ak12 model,ak12-1,"The AK-15 is an assault rifle developed by Kalashnikov Concern in Russia. It is chambered in 7.62x39mm and features a modular design, improved ergonomics, and enhanced performance compared to its predecessors."
+ - AK-15,15,AS 600 / B 1000,30 + 1 / 120,,1.1,,812.00,,7.62x39mm,.6s,,,"10,21",4.16,https://skfb.ly/6RPuw,ak12-1,"The AK-15 is an assault rifle developed by Kalashnikov Concern in Russia. It is chambered in 7.62x39mm and features a modular design, improved ergonomics, and enhanced performance compared to its predecessors."
  - AK-19,19,AS 700 / B 1000,30 + 1 / 120,,1.1,,812.00,,5.56×45mm NATO,.6s,,,"10,22",3.35,probably a mod of the ak12 model,ak12-2,
- - AK-308,38,AS 700 / B 1000,30 + 1 / 120,,1.1,,812.00,,7.62×51mm NATO,.6s,,,"10,23",4.3,probably a mod of the ak12 model,ak12-3,"The AK-308 is a variant of the AK platform chambered in the 7.62×51mm NATO cartridge. It combines the reliability and design of the AK with the larger, more powerful round."
-G3A3,3,AS 600,10 + 1 / 60,43 - 36,1.1,8.3 - 17,728.00,3s / .4s,7.62×51mm NATO,1.2s,U3.5-4.3,R3.3,"125,160",4.41,https://skfb.ly/o76xn,g3,"The G3A3 is a German battle rifle chambered in 7.62×51mm NATO. Featuring a robust design, it offers semi-automatic and selective fire modes, making it effective for various combat scenarios."
+ - AK-308,38,AS 700 / B 1000,30 + 1 / 120,,1.1,,812.00,,7.62×51mm NATO,.6s,,,"10,23",4.3,https://skfb.ly/6BVOA,ak12-3,"The AK-308 is a variant of the AK platform chambered in the 7.62×51mm NATO cartridge. It combines the reliability and design of the AK with the larger, more powerful round."
+G3A3,3,AS 600,10 + 1 / 60,43 - 36,1.1,8.3 - 17,728.00,3s / .4s,7.62×51mm NATO,1.2s,U3.5-4.3,R3.3,"125,160",4.41,https://skfb.ly/o76xn,g3,this weapon is so heavy I might consider it a battle rifle
  - G3A4,6,AS 600,20 + 1 / 100,,1.15,#VALUE!,714.00,,7.62×51mm NATO,1s,,,"10,21",4.09,as is,g3-1,
 SCAR-L,8,AS 575,30 + 1 / 120,31 - 25,1.1125,18 - 26,781.20,1.9s / .5s,5.56×45mm NATO,.4s,U1.1,L0.9,"35,100",3.29,https://skfb.ly/6RCUS,scarl,"Someone in the dev team really likes this gun, would be sad if I made it terrible..."
 G36,12,ABS 750,30 + 1 / 120,34 - 25,1.15,21 - 29,840.00,3s / .3s,5.56×45mm NATO,.8s,U2.2-2.4,R1.4-1.6,"75,112",3.6,https://skfb.ly/6CS7x,g36,"The G36 is a German assault rifle. It is a lightweight, modular rifle with exceptional accuracy and low recoil. The G36 is adaptable to different environments."
  - G36V,22,,,,,#VALUE!,,,5.56×45mm NATO,1s,,,"10,23",,as is,g36-1,
  - G36KV,24,,,,,#VALUE!,,,5.56×45mm NATO,1s,,,"10,2-",,as is,g36-2,
-MK14 EBR,14,AS 725,20 + 1 / 100,38 - 27,1.225,31 - 42,784.00,3.2s / .4s,7.62×51mm NATO,1.05s,U4.2,R1.4-1.8,"95,125",5.11,https://skfb.ly/6CS7x,mk14,Great power cames with great consequences.
+MK14 EBR,14,AS 725,20 + 1 / 100,38 - 27,1.225,31 - 42,784.00,3.2s / .4s,7.62×51mm NATO,1.05s,U4.2,R1.4-1.8,"95,125",5.11,https://skfb.ly/o7MBr,mk14,Great power cames with great consequences.
  - MK14 HMF,89,S 725,5 + 1 / 100,81 - 69,1.05,#VALUE!,896.00,4.2s / 4.6s,7.62x51mm DU,1s,,,"10,27",6.11,as is,mk14-1,"Heavy Metal Fury modded MK14 EBR, now with deplated uranium rounds.... trades the ability to full auto for the damage. "
-M16A1,16,AS 950,30 + 1 / 120,32 - 28,1.115,11 - 18,896.00,2s / .4s,5.56×45mm NATO,.6s,U1.8,R1.6-1.8,"65,130",3.26,as is,m16,"Welcome to Vietnam, where we take all your weapons and balls."
+M16A1,16,AS 950,30 + 1 / 120,32 - 28,1.115,11 - 18,896.00,2s / .4s,5.56×45mm NATO,.6s,U1.8,R1.6-1.8,"65,130",3.26,https://skfb.ly/69vDC,m16,"Welcome to Vietnam, where we take all your weapons and balls."
  - M16A1 .223,16,AS 800,30 + 1 / 120,,1.115,#VALUE!,812.00,,.223 Remington,1s,,,"0.1, 0.2",3.26,as is,m16-1,you are not killing anyone with .223 bro
  - M16A2,17,AS 900,30 + 1 / 120,,1.115,#VALUE!,812.00,,5.56×45mm NATO,1s,,,"0.1, 0.2",3.26,as is,m16-2,
  - M16A3,32,AS 750,30 + 1 / 120,,1.12,#VALUE!,812.00,,5.56×45mm NATO,1s,,,"0.1, 0.2",3.26,as is,m16-3,
  - M16A4,19,AS 825,30 + 1 / 120,,1.1225,#VALUE!,812.00,,5.56×45mm NATO,1s,,,"0.1, 0.2",3.26,https://skfb.ly/6CNEL,m16-4,
  - M16A5,57,A 1200,15 + 1 / 75,24 - 16,1.13,7 - 12.6,504.00,1.6s / 2s,9x39mm,1s,,,"0.1, 0.2",3.3,as is,m16-5,Since when is there an M16A5?
-AK-47,23,AS 600,30 + 1 / 120,38 - 29,1.15,8.6 - 27,658.00,2.8s / .5s,7.62×39mm,1s,U4-4.8,L1-1.2,"115,225",3.47,as is,ak47,Welcome to the jungle / resistance / 3rd world country!
+AK-47,23,AS 600,30 + 1 / 120,38 - 29,1.15,8.6 - 27,658.00,2.8s / .5s,7.62×39mm,1s,U4-4.8,L1-1.2,"115,225",3.47,https://skfb.ly/69vyU,ak47,Welcome to the jungle / resistance / 3rd world country!
  - AK-410,41,S 700 ,15 + 1 / 75,,1.15,#VALUE!,476.00,,.410 Bore,1s,,,,3.47,as is,ak47-1,"The AK-47, modded by Eye Medical, can be used to shoot out .410 Bore Rounds, how ridiculous."
-AK-74,26,AS 650,30 + 1 / 120,33 - 26,1.15,14 - 31,826.00,2.3s / .7s,5.45×39mm,1s,U3-3.3,L1-1.2,"85,115",3.3,https://skfb.ly/6CNDS,ak74,No more jungles...
+AK-74,26,AS 650,30 + 1 / 120,33 - 26,1.15,14 - 31,826.00,2.3s / .7s,5.45×39mm,1s,U3-3.3,L1-1.2,"85,115",3.3,https://skfb.ly/6CNDS,ak74,Are we still in a jungle? No? Alright.
  - AKS-74,74,AS 650,30 + 1 / 120,,1.15,#VALUE!,826.00,,5.45x39mm,1s,1.42m/kg,,,2.97,as is,ak74-1,
  - AKS-74U,76,,,,,#VALUE!,814.00,,,1s,,,,,https://skfb.ly/6CNDZ,ak74-2,
-M27 IAR,27,AS 750,30 + 1 / 120,34 - 28,1.1,28 - 36,714.00,3s / .5s,5.56×45mm NATO,1s,,,"10,20",3.59,as is,m27,
-HK33,33,AS 700,30 + 1 / 120,32 - 28,1.1,21 - 33,840.00,2.6s / .4s,5.56×45mm NATO,1s,,,"10,20",3.81,as is,hk33,"The HK33 is a compact 5.56×45mm assault rifle. Known for its lightweight design and versatility, the HK33 is a popular choice in close-quarters combat scenarios."
+M27 IAR,27,AS 750,30 + 1 / 120,34 - 28,1.1,28 - 36,714.00,3s / .5s,5.56×45mm NATO,1s,,,"10,20",3.59,as is,m27,this weapon is so op it takes me back to bo2
+HK33,33,AS 700,30 + 1 / 120,32 - 28,1.1,21 - 33,840.00,2.6s / .4s,5.56×45mm NATO,1s,,,"10,20",3.81,https://skfb.ly/6TYSQ,hk33,"The HK33 is a compact 5.56×45mm assault rifle. Known for its lightweight design and versatility, the HK33 is a popular choice in close-quarters combat scenarios."
  - HK53,,ABS 750,40 + 1 / 120,,1.1,#VALUE!,686.00,,5.56×45mm NATO,1s,,,"0.1, 0.2",3.05,as is,h33-1,
-K1,35,AS 900,30 + 1 / 120,31 - 26,1.1225,16 - 24,784.00,1.7s / .6s,5.56×45mm NATO,0.9s,,,"10,20",2.87,as is,k1,"The K1 is a South Korean compact assault rifle chambered in 5.56×45mm NATO, featuring a lightweight design, suitable for both military and law enforcement use."
+K1,35,AS 900,30 + 1 / 120,31 - 26,1.1225,16 - 24,784.00,1.7s / .6s,5.56×45mm NATO,0.9s,,,"10,20",2.87,https://skfb.ly/6xRuK,k1,"The K1 is a South Korean compact assault rifle chambered in 5.56×45mm NATO, featuring a lightweight design, suitable for both military and law enforcement use."
  - K1A1,,,,,,#VALUE!,784.00,,,1s,,,0.1,,as is,k1-1,
  - K1A2,,,,,,#VALUE!,784.00,,,1s,,,0.1,,as is,k1-2,
  - K1A,,,,,,#VALUE!,784.00,,,1s,,,0.1,,as is,k1-3,
  - K1A5,,,,,,#VALUE!,784.00,,,1s,,,0.1,,as is,k1-4,
  - K1A1C,,,,,,#VALUE!,776.00,,,1s,,,0.1,,as is,k1-5,
 K2,36,AS 700,30 + 1 / 120,33 - 27,1.1225,20 - 26,784.00,1.9s / .6s,5.56×45mm NATO,1s,,,"10,20",3.26,as is,k2,"The K2 assault rifle is the ingenious ""best of both worlds"" child of the Cold War, blending the rugged, long-stroke piston reliability of the AK-47 with the sleek ergonomics and precision of the M16."
-XM8,37,AS 750,30 + 1 / 120,30 - 26,1.1,16 - 23,826.00,2.2s / .5s,5.56×45mm NATO,1s,,,"10,20",3.4,as is,xm8,
-FAMAS,38,ABS 950,25 + 1 / 100,34 - 20,1.1,17 - 24,882.00,2.3s / .7s,5.56×45mm NATO,1s,,,"10,20",3.61,as is,famas,"The FAMAS is a French bullpup assault rifle renowned for its high rate of fire, compact design, and ergonomic features, making it effective in close to mid-range combat."
+XM8,37,AS 750,30 + 1 / 120,30 - 26,1.1,16 - 23,826.00,2.2s / .5s,5.56×45mm NATO,1s,,,"10,20",3.4,https://skfb.ly/6uOYn,xm8,
+FAMAS,38,ABS 950,25 + 1 / 100,34 - 20,1.1,17 - 24,882.00,2.3s / .7s,5.56×45mm NATO,1s,,,"10,20",3.61,https://skfb.ly/69JZW,famas,"The FAMAS is a French bullpup assault rifle renowned for its high rate of fire, compact design, and ergonomic features, making it effective in close to mid-range combat."
  - MAS 223,43,S 950,25 + 1 / 100,,1.1,#VALUE!,812.00,,.223 Remington,1s,,,"10,20",3.61,as is,fs-2,
  - FAMAS G2,45,ABS 1050,25 + 1 / 100,,1.1,#VALUE!,812.00,,5.56×45mm NATO,1s,,,"10,20",3.61,as is,fs-1,
-TAR-21,39,AS 850,30 + 1 / 120,29 - 23,1.2325,11 - 16,837.20,2.4s / .3s,5.56×45mm NATO,1s,,,"10,20",3.27,as is,tar21,shalom
-HK416,41,AS 800,30 + 1 / 120,30 - 24,1.125,14 - 21,784.00,2s / .4s,5.56×45mm NATO,1s,,,"10,20",3.85,as is,hk416,The HK416 is a reliable and versatile assault rifle known for its use by special forces. It fires 5.56×45mm NATO rounds and has a gas piston operating system.
+TAR-21,39,AS 850,30 + 1 / 120,29 - 23,1.2325,11 - 16,837.20,2.4s / .3s,5.56×45mm NATO,1s,,,"10,20",3.27,https://skfb.ly/6uJ8q,tar21,shalom
+HK416,41,AS 800,30 + 1 / 120,30 - 24,1.125,14 - 21,784.00,2s / .4s,5.56×45mm NATO,1s,,,"10,20",3.85,https://skfb.ly/6TLMK,hk416,The HK416 is a reliable and versatile assault rifle known for its use by special forces. It fires 5.56×45mm NATO rounds and has a gas piston operating system.
  - HK30-06,198,A 445,20 + 1 / 120,48 - 32,1.1,#VALUE!,770.00,3s / 3.5s,.30-06 Springfield,1s,,,"10,21",6,as is,h416-1,
-AKM,45,AS 600,30 + 1 / 120,35 - 24,1.1,8 - 33,658.00,2.6s / .8s,7.62×39mm,1s,,,"10,22",3.1,https://skfb.ly/6CNDC,akm,Are we still in a jungle? No? Alright.
+AKM,45,AS 600,30 + 1 / 120,35 - 24,1.1,8 - 33,658.00,2.6s / .8s,7.62×39mm,1s,,,"10,22",3.1,https://skfb.ly/6CNDC,akm,No more jungles...
  - AKMS,,AS 600,30 + 1 / 120,,1.1,#VALUE!,658.00,,7.62x39mm,1s,4.31m/kg,,,3.15,as is,akm-1,
  - AKMSU,,AS 685,30 + 1 / 120,,1.1,#VALUE!,630.00,,7.62x39mm,1s,4.31m/kg,,,2.85,as is,akm-2,"The AKMSU is an carbine that was modified from the AKM and is light and have a faster firerate. It is uncertain that the Soviets made it, and it is probably a misattributed weapon."
-MK47,47,S 625,30 + 1 / 120,34 - 26,1.225,11 - 21,803.60,2.6s / .5s,7.62×39mm,1s,,,"10,20",2.69,as is,mk47,
+MK47,47,S 625,30 + 1 / 120,34 - 26,1.225,11 - 21,803.60,2.6s / .5s,7.62×39mm,1s,,,"10,20",2.69,https://skfb.ly/6VPYM,mk47,"Is this an AR, or an AK?"
 STG44,49,AS 550,30 + 1 / 120,41 - 29,1.235,6.4 - 13,630.00,2.3s / .4s,7.92×33mm,1s,,,"10,20",4.62,as is,stg,The StG 44 is a German assault rifle developed during World War II by Hugo Schmeisser.
 OTs-14-1A,51,AS 700,30 + 1 / 120,34 - 27,1.1,15.4 - 25.2,658.00,2.3s / .4s,7.62×39mm,1s,,,"10,20",2.7,GROZA1,ots,"The OTs-14-1A is a Russian bullpup assault rifle chambered in 5.45×39mm, featuring a compact design, gas operation, and selectable fire modes, ideal for close combat."
  - OTs-14-4A 9/40,51,AS 750,20 + 1 / 100,,1.1,15.4 - 25.2,280.00,,9x39mm,1s,,,"10,20",2.7,https://skfb.ly/6CNE8,ots-1,
 M1916,56,AS 600,25 + 1 / 100,42 - 31,1.1,7 - 15.4,602.00,3.5s / .5s,6.5×50mm,1s,,,"10,20",4.4,as is,m1916,
-FN FAL,63,AS 650,20 + 1 / 100,34 - 25,1.15,18.2 - 28.,756.00,3s / .4s,7.62×51mm NATO,1s,,,"10,20",4,as is,fal,
+FN FAL,63,AS 650,20 + 1 / 100,34 - 25,1.15,18.2 - 28.,756.00,3s / .4s,7.62×51mm NATO,1s,,,"10,20",4,https://skfb.ly/69DMy,fal,
 TYPE 20,63,AS 750,30 + 1 / 120,29 - 23,1.1,18.2 - 26.6,845.60,2.3s / .5s,5.56×45mm NATO,1s,,,"10,20",3.5,as is,t20,
 FN FNC,68,ABS 700,20 + 1 / 100,33 - 27,1.15,15.4 - 26.6,854.00,2.9s / .5s,5.56×45mm NATO,1s,,,"10,20",3.8,as is,fnc,
 ARX-160,71,AS 700 ,30 + 1 / 120,32 - 19,1.1,12.6 - 19.6,854.00,2.5s / .8s,5.56×45mm NATO,1s,,,"10,20",3.1,as is,a160,"The ARX-160 is a modern, modular assault rifle renowned for its adaptability, ergonomic design, and advanced features like a quick-detachable barrel and adjustable stock."
@@ -58,37 +58,39 @@ ARX-160,71,AS 700 ,30 + 1 / 120,32 - 19,1.1,12.6 - 19.6,854.00,2.5s / .8s,5.56×
  - ARX-160A2,,AS 700 ,30 + 1 / 120,,1.1,#VALUE!,854.00,,5.56×45mm NATO,1s,,,,3,as is,a160-2,
  - ARX-160 22LR,,S 700 ,20 + 1 / 100,,1.1,#VALUE!,854.00,,.22 LR,1s,,,,3,as is,a160-3,
  - ARX-50A,,S 300,5 + 1 / 40,,1.1,#VALUE!,770.00,,.50 BMG,1s,,,,7.75,as is,a160-4,The ARX-50A is a weapon derived from ARX-160. It is chambered with .50 BMG rounds to make it deadly.
-AK-103,75,AS 600,30 + 1 / 120,36 - 24,1.05,18.2 - 30.8,686.00,3.1s / .5s,7.62×39mm,1s,D2.4-2.6,L2.2-2.4,"12,30",3.4,https://skfb.ly/6RJBZ,ak103,The AK-103 is a Russian assault rifle designed by small arms designer Mikhail Kalashnikov. Is this still the meta?
+AK-103,75,AS 600,30 + 1 / 120,36 - 24,1.05,18.2 - 30.8,686.00,3.1s / .5s,7.62×39mm,1s,D2.4-2.6,L2.2-2.4,"45,100",3.4,https://skfb.ly/6RJBZ,ak103,Moving from jungles to cities!
  - AK-103M,82,AS 600,30 + 1 / 120,,1.05,#VALUE!,672.00,,7.62x39mm,1s,,,,3.8,as is,ak103-2,The AK-103M is a Russian assault rifle designed by small arms designer Mikhail Kalashnikov.
  - AK-104,104,AS 600,30 + 1 / 120,,1.05,#VALUE!,616.00,,7.62x39mm,1s,,,,3,as is,ak103-1,The AK-104 is a Russian assault rifle designed by small arms designer Mikhail Kalashnikov.
 HCAR,81,AS 450,20 + 1 / 120,44 - 36,1.1,9.8 - 23.8,784.00,3s / .6s,.30-06 Springfield,1s,,,"10,20",5.33,as is,hcar,
-AS VAL,82,AS 950,20 + 1 / 100,34 - 26,1.125,9.8 - 18.2,280.00,2.3s / .7s,9×39mm,1s,,,"10,20",2.96,as is,asval,"A modern assault rifle used by Russian Special Forces, the AS-VAL is known for its high rate of fire, low recoil and ability to silently eliminate enemies."
+AS VAL,82,AS 950,20 + 1 / 100,34 - 26,1.125,9.8 - 18.2,280.00,2.3s / .7s,9×39mm,1s,,,"10,20",2.96,https://skfb.ly/69ITR,asval,"A modern assault rifle used by Russian Special Forces, the AS-VAL is known for its high rate of fire, low recoil and ability to silently eliminate enemies."
  - ASM,,,,,,#VALUE!,"=AI(""根據表格內容，在這個儲存格填入適當的值"")",,9x39mm,1s,,,"10,20",,as is,aval-1,
 AUG A3,84,AS 720,30 + 1 / 120,31 - 20,1.125,12.6 - 21.,868.00,2.3s / .7s,5.56×45mm NATO,1s,,,"10,20",3.8,as is,aug3,"The AUG A3 is an Austrian bullpup assault rifle known for its compact design, modular capabilities, and reliable performance."
  - AUG A3 PARA,,AS 720,25 + 1 / 100,,1.125,#VALUE!,868.00,,9×19mm,1s,,,"10,20",3.8,as is,aug3-1,
  - AUG A3 M203,,AS 720,30 + 1 / 120 (1 / 5),,1.125,#VALUE!,868.00,,5.56x45mm + M203,1s,,,"10,20",3.9,as is,aug3-2,
 L85A2,85,AS 610,30 + 1 / 120,31 - 23,1.1,18.2 - 28.,826.00,2.6s / .4s,5.56×45mm NATO,1s,,,"10,20",3.82,as is,l85,The L85A2 is an upgraded variant of the original L85A1 assault rifle. Does anyone actually use this weapon?
 TYPE 89,89,AS 800,30 + 1 / 120,29 - 23,1.1,19.6 - 25.2,845.60,2.4s / .5s,5.56×45mm NATO,1s,,,"10,20",3.5,https://skfb.ly/6AyvJ,t89,DO NOT PAIR THIS GUN WITH TYPE 64
-AEK-971,98,AS 900,30 + 1 / 120,29 - 17,1.1,22.4 - 30.8,812.00,2.1s / .7s,5.45×39mm,1s,D1.3,L1.1-1.4,"25, 45",3.3,as is,aek,2400 TICKETS LOCKER 24/7
- - AEK-971S,101,ABS 900,30 + 1 / 120,,1.1,#VALUE!,812.00,,5.45x39mm,1s,,,"10,20",3.3,as is,aek-1,
- - AEK-972,122,AS 900,30 + 1 / 120,,1.1,#VALUE!,784.00,,5.56×45mm NATO,1s,,,"10,20",3.3,as is,aek-2,
+AEK-971,98,AS 900,30 + 1 / 120,29 - 17,1.1,22.4 - 30.8,812.00,2.1s / .7s,5.45×39mm,1s,D1.3,L1.1-1.4,"35,120",3.3,https://skfb.ly/pGxCD,aek,2400 TICKETS LOCKER 24/7
+ - AEK-971S,101,ABS 900,30 + 1 / 120,,1.1,#VALUE!,812.00,,5.45x39mm,1s,,,"10,20",3.3,probably same model,aek-1,
+ - AEK-972,122,AS 900,30 + 1 / 120,,1.1,#VALUE!,784.00,,5.56×45mm NATO,1s,,,"10,20",3.3,https://skfb.ly/69yPz,aek-2,
  - AEK-973,133,AS 900,30 + 1 / 120,,1.1,#VALUE!,644.00,,7.62x39mm,1s,,,"10,20",3.25,as is,aek-3,"The AEK-973 is a Russian assault rifle. It is an upgraded version of the AEK-971 and is chambered in 5.45x39mm. The AEK-973 features a balanced automatic recoil system, a high rate of fire, and improved ergonomics compared to its predecessor."
- - AEK-971 V1,177,AS 1500,30 + 1 / 120,29 - 17,1.1,#VALUE!,812.00,2.1s / 2.8s,5.45x39mm,1s,,,"10,20",3.3,as is,aek-4,
- - AEK-971 DU,194,AS 900,30 + 1 / 120,35 - 24,1.1,#VALUE!,588.00,3s / 3.6s,5.45x39mm DU,1s,,,"10,20",,as is,aek-5,
+ - AEK-971 V1,177,AS 1500,30 + 1 / 120,29 - 17,1.1,#VALUE!,812.00,2.1s / 2.8s,5.45x39mm,1s,,,"10,20",3.3,probably same model,aek-4,
+ - AEK-971 DU,194,AS 900,30 + 1 / 120,35 - 24,1.1,#VALUE!,588.00,3s / 3.6s,5.45x39mm DU,1s,,,"10,20",,probably same model,aek-5,
+ - 6P67 KORD,,,,,,,,,,,,,,,https://skfb.ly/6ZN7F,aek-6,
 FG-42,106,AS 900,10 + 1 / 100,34 - 24,1.2,12.6 - 21.,700.00,2.5s / .9s,7.92×57mm,1s,,,"10,20",4.2,FG42E,fg42,"The FG-42 is a historic, selective-fire rifle designed for paratroopers, renowned for its high damage, versatile use, and robust construction suited for both automatic and semi-automatic fire."
  - FG-42G,115,AS 600,20 + 1 / 100,,1.2,#VALUE!,700.00,,7.92x57mm,1s,,,"10,20",4.95,FG-42G,fg42-1,
 MK18,108,AS 925,30 + 1 / 120,34 - 29,1.115,19.6 - 30.8,756.00,2s / .6s,5.56×45mm NATO,1s,,,"10,20",2.7,MK18 MOD1,mk18,
-G11,114,AS 460 / B 2000,45 / 135,23 - 15,1.1,26.6 - 43.4,854.00,2.8s / 0s,4.73×33mm,1s,,,"10,20",3.6,as is,g11,Am I holding a clock? Why is this thing so complicated?
+G11,114,AS 460 / B 2000,45 / 135,23 - 15,1.1,26.6 - 43.4,854.00,2.8s / 0s,4.73×33mm,1s,,,"10,20",3.6,https://skfb.ly/69vAB,g11,Am I holding a clock? Why is this thing so complicated?
  - G11X,221,A 1150,25 / 100,15 - 9,1.1,#VALUE!,840.00,,.69 NW,1s,,,"10,20",5,fictional,g11-1,
 C7A2,120,AS 800,30 + 1 / 120,33 - 24,1.05,14. - 23.8,868.00,2.5s / .9s,5.56×45mm NATO,1s,U1,R1,"10,20",3.4,https://skfb.ly/oqNVx,c7,The real canadians put a C79 on the C7!!!
  - C7A1,122,AS 850,30 + 1 / 120,,1.05,,"3,100.00",,5.56×45mm NATO,,,,"0.1, 0.2",3.4,C7A1,c7-1,
- - C8A2,142,AS 900,30 + 1 / 120,,1.05,,"3,100.00",,5.56×45mm NATO,,,,"0.1, 0.2",3.1,C8A2,c7-2,
+ - C8A2,142,AS 900,30 + 1 / 120,,1.05,,"3,100.00",,5.56×45mm NATO,,,,"0.1, 0.2",3.1,https://skfb.ly/oooOt,c7-2,
  - C7 LSW,135,A 750,120 / 240,,1.05,,"2,300.00",,5.56×45mm NATO,,,,"0.1, 0.2",6,LSW,c7-3,
  - C4A2,202,S 0,1 / 42,3 - 1.5,3.5,15 - 45,75.00,7s / 7s,C4 Sticky Bomb,,,,"0.1, 0.2",7.9,fictional,c7-4,You thought this is a gun? No... It is a C4 dispenser! Stick all the C4s you want and plant the battlefield with bombs!
+AN-94,133,A 600 / B 1800,30 + 1 / 120,,1.05,,854.00,,5.45×39mm,1s,,,"10,20",3.85,https://skfb.ly/69xPX,an94,Is this another clock? Why is it so expensive to make?
 Carbines,,,,,,,,,,,,,,,,,
-M4A1,1,AS 800,30 + 1 / 120,30 - 24,1.1,13.4 - 22.2,770.00,2.2s / .8s,5.56×45mm NATO,0.6s,4-7,9-12,"10,20",2.88,https://skfb.ly/6wtRy,m4,"Come on, who doesn't like ourselves an m4?"
- - M4A1 DU,122,A 525,20 + 1 / 100,55 - 16,1.05,25 - 65,504.00,4s / 4.7s,5.56x45mm DU,0.1s,,,"10,20",4,fictional,m4-1,My M4A1... Who put depleted uranium rounds on it???
- - M4A2 WEAKENED,200,ABS 1000,43 + 1 / 129,29 - 17,1.1,65 - 110,336.00,5s / 5.2s,.69 NW/2,0.1s,"15-18,10-12, 8-11, 7-9",,"10,20",8,fictional,m4-2,
+M4A1,1,AS 800,30 + 1 / 120,30 - 24,1.1,13.4 - 22.2,770.00,2.2s / .8s,5.56×45mm NATO,0.6s,4-7,9-12,"10,20",2.88,https://skfb.ly/6wtRy,m4a1,"Come on, who doesn't like ourselves an m4?"
+ - M4A1 DU,122,A 525,20 + 1 / 100,55 - 16,1.05,25 - 65,504.00,4s / 4.7s,5.56x45mm DU,0.1s,,,"10,20",4,fictional,m4a1-1,My M4A1... Who put depleted uranium rounds on it???
+ - M4A2 WEAKENED,200,ABS 1000,43 + 1 / 129,29 - 17,1.1,65 - 110,336.00,5s / 5.2s,.69 NW/2,0.1s,"15-18,10-12, 8-11, 7-9",,"10,20",8,fictional,m4a2-2,
 MX4,4,AS 1200,30 + 1 / 120,25 - 17,1.1,,358.40,1.5s / .5s,9×19mm,0.1s,,,"10,20",2.9,as is,mx4,
  - MX4 (.45 ACP),10,AS 1200,30 + 1 / 120,,1.1,,358.40,,.45 ACP,0.1s,,,"10,20",,,mx4-1,
 AR-18,17,AS 750,30 + 1 / 120,,1.1,,910.00,,5.56×45mm NATO,0.1s,,,"10,20",3,as is,ar18,"The AR-18 is a lightweight, gas-operated rifle designed for versatility, chambered in 5.56mm NATO, featuring a robust and simple design."
@@ -96,10 +98,10 @@ AR-18,17,AS 750,30 + 1 / 120,,1.1,,910.00,,5.56×45mm NATO,0.1s,,,"10,20",3,as i
  - AR-180,19,S 750,,,,,"=AI(""根據表格內容，在這個儲存格填入適當的值"")",,,0.1s,,,"10,20",,,ar18-2,
  - AR18S,23,S 750,,,,,"=AI(""根據表格內容，在這個儲存格填入適當的值"")",,,0.1s,,,"10,20",,,ar18-3,
  - AR-18 LSW,25,,,,,,"=AI(""根據表格內容，在這個儲存格填入適當的值"")",,,0.1s,,,"10,20",,,ar18-4,
-VIRTUS,19,AS 927,30 + 1 / 120,,1.1,,840.00,,5.56×45mm NATO,0.1s,,,"10,20",2.61,mcx virtus,mcx,"The MCX Virtus is a modular rifle system designed for adaptability, chambered in various calibers, featuring a folding stock for diverse combat scenarios."
+VIRTUS,19,AS 927,30 + 1 / 120,,1.1,,840.00,,5.56×45mm NATO,0.1s,,,"10,20",2.61,https://skfb.ly/orGuy,mcx,"The MCX Virtus is a modular rifle system designed for adaptability, chambered in various calibers, featuring a folding stock for diverse combat scenarios."
 L22,22,AS 775,30 + 1 / 120,,1.1,,716.80,,5.56×45mm NATO,0.1s,,,"10,20",3.52,L22A2,l22,The L22 is a British family of weapons that were designed by RSAF Enfield. 
 PS90,26,S 900,30 + 1 / 120,,1.05,,658.00,,5.7×28mm,0.1s,,,"10,20",2.3,as is,ps90,
-BADGER,31,AS 800,30 + 1 / 120,28 - 21,1.1,,588.00,2.4s / .7s,.300 Blackout,0.1s,,,"10,20",2.9,honey badger,hb,Is it food? Is it an animal?
+BADGER,31,AS 800,30 + 1 / 120,28 - 21,1.1,,588.00,2.4s / .7s,.300 Blackout,0.1s,,,"10,20",2.9,https://skfb.ly/6SMsu,hb,Is it food? Is it an animal?
  - HONEY BURGER,142,,,,,,"=AI(""根據表格內容，在這個儲存格填入適當的值"")",,,0.1s,,,"10,20",,fictional,hb-1,Someone keeps saying honey burger!!!!!!!!!!
 G36C,32,AS 725,30 + 1 / 120,32 - 25,1.1,,772.80,,5.56×45mm NATO,0.1s,,,"10,20",3,as is,g36c,
 AAI ACR,46,B 1800,30 + 1 / 120,24 - 17,1.1,,"1,288.00",,5.56×45mm NATO,0.1s,,,"10,20",3.53,as is,aaiacr,AAI ACR is a prototype assault rifle with modular design and chambered in 5.56mm NATO. It offers versatility and adaptability for various combat situations.
@@ -118,14 +120,14 @@ DT MDR-C,104,AS 800,30 + 1 / 120,32 - 19,1.1,9.8 - 15.4,616.00,2.3s / .7s,.308 W
 HP-C,112,S 770,15 + 1 / 75,,1.1,,364.00,,9×19mm,0.1s,,,"10,20",2.83,hi pt-carb,hpc,
  - T91,97,,,,,,"=AI(""根據表格內容，在這個儲存格填入適當的值"")",,,,,,,,T91,,
 SMG,,,,,,,,,,,,,,,,,
-MP5SD,1,AS 800,30 + 1 / 120,31 - 25,1.05,,364.00,,9×19mm,0.1s,,,"10,20",2.8,as is,mp5sd,
-MP7,2,AS 1000,30 + 1 / 120,23 - 17,1.05,,666.40,,9×19mm,0.1s,,,"10,20",1.9,as is,mp7,The MP7 is a German PDW manufactured by Heckler & Koch and chambered for the 4.6×30mm cartridge.
-UMP45,2,AS 650,25 + 1 / 100,31 - 23,1.05,,294.00,,.45 ACP,0.1s,,,"10,20",2.47,as is,ump,"The UMP45 is a compact submachine gun chambered for .45 ACP ammunition. It is manufactured by Heckler & Koch and is favored for its versatility, reliability, and use in close-quarters combat."
+MP5SD,1,AS 800,30 + 1 / 120,31 - 25,1.05,,364.00,,9×19mm,0.1s,,,"10,20",2.8,https://skfb.ly/6RqYD,mp5sd,
+MP7,2,AS 1000,30 + 1 / 120,23 - 17,1.05,,666.40,,9×19mm,0.1s,,,"10,20",1.9,https://skfb.ly/6wtLO,mp7,The MP7 is a German PDW manufactured by Heckler & Koch and chambered for the 4.6×30mm cartridge.
+UMP45,2,AS 650,25 + 1 / 100,31 - 23,1.05,,294.00,,.45 ACP,0.1s,,,"10,20",2.47,https://skfb.ly/69vFO,ump,"The UMP45 is a compact submachine gun chambered for .45 ACP ammunition. It is manufactured by Heckler & Koch and is favored for its versatility, reliability, and use in close-quarters combat."
 OWEN,4,A 700,32 + 1 / 128,21 - 14,1.1,,336.00,,9×19mm,0.1s,,,"10,20",4.23,as is,owen,
 MP5,5,AS 800,30 + 1 / 120,28 - 22,1.05,,364.00,,9×19mm,0.1s,,,"10,20",3.08,as is,mp5,What's the most iconic about the MP5? The slap! Thats why we are gonna make the MP5 sound terrible.
-MP5K,7,AS 800,30 + 1 / 120,30 - 26,1.05,,364.00,,9×19mm,0.1s,,,"10,20",2,as is,mp5k,The MP5K is a compact submachine gun known for its reliability and used by law enforcement and special forces. It fires 9mm rounds and has a folding stock.
+MP5K,7,AS 800,30 + 1 / 120,30 - 26,1.05,,364.00,,9×19mm,0.1s,,,"10,20",2,https://skfb.ly/o7UQu,mp5k,The MP5K is a compact submachine gun known for its reliability and used by law enforcement and special forces. It fires 9mm rounds and has a folding stock.
 MP9,9,AS 900,30 + 1 / 120,26 - 18,1.05,,400.40,,9×19mm,0.1s,,,"10,20",1.4,as is,mp9,
-MAC10,10,AS 1145,30 + 1 / 120,17 - 12,1.05,,280.00,0.9s / .6s,.45 ACP,0.1s,,,"10,20",2.84,as is,mac10,"The MAC-10 is a compact machine pistol chambered for various calibers. It is known for its high rate of fire, compact size, and has been utilized in military and law enforcement roles."
+MAC10,10,AS 1145,30 + 1 / 120,17 - 12,1.05,,280.00,0.9s / .6s,.45 ACP,0.1s,,,"10,20",2.84,https://skfb.ly/69vEp,mac10,"The MAC-10 is a compact machine pistol chambered for various calibers. It is known for its high rate of fire, compact size, and has been utilized in military and law enforcement roles."
  - MAC9,,AS 1090,32 + 1 / 128,,1.05,,336.00,,9×19mm,0.1s,,,"10,20",3.385,fictional,mac10-1,
 C-CQBR,13,AS 950,30 + 1 / 120,30 - 24,1.05,19.6 - 36.4,770.00,2.2s / .8s,5.56×45mm NATO,0.1s,,,"10,20",2.8,as is,cqbr,"The C-CQBR is a shortened version of the M4 carbine, optimized for close-quarters combat. It features a shorter barrel, collapsible stock, and enhanced maneuverability in tight spaces."
 AMB-17,15,AS 850,20 + 1 / 100,27 - 20,1.05,14. - 19.6,658.00,1.5s / .7s,9×39mm,0.1s,,,"10,20",2.9,as is,amb17,"The AMB-17 is a suppressed assault rifle developed by Kalashnikov Concern. It uses the 9×39mm SP5 and SP6 cartridges and is designed for close quarters combat, replacing the AS Val and VSS Vintorez."
@@ -135,7 +137,7 @@ C-M635,19,AS 1000,32 + 1 / 128,25 - 19,1.05,,364.00,,9×19mm,0.1s,,,"10,20",2.61
 M12S,23,AS 550,32 + 1 / 128,35 - 26,1.05,,350.00,,9×19mm,0.1s,,,"10,20",3.48,as is,m12s,
 SAF,31,ABS 1200,30 + 1 / 120,16 - 11,1.05,18.4 - 37.2,366.80,,9×19mm,0.1s,,,"10,20",2.7,SAD,saf,
 SM4,36,AS 950,50 + 1 / 150,29 - 21,1.05,,504.00,,9×19mm,0.1s,,,"10,20",2.9,spectre m4,sm4,
-MP40S,40,AS 500,32 + 1 / 128,32 - 23,1.05,,350.00,,9×19mm,0.1s,,,"10,20",4,as is,mp40,
+MP40,40,AS 500,32 + 1 / 128,32 - 23,1.05,,350.00,,9×19mm,0.1s,,,"10,20",4,https://skfb.ly/69A77,mp40,
 AG043,44,AS 700,30 + 1 / 120,28 - 19,1.05,12.6 - 19.6,644.00,1.6s / .5s,5.45×39mm,0.1s,,,"10,20",2.1,as is,ag043,The AG-043 is a compact Soviet assault rifle chambered in 5.45×39mm. It has a folding stock and is based on Simonov's modification of the AK.
 TEC-9,53,A 1100,20 + 1 / 100,14 - 10,1.05,,330.40,,9×19mm,0.1s,,,"10,20",1.23,as is,tec,
 APS,59,AS 600,26 + 1 / 104,28 - 17,1.05,9.8 - 25.2,322.00,2.1s / .5s,5.66×39mm,0.1s,,,"10,20",3,as is,aps,
@@ -149,28 +151,27 @@ AMD-65,65,AS 750,30 + 1 / 120,24 - 17,1.05,16.8 - 23.8,672.00,1.7s / .6s,7.62×3
  - AKM-63,,AS 600,20 + 1 / 100,,1.05,,"=AI(""根據表格內容，在這個儲存格填入適當的值"")",,7.62x39mm,0.1s,,,"10,20",,AKM-63,,
  - AMD-65M,,AS 650,30 + 1 / 120,,1.05,,"=AI(""根據表格內容，在這個儲存格填入適當的值"")",,7.62x39mm,0.1s,,,"10,20",,AMD-65M,,
 STEN,67,AS 500,32 + 1 / 128,36 - 28,1.05,,336.00,,9×19mm,0.1s,,,"10,20",3.18,as is,sten,
-D43M,73,AS 730,40 + 1 / 120,31 - 22,1.05,,406.00,,9×25mm,0.1s,,,"10,20",3.63,DANUVIA 43M,d43m,
+D43M,73,AS 730,40 + 1 / 120,31 - 22,1.05,,406.00,,9×25mm,0.1s,,,"10,20",3.63,https://skfb.ly/6RpuZ,d43m,
  - DANUVIA 39M,,AS 780,20 + 1 / 100,,1.05,,420.00,,9x25mm,0.1s,,,"10,20",3.7,DANUVIA 39M,d43m-1,
-MPX,80,AS 850,30 + 1 / 120,30 - 24,1.05,,310.80,,9×19mm,0.1s,,,"10,20",2.1,as is,mpx,
-FN P90,90,AS 900,50 + 1 / 200,24 - 19,1.05,,658.00,,5.7×28mm,0.1s,,,"10,20",2.54,as is,p90,"The P90 is a compact bullpup submachine gun manufactured by FN Herstal. It utilizes a unique horizontal magazine and fires the 5.7x28mm cartridge, offering high capacity, controllability, and armor-piercing capabilities."
-A91,91,AS 800,30 + 1 / 120,25 - 18,1.05,25 - 65,656.60,1.7s / .5s,5.45×39mm,0.1s,,,"10,20",3.97,as is,a91,"The A-91 is a bullpup assault rifle developed during the 1990s by KBP Instrument Design Bureau in Tula, Soviet Union as an offspring of the 9A-91 firearm family."
+MPX,80,AS 850,30 + 1 / 120,30 - 24,1.05,,310.80,1.2s / .5s,9×19mm,0.2s,,,"10,20",2.1,https://skfb.ly/6RBnV,mpx,
+P90,90,AS 900,50 + 1 / 200,24 - 19,1.05,,658.00,,5.7×28mm,0.1s,,,"10,20",2.54,https://skfb.ly/69vA6,p90,"The P90 is a compact bullpup submachine gun manufactured by FN Herstal. It utilizes a unique horizontal magazine and fires the 5.7x28mm cartridge, offering high capacity, controllability, and armor-piercing capabilities."
+A91,91,AS 800,30 + 1 / 120,25 - 18,1.05,25 - 65,656.60,1.7s / .5s,5.45×39mm,0.1s,,,"10,20",3.97,https://skfb.ly/6w9Ay,a91,"The A-91 is a bullpup assault rifle developed during the 1990s by KBP Instrument Design Bureau in Tula, Soviet Union as an offspring of the 9A-91 firearm family."
  - A91 7.62,102,AS 650,30 + 1 / 120,,1.05,,656.60,,7.62x39mm,0.1s,,,"10,20",3.97,A91,a91-1,
  - A91 5.56,102,AS 700,30 + 1 / 120,,1.05,,835.80,,5.56×45mm NATO,0.1s,,,"10,20",3.97,A91,a91-2,
 THOMPSON,92,AS 700,30 + 1 / 120,31 - 22,1.05,,427.00,,.45 ACP,0.1s,,,"10,20",4.8,M1921,m1921,
  - M1928/A1,,AS 800,30 + 1 / 120,,1.05,,"=AI(""根據表格內容，在這個儲存格填入適當的值"")",,.45 ACP,0.1s,,,"10,20",4.9,M1928/A1,m1921-1,
 AEK-918G,96,A 1500 / B 100,30 + 1 / 120,15 - 11,1.05,9.8 - 19.6,593.60,1.4s / .6s,9×19mm,0.1s,,,"10,20",2.65,https://skfb.ly/orHOq,aeks,
  - AEG-918,221,AS 3000,700 + 1 / 700,1 - 0.5,1,15 - 35,210.00,1.4s / .6s,9x19nm,0.1s,,,"10,20",0.65,fictional,aeks-1,What? Who added an airsoft into the game? How is anyone gonna be able to kill anyone with this?
-VECTOR,97,AS 1800,33 + 1 / 132,13 - 9,1.05,7 - 11.2,280.00,1.4s / .6s,9×19mm,0.1s,,,"10,20",2.72,kriss vector,vector,The Vector can probably shred your enemies with the power of apple pies.
+VECTOR,97,AS 1800,33 + 1 / 132,13 - 9,1.05,7 - 11.2,280.00,1.4s / .6s,9×19mm,0.1s,,,"10,20",2.72,https://skfb.ly/6upQ7,vector,The Vector can probably shred your enemies with the power of apple pies.
  - KRISS CLAYMORE,110,AS 1600,45 + 1 / 210,17 - 13,1.02,,266.00,2.2s / 3s,.45 ACP,0.1s,,,"10,20",3.91,VECTOR,vector-1,"The Kriss Vector but modded with .45 ACP Conversion kit, longer barrel and an extended magazine. With the cost of weight, reload speed and hipfire accuracy."
  - VECTOR CQB,110,AS 1800,60 + 1 / 240,13 - 9,1.02,,280.00,3.0s / 3.2s,9×19mm,0.1s,,,"10,20",3.42,VECTOR,vector-2,"The close ranged meat-shredder, sprays 9mm to the enemies you encounter. "
-M3A1,100,A 400,30 + 1 / 120,39 - 28,1.05,4.2 - 11.1,845.60,,.45 ACP,0.1s,,,"10,20",2.7,as is,m3,"The M3A1 is a .45 ACP submachine gun, renowned for its simplicity and reliability. It features a blowback-operated design, a folding stock, and is effective in close-quarters combat."
-MPX,135,,,,,,,1.2s / .5s,,0.2s,,,,,https://skfb.ly/6RBnV,mpx,
+M3A1,100,A 400,30 + 1 / 120,39 - 28,1.05,4.2 - 11.1,845.60,,.45 ACP,0.1s,,,"10,20",2.7,https://skfb.ly/69vUv,m3,"The M3A1 is a .45 ACP submachine gun, renowned for its simplicity and reliability. It features a blowback-operated design, a folding stock, and is effective in close-quarters combat."
 LMG,,,,,,,,,,,,,,,,,
 DP28,6,A 600,47 / 188,32 - 24,1.1,12 - 21.1,712.60,,7.62×54mmR,0.1s,,,"0.25, 0.7",9.2,as is,dp28,
 M1919B,13,A 1300,125 / 250,27 - 18,1.1,6.2 - 12,784.00,,.30-06 Springfield,0.1s,,,"0.25, 0.7",14,M1919 BAR,m1919,"The M1919 Browning was a reliable, air-cooled, .30 caliber machine gun that provided sustained firepower for infantry and vehicle-mounted applications in mid-20th century conflicts."
 NEGEV,34,A 975,125 / 250,26 - 19,1.1,,873.60,,5.56×45mm NATO,0.1s,,,"0.25, 0.7",7.6,as is,negev,
-MG42,50,A 1200,250 / 250,34 - 23,1.1,8.6 - 17,694.40,,7.92×57mm,0.1s,,,"0.25, 0.7",11.57,as is,mg42,The MG42 is a German recoil-operated air-cooled general-purpose machine gun.
-M249,52,A 950,200 / 200,30 - 23,1.1,,840.00,,5.56×45mm NATO,0.1s,,,"0.25, 0.7",7.5,as is,m249,"The M249 SAW is a lightweight, gas-operated machine gun used by the US military to provide sustained, high-volume automatic firepower in infantry squad support roles."
+MG42,50,A 1200,250 / 250,34 - 23,1.1,8.6 - 17,694.40,,7.92×57mm,0.1s,,,"0.25, 0.7",11.57,https://skfb.ly/6xUtL,mg42,The MG42 is a German recoil-operated air-cooled general-purpose machine gun.
+M249,52,A 950,200 / 200,30 - 23,1.1,,840.00,,5.56×45mm NATO,0.1s,,,"0.25, 0.7",7.5,https://skfb.ly/6w7AJ,m249,"The M249 SAW is a lightweight, gas-operated machine gun used by the US military to provide sustained, high-volume automatic firepower in infantry squad support roles."
 M60,55,A 650,100 / 200,43 - 28,1.1,3.35 - 13,784.00,,7.62×51mm NATO,0.1s,31-38,29-34,"0.25, 0.7",12,https://skfb.ly/6CNFv,m60,
 BAR-1918,66,A 550,20 + 1 / 100,39 - 26,1.1,,784.00,,.30-06 Springfield,0.1s,,,"0.25, 0.7",7.25,M1918 BAR,b1918,"The M1918 is a historic American automatic rifle, also known as the Browning Automatic Rifle (BAR). It was used during World War I and World War II."
 PKM,70,A 750,200 / 200,31 - 22,1.1,,758.80,,7.62×54mmR,0.1s,,,"0.25, 0.7",8.99,as is,pkm,
@@ -179,7 +180,7 @@ ULT-100,88,A 500,100 / 200,29 - 21,1.1,,868.00,,5.56×45mm NATO,0.1s,,,"0.25, 0.
 RPK74,90,A 600,45 + 1 / 135,28 - 20,1.1,11 - 26.4,882.00,,5.45×39mm,0.1s,,,"0.25, 0.7",4.7,https://skfb.ly/6RQSS,rpk,
 L86 LSW,102,A 610,30 + 1 / 120,32 - 19,1.1,8.6 - 17.2,826.00,,5.56×45mm NATO,0.1s,,,"0.25, 0.7",3.82,as is,l86,The L86 LSW is a British family of weapons that were designed by RSAF Enfield.
 BREN,110,A 510,30 + 1 / 120,41 - 28,1.1,4.4 - 11.6,683.20,,.303 British,0.1s,,,"0.25, 0.7",10.3,as is,bren,"The BREN is a magazine-fed, gas-operated firearm that was used by various military forces. It is known for its reliability, accuracy, and its role in World War II."
-M2 .50,144,A 600,100 / 200,68 - 37,1.1,7 - 32.2,812.00,,.50 BMG,0.1s,,,"0.25, 0.7",38,as is,m2b,
+M2 .50,144,A 600,100 / 200,68 - 37,1.1,7 - 32.2,812.00,,.50 BMG,0.1s,,,"0.25, 0.7",38,https://skfb.ly/ovSrR,m2b,
 Shotguns,,,,,,x - 1x,,,,,,,,,,,
 R870,3,PUMP 100,7 + 1 / 42,,1.2,,336.00,.5s / .3s,12 Gauge (8P),0.1s,,,"0.15, 0.4",3.4,as is,r870,"The Remington Model 870 is a pump-action shotgun manufactured by Remington Arms Company, LLC."
 KSG,7,PUMP 220,15 / 75,,1.2,,357.00,,12 Gauge (8P),0.1s,,,"0.15, 0.4",3.6,https://skfb.ly/6yqVW,ksg,
@@ -195,7 +196,7 @@ SAWED OFF,73,S 0,2 / 40,,1.2,,315.00,,12 Gauge (8P),0.1s,,,"0.15, 0.4",2.8,DBS S
 BMP133,76,PUMP 300,4 + 1 / 36,,1.2,,368.20,,12 Gauge (8P),0.1s,,,"0.15, 0.4",1.5,MP133,b133,"The BMP133 is a reliable pump-action shotgun used for hunting, home defense, and law enforcement."
 SHELL-1,77,S 440,12 / 72,96 - 16,1,4.2 - 9.8,42.00,,Shotgun Shell,0.1s,,,"0.15, 0.4",0.1,SHOTGUN SHELL,shell,What? Are you that desperate for kills to use a shotgun shell to throw at people?
 STRIKER-12,86,A 350,12 / 60,,1.1,,392.00,,12 Gauge (8P),0.1s,,,"0.15, 0.4",4.2,as is,ast,The Striker is a shotgun designed in 1981 by Hilton R. Walker. It is 12-gauge combat shotgun using a revolving cylinder feed.
-SPAS-12,96,S 27,8 + 1 / 56,,1.2,,366.80,,12 Gauge (8P),0.1s,,,"0.15, 0.4",4.4,as is,spas12,An iconic Italian gas-actuated combat shotgun with a 7 round tube magazine.
+SPAS-12,96,S 27,8 + 1 / 56,,1.2,,366.80,,12 Gauge (8P),0.1s,,,"0.15, 0.4",4.4,https://skfb.ly/69NoR,spas12,An iconic Italian gas-actuated combat shotgun with a 7 round tube magazine.
 KS-23,103,PUMP 60,,23 - 10,1.1,7 - 12.6,280.00,,12 Gauge (8P),0.1s,,,,,https://skfb.ly/6T96O,ks23,
 AA12,112,A 330,8 / 56,16 - 12,1.1,4.2 - 16.8,308.00,2.4s / .6s,12 Gauge (8P),1.15s,8-9,5-7,"0.25, 0.7",5.2,as is,aa12,This weapon will haunt you in Shipment.
  - Hunter's Fury,175,S 27,8 + 1 / 40,,1.3,4.48 - 16.8,366.80,0.5s ,12 Gauge HE,0.1s,,,"0.15, 0.4",4.8,fictional,spas-1,SPAS-12 with High Explosive rounds to boost it's muzzle velocity and a tighter spread. Meanwhile dealing huge damage to tissues with the high speed of the rounds.
@@ -218,7 +219,7 @@ Snipers,,,,,,4x - 6x,,,,,,,,,,,
 M40A5,3,BOLT 50,10 + 1 / 60,89 - 85,1.3,,784.00,,7.62×51mm NATO,0.1s,,,"0.75, 2",6.57,M40,m40,The M40 is a American bolt-action sniper rifle. It is chambered in 7.62×51mm NATO.
 R700,4,BOLT 54,10 + 1 / 60,65 - 50,1.3,55.6 - 70,789.60,,.308 Winchester,0.1s,,,"0.5, 1.5",4.08,as is,r700,"The R700 is a bolt-action rifle popular for precision shooting. Chambered in various calibers, it features a robust design, customizable options, and is widely used in military and civilian applications."
 DVL-10 M2,12,BOLT 45,5 + 1 / 40,,1.3,,767.20,,.338 Lapua,0.1s,,,"0.75, 2",7.5,as is,dvl10,"М2 Urbana, a classic, modular, multi-caliber rifle for a wide range of tasks."
-M24A2,24,BOLT 48,10 + 1 / 60,89 - 84,1.3,,784.00,,7.62×51mm NATO,0.1s,,,"0.75, 2",5.5,as is,m24,"The M24A2 is a bolt-action sniper rifle used by the United States military. It features improved accuracy and reliability compared to earlier M24 variants, with an effective range of up to 800 meters."
+M24A2,24,BOLT 48,10 + 1 / 60,89 - 84,1.3,,784.00,,7.62×51mm NATO,0.1s,,,"0.75, 2",5.5,as is,m24,Why is the R700 a different weapon from this?
 M200,28,BOLT 45,7 + 1 / 42,89 - 84,1.3,,924.00,,.408 CheyTac,0.1s,,,"1, 3",14.06,INTERVENTION,intervention,Imagine getting sniped in Rust. At least you are not getting sniped by rank 1s anymore...
 SVDS,29,S 45,10 + 1 / 60,60 - 42,1.3,,761.60,2.2s / .4s,7.62×54mmR,0.1s,,,"0.35, 0.8",4.3,SVD,svds,The SVDS is a Russian sniper rifle with a folding stock and chambered for the 7.62x54mmR cartridge. It is known for its accuracy and long-range capabilities.
 WA2000,30,S 65,6 + 1 / 42,,1.3,,900.20,,.300 Winchester,0.1s,,,"0.35, 0.8",6.95,as is,wa2k,"WA2000 is a silent, solitary and deadly sniper, which is an efficient, effective and a highly-trained member of the Griffin & Kryuger team."
@@ -242,9 +243,9 @@ BFG-50,112,BOLT 31,1 / 42,97 - 93,1.3,12.6 - 56.,882.00,,.50 BMG,0.1s,,,"1, 3",,
  - BFG-50E,212,,,,,,"=AI(""根據表格內容，在這個儲存格填入適當的值"")",,,0.1s,,,,,fictional,bfg-2,
 L118A1,118,BOLT 62,10 + 1 / 60,,1.3,,781.20,,7.62×51mm NATO,0.1s,,,"0.5, 1.5",6.5,as is,l118,"The L118A1 is a lightweight, bolt-action sniper rifle used by the British Army. It is known for its precision, reliability, and effective range of up to 800 meters."
 FD338,142,BOLT 25,10 + 1 / 60,82 - 69,1.3,37.8 - 42.,840.00,2.7s / .3s,.338 Lapua,0.1s,,,"0.5, 1.5",5.9,as is,fd338,"The FD338 is a powerful, bolt-action .338 Lapua Magnum sniper rifle known for its long-range accuracy, penetrating power, and use by elite military and law enforcement units."
-M108-A,177,S 210,38 / 152,35 - 17,1,4.2 - 12.6,476.00,1s / 0s,.69 NW,0.1s,,,"0.75, 2",0.1,fictional,m107g,
+M108-A,177,S 210,38 / 152,35 - 17,1,4.2 - 12.6,476.00,1s / 0s,.69 NW,0.1s,,,"0.75, 2",0.1,a block bro,m107g,
 CMS20,174,S 66,5 + 1 / 40,99 - 97,1.3,21. - 49.,448.00,,20×42mm,0.1s,,,"1, 3",,as is,cms20,
-M1903,190,BOLT 59,5 + 1 / 40,65 - 40,1.3,46.5 - 67.7,761.60,,.30-03 Springfield,0.1s,,,"0.5, 1.5",3.95,as is,m1903,It's the M1903! I love this weapon for its simplicity.
+M1903,190,BOLT 59,5 + 1 / 40,65 - 40,1.3,46.5 - 67.7,761.60,,.30-03 Springfield,0.1s,,,"0.5, 1.5",3.95,https://skfb.ly/6uGIt,m1903,It's the M1903! I love this weapon for its simplicity.
 ANZIO .79,200,BOLT 14,2 + 1 / 36,102 - 99,1.1,65.2 - 97.1,924.00,4.2s / .3s,20×102mm,0.1s,,,"1, 3",27,as is,anzio,Who would ever bring a anti-material rifle to a infantry battlefield...
 AX50,201,BOLT 54,5 + 1 / 40,,1.15,,840.00,,.50 BMG,0.1s,,,"1, 3",15,as is,ax50,
 POther,,,,,,,,,,,,,,,,,
@@ -252,13 +253,11 @@ MediGun,98,S 60,1 / 5,80 - 5,1,1.4 - 5.6,5.60,,VitaShots (.69),0.1s,,,"0.05, 0.1
 SHIELD,102,S 0,0 / 0,100 - 99,2,1.4 - 2.8,0.00,0s / 0s,0 (no reloading),0.1s,,,"0, 0",,as is,shield,
 PDev,,,,,,,,,,,,,,,,,
 AIR STRIKE,-1,S 0,1 / 42,102 - 100,80,280 - 336,"11,760.00",,40mm (.69),0.1s,,,"0, 0",100,Mortar,airs,nuke 0.5
-EYEPOD,-1,SB 0,2 / 1200,99 - 85,1.9,8 - 16.8,840.00,,Airpods (.69),0.1s,,,"1, 8.5",2,dbs + airpod,eyepod,"eyepod shotty, gonna make you sussy"
+EYEPOD,-1,SB 0,2 / 1200,99 - 85,1.9,8 - 16.8,840.00,,Airpods (.69),0.1s,,,"1, 8.5",2,https://skfb.ly/onxMC,eyepod,"eyepod shotty, gonna make you sussy"
 M4A2 FULL,-1,ABS 1200,69 / 420,30 - 20,1.1,13.4 - 22.2,770.00,1.2s / .6s,.69 NW,0.1s,40,5,"1, 5",9.4,https://skfb.ly/6VnUZ,m4a2,admin testing
 MINIGUN,-1,A 3200,500 / inf,19 - 13,1.05,4.2 - 20,784.00,4s / 1s,.50 BMG,3s,15-20,5,"3, 95",39,https://skfb.ly/6XVSp,mini,widowmaker friend
-PF3,-1,S 0,1 / 42,,1.25,2.2 - 10,302.40,,smt lol (.69),0.1s,,,"1, 75",15,https://skfb.ly/ortxP,pzf,rpg friend
 RG107,-1,AS 2400,10 + 1 / 60,120 - 115,1.25,28.6 - 37.3,"1,680.00",7s / 2s,.69 NW,3s,,,"1, 199",15,https://skfb.ly/FF86,rorsch,haha funny rorsch mk1 thingy yay funny
 - RG2042,-1,AS 2400,10 + 1 / 60,120 - 115,1.25,28.6 - 37.3,"1,680.00",7s / 9s,.69 NW,3.5s,,,"1, 199",15,,railgun-1,haha funny rorsch mk4 thingy yay funny
-RPG-7,-1,S 0,1 / 42,105 - 90,1.25,2.2 - 10,302.40,,TBG-7V (.69),0.1s,,,"1, 75",6.3,RPG,rpg,explosive
 Secondaries,,,,,,,,,,,,,,,,,
 Pistols,,,,,,,,,not correct for all!!!,,,,,,,,
 P250,1,S 555,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,p250,
@@ -271,9 +270,9 @@ HP-P,10,S 550,13 / 39,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,hi pt pistol,hpr,
 UZI,13,A 1200,32 / 96,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,https://skfb.ly/o6Qq8,uzi,
 G19,19,S 850,19 / 38,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,g19,
 P38,22,,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,p38,
-DEAGLE .50,23,S 450,,,1.1,,,,.50 AE,0.1s,,,"0.05, 0.2",,,d50,
+DEAGLE .50,23,S 450,,,1.1,,,,.50 AE,0.1s,,,"0.05, 0.2",,https://skfb.ly/6uFz9,d50,
 FNX45,25,,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,fnx45,
-P226,26,S,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,p226,
+P226,26,S,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,https://skfb.ly/o7SqN,p226,
 SIG M17,27,S,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,m17,
 S&W 29,31,,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,sw29,
 OTS-33 PERNACH,33,,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,ots33,
@@ -295,6 +294,8 @@ CZ-75 AUTO,62,A 1000,,,1.1,,,,9×19mm,0.1s,,,"0.05, 0.2",,,cz75,
 93R,93,A 1600,,,,,,,9×19mm,0.1s,,,"0.05, 0.2",,https://skfb.ly/6vUWS,93r,"I lost my airsoft 93R somewhere in my home. (not a description at all, todo: change)"
 Derringers,,,,,,,,,,,,,,,,,
 Launchers,,,,,,,,,,,,,,,,,
+RPG-7,-1,S 0,1 / 42,105 - 90,1.25,2.2 - 10,302.40,,TBG-7V (.69),0.1s,,,"1, 75",6.3,https://skfb.ly/6uTQM,rpg,explosive
+PF3,-1,S 0,1 / 42,,1.25,2.2 - 10,302.40,,smt lol (.69),0.1s,,,"1, 75",15,https://skfb.ly/ortxP,pzf,rpg friend
 Mini Shotguns,,,,,,,,,,,,,,,,,
 Bows,,,,,,,,,,,,,,,,,
 SOther,,,,,,,,,,,,,,,,,

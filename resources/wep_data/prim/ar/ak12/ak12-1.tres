@@ -19,4 +19,4 @@ rpm_fm = {"A": 600, "S": 600, "B": 1000}
 head_multiplier = 1.1
 spread = Vector2(10, 21)
 model = "res://resources/weapons/models/ak12-1.glb"
-weapon_source = "probably a mod of the ak12 model"
+weapon_source = "https://skfb.ly/6RPuw"

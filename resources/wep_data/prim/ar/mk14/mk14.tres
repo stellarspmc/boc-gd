@@ -24,4 +24,4 @@ head_multiplier = 1.225
 spread = Vector2(95, 125)
 recoil = {"Tilt": Vector2(-1.4, -1.8), "Yaw": Vector2(4.2, 4.2)}
 model = "res://resources/weapons/models/mk14.glb"
-weapon_source = "https://skfb.ly/6CS7x"
+weapon_source = "https://skfb.ly/o7MBr"

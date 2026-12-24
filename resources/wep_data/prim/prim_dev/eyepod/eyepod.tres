@@ -21,4 +21,4 @@ damage_falloff = Vector2(8, 16.8)
 head_multiplier = 1.9
 spread = Vector2(1, 8.5)
 model = "res://resources/weapons/models/eyepod.glb"
-weapon_source = "dbs + airpod"
+weapon_source = "https://skfb.ly/onxMC"

@@ -3,7 +3,7 @@ extends Node
 @warning_ignore_start("unused_signal")
 
 # LOCAL INPUT SIGNALS
-# These are emitted by client input nodes. They only affect the local process.
+# These are emitted by c-input nodes. They only affect the local process.
 # Networked inputs (fire/reload/aim/etc.) should go through NetworkManager.request_*()
 # which re-emits these signals on the server (or receiving peer).
 
@@ -19,6 +19,8 @@ signal PlayerDeploy(peer_id: int)
 signal PlayerRunning(run: bool)
 signal PlayerHeadRot(vec: Vector3, rot: Quaternion)
 signal WeaponPurchase(wep_id: String)
+
+signal GameStarted
 
 # LOCAL PRESENTATION SIGNALS
 # c-side listeners only, never networked

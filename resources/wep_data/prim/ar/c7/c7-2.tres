@@ -17,4 +17,4 @@ rpm_fm = {"A": 900, "S": 900}
 head_multiplier = 1.05
 spread = Vector2(0.1, 0.2)
 model = "res://resources/weapons/models/c7-2.glb"
-weapon_source = "C8A2"
+weapon_source = "https://skfb.ly/oooOt"

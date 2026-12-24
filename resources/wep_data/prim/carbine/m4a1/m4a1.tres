@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_wdata")
-weapon_id = "m4"
+weapon_id = "m4a1"
 rank = 1
 name = "M4A1"
 description = "Come on, who doesn't like ourselves an m4?"
@@ -23,7 +23,7 @@ damage_falloff = Vector2(13.4, 22.2)
 head_multiplier = 1.1
 spread = Vector2(10, 20)
 recoil = {"Tilt": Vector2(9, -12), "Yaw": Vector2(4, -7)}
-model = "res://resources/weapons/models/m4.glb"
+model = "res://resources/weapons/models/m4a1.glb"
 weapon_source = "https://skfb.ly/6wtRy"
 model_scale = 0.14
 aim_position = Vector3(0, 0, 0)

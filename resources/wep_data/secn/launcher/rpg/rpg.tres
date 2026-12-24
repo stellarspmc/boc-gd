@@ -21,4 +21,4 @@ damage_falloff = Vector2(2.2, 10)
 head_multiplier = 1.25
 spread = Vector2(1, 75)
 model = "res://resources/weapons/models/rpg.glb"
-weapon_source = "RPG"
+weapon_source = "https://skfb.ly/6uTQM"

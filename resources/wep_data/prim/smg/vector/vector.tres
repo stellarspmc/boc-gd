@@ -23,4 +23,4 @@ damage_falloff = Vector2(7, 11.2)
 head_multiplier = 1.05
 spread = Vector2(10, 20)
 model = "res://resources/weapons/models/vector.glb"
-weapon_source = "kriss vector"
+weapon_source = "https://skfb.ly/6upQ7"

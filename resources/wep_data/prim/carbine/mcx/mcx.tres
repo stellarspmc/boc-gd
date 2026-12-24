@@ -19,4 +19,4 @@ rpm_fm = {"A": 927, "S": 927}
 head_multiplier = 1.1
 spread = Vector2(10, 20)
 model = "res://resources/weapons/models/mcx.glb"
-weapon_source = "mcx virtus"
+weapon_source = "https://skfb.ly/orGuy"

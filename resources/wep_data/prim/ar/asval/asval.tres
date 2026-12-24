@@ -23,4 +23,4 @@ damage_falloff = Vector2(9.8, 18.2)
 head_multiplier = 1.125
 spread = Vector2(10, 20)
 model = "res://resources/weapons/models/asval.glb"
-weapon_source = "as is"
+weapon_source = "https://skfb.ly/69ITR"

@@ -7,6 +7,7 @@ script = ExtResource("1_wdata")
 weapon_id = "m27"
 rank = 27
 name = "M27 IAR"
+description = "this weapon is so op it takes me back to bo2"
 weight = 3.59
 ads_time = 1
 muzzle_velocity = 714
